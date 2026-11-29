@@ -1148,13 +1148,13 @@ body{letter-spacing:-.01em}
 #lib .h7.yapi-hazir .h7-yapi{opacity:1}
 #lib .h7.yapili h1.h8 canvas{visibility:hidden}
 
-/* Kaldığın yer: lacivert zemin */
-#lib .feature{background:var(--lacivert);color:#fff}
+/* Kaldığın yer: zemin, gösterilen kitabın kapak renginden (yoksa lacivert) */
+#lib .feature{background:linear-gradient(115deg,var(--f-acik,var(--lacivert)) 0%,var(--f-koyu,var(--lacivert)) 100%);color:#fff;transition:background .4s}
 #lib .feature small{color:rgba(255,255,255,.7)}
 #lib .feature h2{color:#fff}
 #lib .feature p{color:rgba(255,255,255,.78)}
-#lib .feature .pill.fill{background:#fff;color:var(--lacivert);border-color:#fff}
-#lib .feature .pill.fill:hover{background:#EEF1F8;border-color:#EEF1F8;color:var(--lacivert)}
+#lib .feature .pill.fill{background:#fff;color:var(--f-koyu,var(--lacivert));border-color:#fff}
+#lib .feature .pill.fill:hover{background:#F3F1EC;border-color:#F3F1EC;color:var(--f-koyu,var(--lacivert))}
 /* Mu'cem ve ana sayfa kartlarında tür renkleri kısık */
 #lib .mc,#lib .cats{--t-kisi:#5B6F9E;--t-yer:#5E8C78;--t-olay:#A8665A;--t-kavram:#A88A55;--t-eser:#7D6A92;--t-kurum:#6E737B}
 /* ===== Hizâne: Mürekkep — tek zemin, renk yalnız konuyu söyler ===== */
@@ -3018,6 +3018,15 @@ function libRefresh(){
   $('#cats').querySelectorAll('.cat').forEach(b => b.onclick = () => openReader(() => { if (reader.classList.contains('nopanel')) setPanel(true); closeDetail(); setTab('dizin'); AD.setFilter(b.dataset.t); }));
   // kaldığın yer
   $('#fTitle').textContent = `${BK.title} · ` + ch.replace(/^Giriş:\s*/, 'Giriş · ');
+  // zemin rengi: gösterilen kitabın kapağından (kapak sınıfının degradesindeki ilk iki koyu renk)
+  try {
+    const fe = $('#feature'), cls = BK.cover && BK.cover.cls;
+    const tmp = document.createElement('div'); tmp.className = 'cover ' + (cls || ''); tmp.style.cssText = 'position:absolute;visibility:hidden;width:10px;height:10px';
+    document.body.appendChild(tmp); const bg = getComputedStyle(tmp).backgroundImage; tmp.remove();
+    const renk = (bg.match(/rgba?\([^)]*\)/g) || []).filter(c => !/rgba\([^)]*,\s*(0|0?\.\d+)\)/.test(c));
+    if (cls && renk.length >= 2){ fe.style.setProperty('--f-acik', renk[0]); fe.style.setProperty('--f-koyu', renk[renk.length > 2 ? 2 : 1]); }
+    else { fe.style.removeProperty('--f-acik'); fe.style.removeProperty('--f-koyu'); }
+  } catch {}
   const pd = PAGES[last] || PAGES[BK.start] || PAGES[Object.keys(PAGES)[0]];
   $('#fText').textContent = pd.o;
   const ids = pd.v.map(x => x[0]);

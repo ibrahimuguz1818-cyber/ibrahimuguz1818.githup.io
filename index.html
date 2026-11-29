@@ -4391,7 +4391,7 @@ syncDirty = SYNC.kirli || (() => {});
   kaya(.95, .65, .85, -1.3, -1.75, .5, null, 4, .35);
   kaya(.85, .55, .75, 1.4, -1.85, -.4, null, 4, .35);
   kaya(.6, .4, .55, .85, -1.95, 1.05, null, 3, .4);
-  kutu(3.0, .16, 2.3, M.tas2, 0, ZEMIN + .02, 0);                  // set
+  const SET = kutu(3.0, .16, 2.3, M.tas2, 0, ZEMIN + .02, 0);      // set
   mazgal(0, ZEMIN + .1, 0, 3.0, 2.3, .14);
   // set altında kemerli istinat duvarı
   kutu(2.8, .5, 2.1, M.tas, 0, ZEMIN - .25, 0);
@@ -4460,6 +4460,107 @@ syncDirty = SYNC.kirli || (() => {});
     o.l.forEach((mx, i) => m.setMatrixAt(i, mx));
     m.castShadow = m.receiveShadow = true; Y.add(m);
   });
+  // ================= botanik: kayalığın üstünde, yapıyla birlikte döner; boylar camiyle orantılı =================
+  // servi ≈ minarenin yarısı, çınar kubbe kasnağı hizasında; yerleri kayaya yukarıdan ışın atılarak bulunur
+  const P = new THREE.Group(); Y.add(P);
+  const yaprakM = new THREE.MeshStandardMaterial({color: 0xa29e90, roughness: 1, flatShading: true});   // yaprak taneleri açık: tepe dokulu görünsün
+  const tacM = new THREE.MeshStandardMaterial({color: 0x5c594f, roughness: 1, flatShading: true});
+  const kabukM = new THREE.MeshStandardMaterial({color: 0x4a443c, roughness: 1, flatShading: true});
+  let tohum = 20261129; const rnd = () => (tohum = (tohum * 16807) % 2147483647) / 2147483647;
+  const yaprakG = new THREE.TetrahedronGeometry(.026, 0), otG = new THREE.ConeGeometry(.006, .07, 4);
+  const q = new THREE.Quaternion(), e3 = new THREE.Euler(), sc3 = new THREE.Vector3(), ps = new THREE.Vector3(), mx4 = new THREE.Matrix4();
+  function bitki(p){ const g = new THREE.Group(); g.position.copy(p); g.position.y -= .015; g.rotation.y = rnd() * 6.3; g.userData = {salin: .6 + rnd() * .8, faz: rnd() * 6, yaprak: [], ot: []}; P.add(g); return g; }
+  function ekle(g, m, x, y, z){ m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; }
+  function topak(g, x, y, z, r, sy = 1){
+    const geo = new THREE.IcosahedronGeometry(r, 1), p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++){ v.fromBufferAttribute(p, i); v.multiplyScalar(1 + .28 * gurultu(v.x * 14 + x * 3, v.y * 14 + y, v.z * 14 + z * 3)); p.setXYZ(i, v.x, v.y * sy, v.z); }
+    geo.computeVertexNormals();
+    return ekle(g, new THREE.Mesh(geo, tacM), x, y, z);
+  }
+  function serp(g, x, y, z, r, n, sy = 1){
+    for (let i = 0; i < n; i++){
+      const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, s = Math.sqrt(1 - u * u), rr = r * (.85 + rnd() * .3);
+      ps.set(x + Math.cos(a) * s * rr, y + u * rr * sy, z + Math.sin(a) * s * rr);
+      e3.set(rnd() * 6.3, rnd() * 6.3, rnd() * 6.3); q.setFromEuler(e3);
+      const k = .7 + rnd() * .7; sc3.set(k, k * .3, k * 1.7);
+      g.userData.yaprak.push(mx4.compose(ps, q, sc3).clone());
+    }
+  }
+  function otla(g, r, n){
+    for (let i = 0; i < n; i++){
+      const a = rnd() * 6.3, d = Math.sqrt(rnd()) * r;
+      ps.set(Math.cos(a) * d, .02, Math.sin(a) * d);
+      e3.set((rnd() - .5) * .8, rnd() * 6.3, (rnd() - .5) * .8); q.setFromEuler(e3);
+      sc3.set(1, .6 + rnd() * .9, 1);
+      g.userData.ot.push(mx4.compose(ps, q, sc3).clone());
+    }
+  }
+  function servi(g, h, r){
+    ekle(g, new THREE.Mesh(new THREE.CylinderGeometry(r * .12, r * .2, h * .12, 6), kabukM), 0, h * .06, 0);
+    const N = 12;
+    for (let k = 0; k < N; k++){
+      const t = k / (N - 1), rad = r * Math.pow(Math.sin(Math.PI * (.12 + .88 * t)), .55) * (1 - t * .55) + .012;
+      const yy = h * (.12 + .86 * t), jx = (rnd() - .5) * rad * .25, jz = (rnd() - .5) * rad * .25;
+      topak(g, jx, yy, jz, rad, 1.35);
+      serp(g, jx, yy, jz, rad * 1.03, Math.round(14 + rad * 160), 1.35);
+    }
+    ekle(g, new THREE.Mesh(new THREE.ConeGeometry(.014, .1, 5), tacM), 0, h + .03, 0);
+    otla(g, r * 1.4, 40);
+  }
+  function dal(g, p, yon, boy, kal, derin, olcek){
+    const son = p.clone().addScaledVector(yon, boy);
+    const orta = p.clone().lerp(son, .5).add(new THREE.Vector3((rnd() - .5) * boy * .2, 0, (rnd() - .5) * boy * .2));
+    ekle(g, new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p, orta, son]), 6, kal, 5, false), kabukM), 0, 0, 0);
+    if (derin <= 1){
+      const r = ((derin === 0 ? .3 : .24) + rnd() * .14) * olcek;
+      topak(g, son.x, son.y + r * .25, son.z, r, .72);
+      serp(g, son.x, son.y + r * .25, son.z, r * 1.05, derin === 0 ? 90 : 50, .72);
+      if (derin === 0) return;
+    }
+    const n = derin === 3 ? 3 : 2 + (rnd() > .4 ? 1 : 0);
+    for (let i = 0; i < n; i++){
+      const a = (i / n + rnd() * .25) * Math.PI * 2, egim = .8 + rnd() * .5;
+      const yeni = yon.clone().multiplyScalar(.35).add(new THREE.Vector3(Math.cos(a) * egim, .38 + rnd() * .3, Math.sin(a) * egim * .6)).normalize();
+      dal(g, son, yeni, boy * (.68 + rnd() * .14), kal * .6, derin - 1, olcek);
+    }
+  }
+  function cinar(g, s){ dal(g, new THREE.Vector3(), new THREE.Vector3(-.05, 1, .02).normalize(), .85 * s, .12 * s, 3, s); otla(g, .5 * s, 70); }
+  function cali(g, r){ topak(g, 0, r * .55, 0, r, .7); serp(g, 0, r * .55, 0, r * 1.03, Math.round(r * 420), .7); if (rnd() > .4){ topak(g, r * 1.1, r * .4, r * .3, r * .7, .7); serp(g, r * 1.1, r * .4, r * .3, r * .72, Math.round(r * 260), .7); } otla(g, r * 1.8, 30); }
+  function bitir(g){
+    if (g.userData.yaprak.length){ const m = new THREE.InstancedMesh(yaprakG, yaprakM, g.userData.yaprak.length); g.userData.yaprak.forEach((x, i) => m.setMatrixAt(i, x)); m.castShadow = m.receiveShadow = true; g.add(m); }
+    if (g.userData.ot.length){ const m = new THREE.InstancedMesh(otG, tacM, g.userData.ot.length); g.userData.ot.forEach((x, i) => m.setMatrixAt(i, x)); m.castShadow = m.receiveShadow = true; g.add(m); }
+  }
+  // yer bul: yukarıdan aşağı ışın; ilk çarptığı şey kaya ya da set değilse (yapı, mazgal…) orası olmaz
+  Y.updateMatrixWorld(true);
+  const isin = new THREE.Raycaster(), asagi = new THREE.Vector3(0, -1, 0), engel = Y.children.filter(o => o !== P);
+  const dolu = [];
+  function yer(x, z, bosluk){
+    isin.set(new THREE.Vector3(x, 6, z), asagi);
+    const h = isin.intersectObjects(engel, false)[0];
+    if (!h || !(h.object === SET || (h.object.material === M.kaya && h.point.y > ZEMIN - .35))) return null;
+    if (h.face && h.face.normal.y < .55 && h.object.material === M.kaya) return null;   // çok dik yamaç
+    if (dolu.some(([a, b, r]) => Math.hypot(a - x, b - z) < r + bosluk)) return null;
+    dolu.push([x, z, bosluk]); return h.point;
+  }
+  // avlu: setin üstünde, duvar diplerinde; taç kapının iki yanında serviler
+  const PLAN = [
+    ['servi', -.82, 1.03], ['servi', .82, 1.03], ['servi', -.82, -1.03], ['servi', .82, -1.03], ['servi', 1.36, .6], ['servi', -1.36, .55],
+    ['cinar', -1.3, .98],
+    ['cali', -.62, 1.05], ['cali', .62, 1.05], ['cali', 1.05, 1.06], ['cali', 1.36, .25], ['cali', -1.36, .22], ['cali', -.62, -1.05], ['cali', .62, -1.05], ['cali', 1.0, -1.06], ['cali', -1.05, -1.06],
+  ];
+  const yedek = (x, z, k) => [[0, 0], [.05, 0], [-.05, 0], [0, .04], [0, -.04], [.08, .04], [-.08, -.04]].map(([a, b]) => [x + a * k, z + b * k]);
+  PLAN.forEach(([tur, x, z]) => {
+    const bos = tur === 'cinar' ? .2 : tur === 'servi' ? .1 : .07;
+    for (const [xx, zz] of yedek(x, z, 1)){
+      const p = yer(xx, zz, bos); if (!p) continue;
+      const g = bitki(p);
+      if (tur === 'servi') servi(g, 1.3 + rnd() * .5, .15 + rnd() * .04);
+      else if (tur === 'cinar') cinar(g, .55 + rnd() * .08);
+      else cali(g, .07 + rnd() * .04);
+      bitir(g); break;
+    }
+  });
+  function salla(t){ P.children.forEach(g => { const s = g.userData.salin || 0; g.rotation.z = Math.sin(t * .9 + g.userData.faz) * .01 * s; g.rotation.x = Math.sin(t * .7 + g.userData.faz * 1.3) * .005 * s; }); }
 
   // ışık: sert ana ışık + gölge, zayıf dolgu
   sahne.add(new THREE.HemisphereLight(0xffffff, 0x1a1a1a, .4));
@@ -4583,6 +4684,7 @@ syncDirty = SYNC.kirli || (() => {});
     const dt = Math.min(.05, (simdi - onceki) / 1000), f = Math.min(2.5, dt * 60); onceki = simdi;
     if (!RM) donus += dt * .11;
     Y.rotation.y = donus;
+    if (!RM) salla(simdi / 1000);
     vmx *= Math.pow(.86, f); vmy *= Math.pow(.86, f);
     renderer.setClearColor(0x000000, 0);
     renderer.setRenderTarget(hedef); renderer.clear(); renderer.render(sahne, kamera);

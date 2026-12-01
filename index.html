@@ -2703,7 +2703,7 @@ function paginate(){
   // biraz küçülür, yine sığmazsa o sayfanın içi kaydırılır.
   const {pw, ph} = geometry();
   const meas = document.createElement('div');
-  meas.className = 'rpg'; meas.style.cssText = `position:absolute;left:-99999px;top:0;width:${pw}px;height:${ph}px;visibility:hidden`;
+  meas.className = 'rpg'; meas.style.cssText = `position:absolute;left:-99999px;top:0;width:${pw}px;height:${ph}px;visibility:hidden;contain:strict`;   // ölçüm yalnız bu kutuda yeniden yerleşim yapsın
   const mx = Math.round(Math.max(30, Math.min(64, pw * .105)));
   reader.style.setProperty('--mx', mx + 'px');
   const body = document.createElement('div'); body.className = 'pb'; meas.appendChild(body); reader.appendChild(meas);
@@ -2727,10 +2727,15 @@ function paginate(){
     if (dip.childElementCount) sar.appendChild(dip);
     body.appendChild(sar); return sar;
   };
-  const enBuyuk = (sar, lo, hi) => {   // sığan en büyük ölçek; hiç sığmıyorsa null
+  const enBuyuk = (sar, lo, hi) => {   // sığan en büyük ölçek; hiç sığmıyorsa null (az ölçümle: oranla tahmin, sonra düzelt)
     sar.style.setProperty('--k', hi); if (fits()) return hi;
-    sar.style.setProperty('--k', lo); if (!fits()) return null;
-    for (let n = 0; n < 6; n++){ const m = (lo + hi) / 2; sar.style.setProperty('--k', m); if (fits()) lo = m; else hi = m; }
+    const oran = body.clientHeight / Math.max(1, body.scrollHeight);
+    let k = Math.max(lo, Math.min(hi, hi * oran * .985));
+    sar.style.setProperty('--k', k); if (fits()){ lo = k; } else {
+      hi = k; sar.style.setProperty('--k', lo); if (!fits()) return null;
+    }
+    for (let n = 0; n < 2; n++){ const m = (lo + hi) / 2; sar.style.setProperty('--k', m); if (fits()) lo = m; else hi = m; }
+    sar.style.setProperty('--k', lo);
     return lo;
   };
   // 1) varsayılan boyutta (18) her sayfanın sığdığı ölçek → ortak ölçek K
@@ -2745,16 +2750,22 @@ function paginate(){
     reader.style.setProperty('--rfs', fsNow);
     store.set(kAnah, K);
   }
-  // 2) seçili boyutta sayfaları kur
-  const recs = [];
+  // 2) seçili boyutta sayfaları kur. Her sayfanın ölçeği bu ekran ve yazı ayarı için saklanır;
+  // sonraki açılışlarda ölçüm yapılmaz (ölçüm sayfa başına birkaç ms, 150 sayfada saniyeler eder).
+  const recs = [], sAnah = `KS:${pw}x${ph}:${ff}:${reader.style.getPropertyValue('--rfs')}:${K.toFixed(4)}:${BL.length}`;
+  const yaziHazir = !document.fonts || document.fonts.status === 'loaded';   // yazı tipi inmeden ölçülen değer saklanmaz
+  const sakli = yaziHazir ? store.get('ks', null) : null, ks0 = sakli && sakli.a === sAnah ? sakli.k : {}, ksYeni = {};
   for (const p of sayfalar){
     const sar = kur(p), parca = seg.get(p);
-    let k = enBuyuk(sar, K * .8, K), tasar = false;
-    if (k == null){ k = K * .8; tasar = true; }
+    let k, tasar = false;
+    if (ks0[p] != null){ k = Math.abs(ks0[p]); tasar = ks0[p] < 0; }
+    else { k = enBuyuk(sar, K * .8, K); if (k == null){ k = K * .8; tasar = true; } }
+    ksYeni[p] = +(tasar ? -k : k).toFixed(4);
     sar.style.setProperty('--k', k.toFixed(3));
     recs.push({start: [parca[0][0], parca[0][1]], pages: [p], first: p, no: p, html: body.innerHTML, k, tasar});
   }
   meas.remove();
+  if (yaziHazir) store.set('ks', {a: sAnah, k: ksYeni});
   return {recs, pw, ph};
 }
 function buildBook(){
@@ -2782,7 +2793,8 @@ function buildBook(){
   flip.on('flip', e => onFlip(e.data));
   book.querySelectorAll('.tapzone').forEach(z => z.addEventListener('click', ev => { ev.stopPropagation(); z.classList.contains('lz') ? prev() : next(); }));
   applyPm();
-  indexWords(); applyMarks();
+  indexWords();
+  try { applyMarks(); } catch (e){ console.warn('vurgular işlenemedi', e); }   // bir vurgu bozuk diye kitap açılmamazlık etmesin
   // konumu koru
   let target = 0;
   if (posKey){ const k = posKey[0] * 1e5 + posKey[1]; recs.forEach((r, i) => { if (r.start && r.start[0] * 1e5 + r.start[1] <= k) target = i; }); }
@@ -2989,14 +3001,72 @@ function indexWords(){
   document.querySelectorAll('#book .pb .s').forEach(el => SIDX.set(el.dataset.s, el));
 }
 const kOf = (b, i) => b * 100000 + i;
+// --- vurgu onarımı: kitap yeniden işlenince blok sırası değişebilir. Vurgu kaydındaki metin ve sayfa
+// numarasından yeni yeri bulunur; bulunamazsa vurgu metinde gösterilmez ama silinmez (Hâşiye'de durur).
+const _hlNorm = s => String(s || '').toLocaleLowerCase('tr').replace(/[^0-9a-zçğıöşüâîûéèäëïôœ]+/giu, ' ').trim();
+let _hlKelime = null;
+function _hlDizin(){
+  if (_hlKelime) return _hlKelime;
+  _hlKelime = BL.map(bl => { const o = []; bl.c.forEach((t, i) => { if (t[1] === 0){ const n = _hlNorm(t[0]); if (n) n.split(' ').forEach(w => o.push([w, i])); } }); return o; });
+  return _hlKelime;
+}
+function _hlBul(h){
+  const W = _hlNorm(h.text).split(' ').filter(Boolean); if (!W.length) return null;
+  const sayfa = b => BL[b].c.length ? BL[b].c[0][2] : null;
+  const D = _hlDizin(), p = +h.p || 0;
+  const aday = [], uzak = [];
+  for (let b = 0; b < BL.length; b++){ const sp = sayfa(b); (sp != null && Math.abs(sp - p) <= 2 ? aday : uzak).push(b); }
+  for (const grup of [aday, uzak]) for (const b0 of grup){
+    const d0 = D[b0];
+    for (let j = 0; j < d0.length; j++){
+      if (d0[j][0] !== W[0]) continue;
+      // kelimeleri bloklar boyunca sırayla eşle
+      let b = b0, k = j, ok = true, son = null;
+      for (let q = 0; q < W.length; q++){
+        while (b < BL.length && k >= D[b].length){ b++; k = 0; }
+        if (b >= BL.length || D[b][k][0] !== W[q]){ ok = false; break; }
+        son = [b, D[b][k][1]]; k++;
+      }
+      if (ok) return {b0, i0: d0[j][1], b1: son[0], i1: son[1]};
+    }
+  }
+  return null;
+}
+const _hlBakildi = new Set();
+function hlOnar(liste){
+  let degisti = false;
+  (liste || HL).forEach(h => {
+    const im = h.id + ':' + h.b0 + '.' + h.i0 + '-' + h.b1 + '.' + h.i1;
+    if (_hlBakildi.has(im)) return;
+    const gecerli = Number.isInteger(h.b0) && Number.isInteger(h.b1) && BL[h.b0] && BL[h.b1] && h.b0 <= h.b1;
+    if (h.free){
+      // serbest not: sayfasındaki ilk bloğa bağla
+      if (!gecerli || (h.p && BL[h.b0].c.length && Math.abs(BL[h.b0].c[0][2] - h.p) > 1)){
+        const b = BL.findIndex(bl => bl.c.length && bl.c[0][2] >= h.p);
+        if (b >= 0){ h.b0 = h.b1 = b; degisti = true; } else h.kayip = true;
+      }
+    } else {
+      let uyar = gecerli && h.i0 < BL[h.b0].c.length && h.i1 < BL[h.b1].c.length;
+      if (uyar && h.text) uyar = _hlNorm(hlText(h)) === _hlNorm(h.text);
+      if (!uyar){
+        const y = h.text ? _hlBul(h) : null;
+        if (y){ Object.assign(h, y); delete h.kayip; degisti = true; } else h.kayip = true;
+      } else delete h.kayip;
+    }
+    _hlBakildi.add(h.id + ':' + h.b0 + '.' + h.i0 + '-' + h.b1 + '.' + h.i1);
+  });
+  return degisti;
+}
 function eachTok(h, fn){
+  if (h.kayip || !BL[h.b0] || !BL[h.b1]) return;
   for (let b = h.b0; b <= h.b1; b++){
     const n = BL[b].c.length, s = b === h.b0 ? h.i0 : 0, e = b === h.b1 ? h.i1 : n - 1;
-    for (let i = s; i <= e; i++) if (BL[b].c[i][1] !== 2) fn(b, i);
+    for (let i = s; i <= e && i < n; i++) if (BL[b].c[i][1] !== 2) fn(b, i);
   }
 }
-function hlText(h){ const a = []; eachTok(h, (b, i) => { if (BL[b].c[i][1] === 0) a.push(BL[b].c[i][0]); }); return a.join(' '); }
+function hlText(h){ const a = []; const k = h.kayip; delete h.kayip; eachTok(h, (b, i) => { const t = BL[b].c[i]; if (t && t[1] === 0) a.push(t[0]); }); if (k) h.kayip = k; return a.join(' '); }
 function applyMarks(){
+  if (hlOnar()) store.set('vurgular', HL);
   const CLS = ['mk', 'mk-o', 'has-note', 'flash', ...COLORS.map(c => 'mk-' + c)];
   document.querySelectorAll('#book .pb .mk').forEach(el => { el.classList.remove(...CLS); delete el.dataset.h; });
   const sira = [...(grupGoster() ? HL.filter(h => !mine(h) && !h.free) : []), ...HL.filter(h => mine(h))];

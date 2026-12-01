@@ -1246,6 +1246,107 @@ body{letter-spacing:-.01em}
 .knrow button{all:unset;cursor:pointer;font-size:12px;color:var(--muted)}
 .knrow .kn-d{font-family:'Defter Alfabesi',var(--f-ui);font-size:16px}
 .nf-defter #hlNote,.nf-defter #pageBox textarea[data-p],.nf-defter #notesBox textarea{font-family:'Defter Alfabesi',var(--f-ui);font-size:17px;line-height:1.45}
+
+/* ===== Hesap sayfası: sağdan açılan panel; sitenin beyaz-siyah-lacivert dili ===== */
+.hsy{--h-ink:#111;--h-mut:#6E6E6E;--h-line:#E6E6E6;--h-soft:#F5F5F5;--h-lac:#1F3A78;--h-ok:#0F8A5F;--h-err:#C2412D;--h-warn:#9A5B0C;
+  position:fixed;inset:0;z-index:300;font:14px/1.5 "Inter","Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--h-ink);letter-spacing:-.005em}
+.hsy[hidden]{display:none}
+html.hsy-acik,html.hsy-acik body{overflow:hidden}
+.hsy-perde{position:absolute;inset:0;background:rgba(17,17,17,.32)}
+.hsy-cek{position:absolute;top:0;right:0;bottom:0;width:min(460px,100vw);background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.18);display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);animation:hsyGir .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes hsyGir{from{transform:translateX(24px);opacity:.4}}
+.hsy button,.hsy input,.hsy select{font:inherit;color:inherit}
+.hsy button{cursor:pointer}
+.hsy :focus-visible{outline:2px solid var(--h-lac);outline-offset:2px}
+.hsy-bas{padding:18px 20px 0;border-bottom:1px solid var(--h-line);flex:none}
+.hsy-ust{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hsy-eb,.hsy-kutu h3{font:500 11px/1 "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--h-mut)}
+.hsy-x{width:34px;height:34px;border-radius:50%;border:1px solid var(--h-line);background:#fff;font-size:18px;line-height:1;display:grid;place-items:center}
+.hsy-sekme{display:flex;gap:4px}
+.hsy-sekme button{border:0;background:none;padding:10px 12px 12px;font-weight:600;color:var(--h-mut);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:6px}
+.hsy-sekme button[aria-selected="true"]{color:var(--h-ink);border-bottom-color:var(--h-ink)}
+.hsy-sekme span{font:500 11px/1 "JetBrains Mono",monospace;background:var(--h-soft);border:1px solid var(--h-line);border-radius:999px;padding:3px 6px;color:var(--h-mut)}
+.hsy-govde{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px 20px 36px}
+.hsy-panel{display:flex;flex-direction:column;gap:14px}
+.hsy-kart{border-radius:18px;background:linear-gradient(130deg,var(--k1) 0%,var(--k2) 100%);color:#fff;padding:18px;position:relative;overflow:hidden}
+.hsy-kart::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(255,255,255,.16);box-shadow:0 0 0 22px rgba(255,255,255,.05),0 0 0 44px rgba(255,255,255,.035);pointer-events:none}
+.hsy-kart-ust{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.hsy-av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:400 22px/1 "Anton","Oswald","Arial Narrow",Impact,sans-serif;letter-spacing:.04em;background:#fff;color:var(--k2,#1F3A78);flex:none}
+.hsy-av.k{width:36px;height:36px;font-size:14px;background:var(--h-soft);color:var(--h-ink);border:1px solid var(--h-line)}
+.hsy-kim{min-width:0}
+.hsy-kim h2{margin:0;font:400 26px/1.02 "Anton","Oswald","Arial Narrow",Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.hsy-kim small{display:block;font-size:13px;opacity:.85;margin-top:4px;overflow-wrap:anywhere}
+.hsy-rozet{display:inline-block;font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.18);margin-top:8px}
+.hsy-say{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px;position:relative;z-index:1}
+.hsy-say div{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 4px;text-align:center}
+.hsy-say b{display:block;font:400 22px/1.1 "Anton","Oswald",Impact,sans-serif}
+.hsy-say span{font-size:11px;opacity:.82}
+.hsy-oku{position:relative;z-index:1;margin-top:12px;font-size:12.5px;opacity:.9}
+.hsy-kutu{border:1px solid var(--h-line);border-radius:16px;background:#fff}
+.hsy-kutu > h3{margin:0;padding:14px 16px 0}
+.hsy-kutu > h3.ara{padding-top:16px;border-top:1px solid var(--h-line);margin-top:4px}
+.hsy-sat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--h-line)}
+.hsy-kutu > h3 + .hsy-sat,.hsy-kutu > h3 + .hsy-alan,.hsy-kutu > h3 + .hsy-uye,.hsy-kutu > h3 + .hsy-kitap{border-top:0}
+.hsy-sat > span:first-child{color:var(--h-mut)}
+.hsy-sat b{font-weight:600;text-align:right;min-width:0;overflow-wrap:anywhere}
+.hsy-alan{display:flex;flex-direction:column;gap:6px;padding:12px 16px;border-top:1px solid var(--h-line);margin:0}
+.hsy-alan label{font-size:12.5px;color:var(--h-mut)}
+.hsy-sira{display:flex;gap:8px}
+.hsy input[type=text],.hsy input[type=email],.hsy input[type=password],.hsy select{height:40px;border:1px solid #DADADA;border-radius:10px;background:#fff;padding:0 12px;min-width:0}
+.hsy-sira input{flex:1}.hsy-sira select{flex:0 0 108px}
+.hsy input[readonly]{background:var(--h-soft);color:var(--h-mut)}
+.hsy-btn{height:40px;border-radius:999px;border:1px solid #D6D6D6;background:#fff;padding:0 16px;font-weight:600;white-space:nowrap}
+.hsy-btn.pri{background:var(--h-ink);border-color:var(--h-ink);color:#fff}
+.hsy-btn.sil{color:var(--h-err);border-color:#EBC9C1}
+.hsy-btn:disabled{opacity:.45;cursor:default}
+.hsy-dug{display:flex;gap:8px;flex-wrap:wrap}
+.hsy-ip{font-size:12.5px;color:var(--h-mut);margin:0}
+.hsy-msg{font-size:12.5px;margin:0;color:var(--h-mut)}
+.hsy-msg:empty{display:none}
+.hsy-msg.ok{color:var(--h-ok)}.hsy-msg.hata{color:var(--h-err)}
+.hsy-durum{display:inline-flex;align-items:center;gap:6px}
+.hsy-durum::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--h-ok);box-shadow:0 0 0 3px #E2F2EB;flex:none}
+.hsy-durum.kotu::before{background:var(--h-warn);box-shadow:0 0 0 3px #FBF1E1}
+.hsy-anahtar{position:relative;width:42px;height:24px;flex:none}
+.hsy-anahtar input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.hsy-anahtar i{position:absolute;inset:0;border-radius:999px;background:#D9D9D9;transition:background .2s}
+.hsy-anahtar i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.hsy-anahtar input:checked + i{background:var(--h-lac)}
+.hsy-anahtar input:checked + i::after{transform:translateX(18px)}
+.hsy-anahtar input:focus-visible + i{outline:2px solid var(--h-lac);outline-offset:2px}
+.hsy-uye{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--h-line)}
+.hsy-uad{flex:1;min-width:0}.hsy-uad b{display:block;font-weight:600}
+.hsy-uad small{color:var(--h-mut);font-size:12px;overflow-wrap:anywhere}
+.hsy-et{font:500 10px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;border-radius:999px;border:1px solid var(--h-line);color:var(--h-mut);white-space:nowrap}
+.hsy-et.yon{background:#EEF2FA;border-color:#D5DEF0;color:var(--h-lac)}
+.hsy-et.kur{background:var(--h-lac);border-color:var(--h-lac);color:#fff}
+.hsy-et.bek{background:#FBF1E1;border-color:#F0DDBE;color:var(--h-warn)}
+.hsy-mini{width:30px;height:30px;border-radius:50%;border:1px solid var(--h-line);background:#fff;color:var(--h-mut);display:grid;place-items:center;font-size:15px;line-height:1;flex:none;padding:0}
+.hsy-mini:disabled{opacity:.35;cursor:default}
+.hsy-birak{border:1.5px dashed #CFCFCF;border-radius:16px;background:var(--h-soft);padding:22px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:background .15s,border-color .15s}
+.hsy-birak.ust{background:#EEF2FA;border-color:var(--h-lac)}
+.hsy-birak b{font-size:15px}
+.hsy-ik{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--h-line);display:grid;place-items:center}
+.hsy-oniz{border:1px solid var(--h-line);border-radius:16px;overflow:hidden}
+.hsy-oniz[hidden]{display:none}
+.hsy-oust{display:flex;gap:14px;padding:16px;align-items:flex-start}
+.hsy-oust h4{margin:0;font:400 22px/1.05 "Anton","Oswald",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.hsy-kapak{width:58px;height:84px;border-radius:4px 8px 8px 4px;flex:none;display:flex;flex-direction:column;justify-content:space-between;padding:7px 6px;color:#fff;font:600 9px/1.05 "Inter",sans-serif;letter-spacing:.02em;text-transform:uppercase;box-shadow:inset 3px 0 0 rgba(0,0,0,.18);overflow:hidden}
+.hsy-kapak small{font:500 7px/1 "JetBrains Mono",monospace;opacity:.8}
+.hsy-deg{display:inline-block;margin-top:8px;font:500 11px/1 "JetBrains Mono",monospace;padding:6px 8px;border-radius:999px;background:#E2F2EB;color:var(--h-ok)}
+.hsy-deg.yeni{background:#EEF2FA;color:var(--h-lac)}
+.hsy-oz{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--h-line)}
+.hsy-oz div{padding:10px 16px;border-top:1px solid var(--h-line);min-width:0}
+.hsy-oz div:nth-child(-n+2){border-top:0}
+.hsy-oz div:nth-child(odd){border-right:1px solid var(--h-line)}
+.hsy-oz span{display:block;font-size:11.5px;color:var(--h-mut)}.hsy-oz b{font-weight:600}
+.hsy-kitap{display:flex;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--h-line)}
+.hsy-kitap .hsy-kapak{width:34px;height:48px;padding:4px;font-size:6px}
+.hsy-kb{flex:1;min-width:0}.hsy-kb b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hsy-kb small{color:var(--h-mut);font-size:12px;display:block}
+.hsy-ok{display:flex;flex-direction:column;gap:4px}.hsy-ok .hsy-mini{width:26px;height:22px;border-radius:7px;font-size:10px}
+@media (max-width:520px){ .hsy-bas,.hsy-govde{padding-left:16px;padding-right:16px} .hsy-say b{font-size:19px} }
 </style>
 </head>
 <body>
@@ -1429,6 +1530,14 @@ window.BULUT = (() => {
   const B = {sb: null, me: LSG('suffe.ben', null), uyeler: LSG('suffe.uyeler', {}), katalog: LSG('suffe.katalog', []), cevrimdisi: false, ayar: null};
   B.ad = uid => (B.uyeler[uid] && B.uyeler[uid].ad) || 'Bir üye';
   B.yonetici = () => !!(B.me && B.me.rol === 'yonetici');
+  // kurucu: halkaya ilk katılan hesap (grubu kuran). Kitap paketleri, kitap sırası ve Defter yazısı yalnız onda.
+  B.kurucuUid = LSG('suffe.kurucu', null);
+  B.kurucu = () => !!(B.me && B.kurucuUid && B.me.uid === B.kurucuUid);
+  B.uyeleriAl = rows => {
+    B.uyeler = {}; rows.forEach(u => B.uyeler[u.uid] = {ad: u.ad, rol: u.rol, katildi: u.katildi}); LSS('suffe.uyeler', B.uyeler);
+    const ilk = rows.filter(u => u.katildi).sort((a, b) => String(a.katildi).localeCompare(String(b.katildi)))[0];
+    if (ilk){ B.kurucuUid = ilk.uid; LSS('suffe.kurucu', ilk.uid); }
+  };
   const zaman = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg || 'zaman_asimi')), ms))]);
 
   // ---------- ekran ----------
@@ -1472,8 +1581,10 @@ window.BULUT = (() => {
         <p class="bhata" id="bHata">${esc(mesaj || '')}</p>
         <button class="bbtn" type="button" id="bGit">${mod === 'kayit' ? 'Hesap aç ve katıl' : 'Giriş yap'}</button>
       </form>
+      ${mod === 'giris' ? '<button class="blink" id="bUnut" type="button">Şifremi unuttum</button>' : ''}
       <button class="blink" id="bAyar">Sunucu ayarı</button>`);
     ekran.querySelectorAll('.bsekme button').forEach(b => b.onclick = () => girisEkrani(b.dataset.m));
+    if ($e('#bUnut')) $e('#bUnut').onclick = () => sifreUnutEkrani($e('#bEp').value.trim());
     $e('#bAyar').onclick = () => ayarEkrani();
     if (GOMULU) $e('#bAyar').hidden = true;
     $e('#bForm').addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); gonder(); } });
@@ -1509,6 +1620,65 @@ window.BULUT = (() => {
       }
     };
   }
+  // ---------- şifre sıfırlama ----------
+  const donusAdresi = () => location.origin + location.pathname;
+  function sifreUnutEkrani(ep){
+    goster(`<h1>Şifreni sıfırla</h1>
+      <p class="bacik">Hesabının e-postasını yaz; sana bir bağlantı gelir. Bağlantıyı açınca uygulama yeni şifreni sorar.</p>
+      <form id="bForm"><label>E-posta<input id="bEp" type="email" required autocomplete="email" value="${esc(ep || '')}"></label>
+      <p class="bhata" id="bHata"></p><button class="bbtn" type="button" id="bGit">Bağlantı gönder</button></form>
+      <button class="blink" id="bGeri">Girişe dön</button>`);
+    $e('#bGeri').onclick = () => girisEkrani();
+    $e('#bForm').onsubmit = ev => ev.preventDefault();
+    $e('#bGit').onclick = async () => {
+      const e = $e('#bEp').value.trim().toLowerCase(), h = $e('#bHata'), b = $e('#bGit');
+      if (!/^\S+@\S+\.\S+$/.test(e)){ h.textContent = 'Geçerli bir e-posta yaz.'; return; }
+      b.disabled = true; b.textContent = 'Gönderiliyor…';
+      try {
+        const {error} = await zaman(B.sb.auth.resetPasswordForEmail(e, {redirectTo: donusAdresi()}), 20000, 'Sunucu yanıt vermedi');
+        if (error) throw error;
+        goster(`<h1>E-postana bak</h1><p class="bacik"><b>${esc(e)}</b> adresine bir sıfırlama bağlantısı gönderildi. Birkaç dakika içinde gelmezse gereksiz kutusuna da bak.</p><button class="blink" id="bGeri">Girişe dön</button>`);
+        $e('#bGeri').onclick = () => girisEkrani();
+      } catch (x){
+        const m = String(x && x.message || x);
+        h.textContent = /rate|security purposes/i.test(m) ? 'Az önce bağlantı istendi; biraz bekleyip yeniden dene.' : 'Olmadı: ' + m;
+        b.disabled = false; b.textContent = 'Bağlantı gönder';
+      }
+    };
+  }
+  function yeniSifreEkrani(mesaj){
+    goster(`<h1>Yeni şifre</h1><p class="bacik">Hesabın için yeni bir şifre belirle.</p>
+      <form id="bForm"><label>Yeni şifre<input id="bS1" type="password" required minlength="8" autocomplete="new-password" placeholder="En az 8 karakter"></label>
+      <label>Yeni şifre (tekrar)<input id="bS2" type="password" required autocomplete="new-password"></label>
+      <p class="bhata" id="bHata">${esc(mesaj || '')}</p><button class="bbtn" type="button" id="bGit">Şifreyi kaydet</button></form>`);
+    $e('#bForm').onsubmit = ev => ev.preventDefault();
+    $e('#bGit').onclick = async () => {
+      const a = $e('#bS1').value, c = $e('#bS2').value, h = $e('#bHata'), b = $e('#bGit');
+      if (a.length < 8){ h.textContent = 'Şifre en az 8 karakter olmalı.'; return; }
+      if (a !== c){ h.textContent = 'İki şifre aynı değil.'; return; }
+      b.disabled = true; b.textContent = 'Kaydediliyor…';
+      try {
+        const {error} = await zaman(B.sb.auth.updateUser({password: a}), 20000, 'Sunucu yanıt vermedi');
+        if (error) throw error;
+        goster(`<h1>Şifren değişti</h1><p class="bacik">Artık yeni şifrenle girebilirsin.</p><button class="bbtn" id="bDevam">Suffeye gir</button>`);
+        $e('#bDevam').onclick = () => basla();
+      } catch (x){ h.textContent = 'Olmadı: ' + (x && x.message || x); b.disabled = false; b.textContent = 'Şifreyi kaydet'; }
+    };
+  }
+  // e-postadaki sıfırlama bağlantısıyla gelindiyse: oturumu kur, yeni şifreyi sor
+  async function kurtarma(){
+    const h = location.hash || '';
+    if (!/type=recovery|error_code=/.test(h)) return false;
+    const q = new URLSearchParams(h.slice(1));
+    history.replaceState(null, '', location.pathname + location.search);
+    if (q.get('error_code')){ girisEkrani('giris', q.get('error_code') === 'otp_expired' ? 'Sıfırlama bağlantısının süresi dolmuş; yeniden iste.' : 'Bağlantı geçersiz: ' + (q.get('error_description') || q.get('error_code'))); return true; }
+    try {
+      const {error} = await B.sb.auth.setSession({access_token: q.get('access_token'), refresh_token: q.get('refresh_token')});
+      if (error) throw error;
+      yeniSifreEkrani(); return true;
+    } catch (x){ girisEkrani('giris', 'Sıfırlama bağlantısı açılamadı: ' + (x && x.message || x)); return true; }
+  }
+  B.sifreUnut = ep => B.sb.auth.resetPasswordForEmail(ep, {redirectTo: donusAdresi()});
   function davetYokEkrani(ep){
     goster(`<h1>Davet bekleniyor</h1>
       <p class="bacik"><b>${esc(ep)}</b> henüz grubun davet listesinde değil. Yöneticiden seni bu e-postayla davet etmesini iste; davet edilince aşağıdaki düğmeye bas.</p>
@@ -1625,6 +1795,7 @@ window.BULUT = (() => {
     if (!B.ayar) return ayarEkrani();
     if (!window.supabase){ return goster('<h1>Yüklenemedi</h1><p class="bacik">Bağlantı kütüphanesi eksik.</p>'); }
     if (!B.sb) B.sb = window.supabase.createClient(B.ayar.url, B.ayar.key, {auth: {persistSession: true, autoRefreshToken: true, storageKey: 'suffe.oturum', detectSessionInUrl: false}});
+    if (await kurtarma()) return;
     let session = null;
     B.adim = 'oturum'; try { session = (await zaman(B.sb.auth.getSession(), 6000)).data.session; } catch {}
     const cevrim = navigator.onLine !== false;
@@ -1635,8 +1806,8 @@ window.BULUT = (() => {
         const {data, error} = await zaman(B.sb.rpc('katil', {p_ad: LSG('suffe.adim', '') || ''}), 9000);
         if (error){ if (/davet_yok/.test(error.message)) return davetYokEkrani(session.user.email); throw error; }
         B.me = {uid: data.uid, ad: data.ad, rol: data.rol, eposta: data.eposta}; LSS('suffe.ben', B.me);
-        const [uy, kt] = await Promise.all([zaman(B.sb.from('uyeler').select('uid,ad,rol'), 8000), zaman(B.sb.from('kitaplar').select('*').order('sira'), 8000)]);
-        if (!uy.error){ B.uyeler = {}; uy.data.forEach(u => B.uyeler[u.uid] = {ad: u.ad, rol: u.rol}); LSS('suffe.uyeler', B.uyeler); }
+        const [uy, kt] = await Promise.all([zaman(B.sb.from('uyeler').select('uid,ad,rol,katildi'), 8000), zaman(B.sb.from('kitaplar').select('*').order('sira'), 8000)]);
+        if (!uy.error) B.uyeleriAl(uy.data);
         if (!kt.error){ B.katalog = kt.data; LSS('suffe.katalog', B.katalog); }
       } catch (e){ B.cevrimdisi = true; B.sonHata = String(e && e.message || e); console.warn('bulut', e); }
     } else B.cevrimdisi = true;
@@ -3303,58 +3474,205 @@ const SYNC = (() => {
       .subscribe(st => { rt = st; if (st === 'SUBSCRIBED') cek(); });
   }
   async function uyeleriCek(){
-    const {data, error} = await sb.from('uyeler').select('uid,ad,rol'); if (error) return;
-    BU.uyeler = {}; data.forEach(u => BU.uyeler[u.uid] = {ad: u.ad, rol: u.rol}); LSS('suffe.uyeler', BU.uyeler);
+    const {data, error} = await sb.from('uyeler').select('uid,ad,rol,katildi'); if (error) return;
+    BU.uyeleriAl(data);
   }
   async function katalogCek(){
     const {data, error} = await sb.from('kitaplar').select('*').order('sira'); if (error) return;
     data.forEach(kitapGeldi);
   }
 
-  // ---------------- hesap menüsü ----------------
-  let menu = null;
-  function hesapMenu(btn){
-    if (!menu){ menu = document.createElement('div'); menu.className = 'pop bmenu'; document.body.appendChild(menu); document.addEventListener('mousedown', ev => { if (menu && !menu.hidden && !menu.contains(ev.target) && !ev.target.closest('.bcip')) menu.hidden = true; }); }
-    const saat = sonTam ? new Date(sonTam).toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit'}) : '—';
-    const uy = Object.entries(BU.uyeler);
-    menu.innerHTML = `<button class="x" aria-label="Kapat">×</button>
-      <span class="eyebrow-s">Hesap</span>
-      <div class="bben"><b>${esc(BU.me.ad)}</b><small>${esc(BU.me.eposta || '')}${BU.yonetici() ? ' · yönetici' : ''}</small></div>
-      <div class="bsat"><span>Durum</span><b>${navigator.onLine === false ? 'Çevrimdışı — değişiklikler bağlanınca gönderilecek' : hataMsg ? esc(hataMsg) : `Eşitlendi · ${saat}`}${rt === 'SUBSCRIBED' ? ' · canlı' : ''}</b></div>
-      <label class="bsat"><span>Grubun vurgularını metinde göster</span><input type="checkbox" id="bGrup" ${grupGoster() ? 'checked' : ''}></label>
-      <div class="bsat"><span>Halka · ${uy.length} üye</span><b>${uy.map(([, u]) => esc(u.ad)).join(', ')}</b></div>
-      <div class="bdugmeler"><button class="btn" id="bSimdi">Şimdi eşitle</button>${BU.yonetici() ? '<button class="btn" id="bYon">Yönetim</button>' : ''}<button class="btn" id="bCikis">Çıkış yap</button></div>
-      <div id="bYonetim" hidden></div>`;
-    placePop(menu, btn.getBoundingClientRect());
-    menu.querySelector('.x').onclick = () => menu.hidden = true;
-    menu.querySelector('#bGrup').onchange = ev => { store.set('grup', ev.target.checked); applyMarks(); refreshNoteViews(); };
-    menu.querySelector('#bSimdi').onclick = async () => { await cek(); await gonder(); hesapMenu(btn); };
-    menu.querySelector('#bCikis').onclick = ev => { const b = ev.currentTarget; if (!b.dataset.ok){ b.dataset.ok = 1; b.textContent = bekleyen ? `${bekleyen} değişiklik gönderilmedi — yine de çık` : 'Emin misin? Çık'; return; } BU.cikis(); };
-    const y = menu.querySelector('#bYon'); if (y) y.onclick = () => yonetim(menu.querySelector('#bYonetim'));
+  // ---------------- hesap sayfası (sağdan açılan panel) ----------------
+  // Profil: kişi kartı, ad, şifre, eşitleme · Halka: davet ve üyeler · Kitaplar (yalnız kurucu): paket ekle, sırala
+  let hs = null, hsSekme = 'profil', hsPaket = null;
+  const hsEsc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const basHarf = ad => String(ad || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toLocaleUpperCase('tr')).join('') || '?';
+  const rolAd = (uid, rol) => uid && uid === BU.kurucuUid ? 'kurucu' : rol === 'yonetici' ? 'yönetici' : 'üye';
+  const ayAdi = t => { try { return new Date(t).toLocaleDateString('tr-TR', {month: 'long', year: 'numeric'}); } catch { return ''; } };
+  async function hsSayilar(){
+    let v = 0, n = 0, h = 0; const kit = new Set();
+    BOOKS.forEach(b => { const a = LSG(pre(b.key) + 'vurgular', []); if (!Array.isArray(a)) return;
+      a.forEach(x => { if (x.u && x.u !== ME) return; if (x.note && String(x.note).trim()) n++; else v++; kit.add(b.key); }); });
+    try { (await EK.everything()).forEach(r => { if (mine(r) && r.eid !== '_kenar'){ h++; kit.add(r.book); } }); } catch {}
+    return {v, n, h, k: kit.size};
   }
-  async function yonetim(box){
-    box.hidden = false;
-    box.innerHTML = '<p class="meta">Yükleniyor…</p>';
-    const [{data: dv}, {data: uy}] = await Promise.all([sb.from('davetler').select('*').order('eklendi'), sb.from('uyeler').select('*').order('katildi')]);
-    const uyeEp = new Set((uy || []).map(u => u.eposta));
-    box.innerHTML = `<span class="eyebrow-s">Davet et</span>
-      <form class="bdavet" id="bDavet"><input type="email" id="bDep" placeholder="e-posta" required><select id="bDrol"><option value="uye">üye</option><option value="yonetici">yönetici</option></select><button class="btn pri">Davet et</button></form>
-      <p class="meta">Davet ettiğin kişi uygulamayı açıp bu e-postayla “Hesap aç” der. E-posta gönderilmez; ona sen haber ver.</p>
-      <div class="bliste">${(dv || []).map(d => `<div><span>${esc(d.eposta)} <small>${d.rol}${uyeEp.has(d.eposta) ? ' · katıldı' : ' · bekliyor'}</small></span>${d.eposta === BU.me.eposta ? '' : `<button data-ep="${esc(d.eposta)}" aria-label="Daveti kaldır">×</button>`}</div>`).join('')}</div>
-      <span class="eyebrow-s" style="margin-top:12px;display:block">Kitap paketi yükle</span>
-      <p class="meta">Yeni bölüm eklendiğinde sana verdiğim <code>…-paket.json</code> dosyasını seç. Yüklenince herkeste kendiliğinden güncellenir.</p>
-      <label class="btn" style="cursor:pointer;display:inline-block">Paket seç<input type="file" id="bPk" accept=".json,application/json" hidden></label>
-      <p class="meta" id="bPkDurum"></p>`;
-    box.querySelector('#bDavet').onsubmit = async ev => {
-      ev.preventDefault(); const ep = box.querySelector('#bDep').value.trim().toLowerCase();
-      const {error} = await sb.from('davetler').upsert({eposta: ep, rol: box.querySelector('#bDrol').value});
-      if (error) alertMsg(box, error.message); else yonetim(box);
+  function hesapMenu(){
+    if (!hs){
+      hs = document.createElement('div'); hs.className = 'hsy'; hs.hidden = true;
+      hs.innerHTML = `<div class="hsy-perde"></div><aside class="hsy-cek" role="dialog" aria-modal="true" aria-label="Hesap">
+        <div class="hsy-bas"><div class="hsy-ust"><span class="hsy-eb">Hesap</span><button class="hsy-x" aria-label="Kapat">×</button></div><div class="hsy-sekme" role="tablist"></div></div>
+        <div class="hsy-govde"></div></aside>`;
+      document.body.appendChild(hs);
+      hs.querySelector('.hsy-perde').onclick = hsKapat; hs.querySelector('.hsy-x').onclick = hsKapat;
+      document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && hs && !hs.hidden) hsKapat(); });
+    }
+    hs.hidden = false; document.documentElement.classList.add('hsy-acik');
+    hsCiz();
+  }
+  function hsKapat(){ if (hs){ hs.hidden = true; document.documentElement.classList.remove('hsy-acik'); } }
+  function hsCiz(){
+    const kurucu = BU.kurucu(), yon = BU.yonetici() || kurucu;
+    if (hsSekme === 'kitaplar' && !kurucu) hsSekme = 'profil';
+    const sek = [['profil', 'Profil', ''], ['halka', 'Halka', Object.keys(BU.uyeler).length]].concat(kurucu ? [['kitaplar', 'Kitaplar', BU.katalog.length]] : []);
+    const t = hs.querySelector('.hsy-sekme');
+    t.innerHTML = sek.map(([k, a, n]) => `<button role="tab" data-s="${k}" aria-selected="${k === hsSekme}">${a}${n !== '' ? ` <span>${n}</span>` : ''}</button>`).join('');
+    t.querySelectorAll('button').forEach(b => b.onclick = () => { hsSekme = b.dataset.s; hsCiz(); hs.querySelector('.hsy-govde').scrollTop = 0; });
+    const g = hs.querySelector('.hsy-govde');
+    if (hsSekme === 'profil') hsProfil(g); else if (hsSekme === 'halka') hsHalka(g, yon); else hsKitaplar(g);
+  }
+
+  // ---- Profil
+  async function hsProfil(g){
+    const me = BU.me, u = BU.uyeler[me.uid] || {}, rol = rolAd(me.uid, me.rol);
+    const saat = sonTam ? new Date(sonTam).toLocaleTimeString('tr-TR', {hour: '2-digit', minute: '2-digit'}) : '—';
+    const durumY = navigator.onLine === false ? 'Çevrimdışı · değişiklikler bağlanınca gider' : hataMsg ? hataMsg : `Eşitlendi · ${saat}${rt === 'SUBSCRIBED' ? ' · canlı' : ''}`;
+    const libSt = getComputedStyle(document.getElementById('lib') || document.body);
+    const c1 = libSt.getPropertyValue('--f-acik').trim() || '#1F3A78', c2 = libSt.getPropertyValue('--f-koyu').trim() || '#0E1E45';
+    const curKey = (() => { try { return localStorage.getItem('lib.current'); } catch { return null; } })();
+    const cur = BYKEY[curKey], curPg = cur ? LSG(pre(curKey) + 'page', null) : null;
+    g.innerHTML = `<section class="hsy-panel">
+      <div class="hsy-kart" style="--k1:${hsEsc(c1)};--k2:${hsEsc(c2)}">
+        <div class="hsy-kart-ust"><span class="hsy-av">${hsEsc(basHarf(me.ad))}</span>
+          <div class="hsy-kim"><h2>${hsEsc(me.ad)}</h2><small>${hsEsc(me.eposta || '')}</small>
+          <span class="hsy-rozet">${rol}${u.katildi ? ' · ' + hsEsc(ayAdi(u.katildi)) + "'dan beri" : ''}</span></div></div>
+        <div class="hsy-say" id="hsySay"><div><b>·</b><span>vurgu</span></div><div><b>·</b><span>not</span></div><div><b>·</b><span>hâşiye</span></div><div><b>·</b><span>kitap</span></div></div>
+        ${cur ? `<div class="hsy-oku">Şu an okuyor: <b>${hsEsc(cur.title)}</b>${curPg ? ' · s. ' + hsEsc(curPg) : ''}</div>` : ''}
+      </div>
+      <div class="hsy-kutu"><h3>Hesap bilgisi</h3>
+        <div class="hsy-alan"><label for="hsyAd">Görünen ad</label>
+          <div class="hsy-sira"><input type="text" id="hsyAd" value="${hsEsc(me.ad)}" autocomplete="name"><button class="hsy-btn" id="hsyAdK" disabled>Kaydet</button></div>
+          <p class="hsy-ip">Halkadakiler vurgularında ve notlarında bu adı görür.</p><p class="hsy-msg" id="hsyAdM"></p></div>
+        <div class="hsy-alan"><label>E-posta</label><input type="email" value="${hsEsc(me.eposta || '')}" readonly></div>
+        <div class="hsy-sat"><span>Rol</span><b>${rol.charAt(0).toLocaleUpperCase('tr') + rol.slice(1)}</b></div></div>
+      <div class="hsy-kutu"><h3>Şifre</h3>
+        <form class="hsy-alan" id="hsyS"><label for="hsyS1">Yeni şifre</label><input type="password" id="hsyS1" autocomplete="new-password" placeholder="En az 8 karakter">
+          <label for="hsyS2">Yeni şifre (tekrar)</label><input type="password" id="hsyS2" autocomplete="new-password">
+          <div class="hsy-dug"><button class="hsy-btn pri">Şifreyi değiştir</button></div><p class="hsy-msg" id="hsySM"></p></form>
+        <div class="hsy-alan"><label>Şifreni mi unuttun?</label><div class="hsy-dug"><button class="hsy-btn" id="hsyR">Sıfırlama bağlantısı gönder</button></div>
+          <p class="hsy-ip">E-postana bir bağlantı gelir; açınca uygulama yeni şifreni sorar.</p><p class="hsy-msg" id="hsyRM"></p></div></div>
+      <div class="hsy-kutu"><h3>Eşitleme</h3>
+        <div class="hsy-sat"><span>Durum</span><b class="hsy-durum${hataMsg || navigator.onLine === false ? ' kotu' : ''}">${hsEsc(durumY)}</b></div>
+        <label class="hsy-sat"><span>Grubun vurgularını metinde göster</span><span class="hsy-anahtar"><input type="checkbox" id="hsyG" ${grupGoster() ? 'checked' : ''}><i></i></span></label>
+        <div class="hsy-alan"><div class="hsy-dug"><button class="hsy-btn" id="hsyE">Şimdi eşitle</button></div></div></div>
+      <div class="hsy-dug" style="justify-content:flex-end"><button class="hsy-btn sil" id="hsyC">Çıkış yap</button></div></section>`;
+    hsSayilar().then(x => { const e = g.querySelector('#hsySay'); if (e) e.innerHTML = [[x.v, 'vurgu'], [x.n, 'not'], [x.h, 'hâşiye'], [x.k, 'kitap']].map(([a, b]) => `<div><b>${a.toLocaleString('tr-TR')}</b><span>${b}</span></div>`).join(''); });
+    const ad = g.querySelector('#hsyAd'), adK = g.querySelector('#hsyAdK'), msg = (id, t, ok) => { const e = g.querySelector(id); e.textContent = t; e.className = 'hsy-msg ' + (ok ? 'ok' : 'hata'); };
+    ad.oninput = () => adK.disabled = !ad.value.trim() || ad.value.trim() === me.ad;
+    adK.onclick = async () => {
+      const yeni = ad.value.trim(); adK.disabled = true;
+      const {error} = await sb.from('uyeler').update({ad: yeni}).eq('uid', me.uid);
+      if (error) return msg('#hsyAdM', 'Kaydedilemedi: ' + error.message);
+      sb.auth.updateUser({data: {ad: yeni}}).catch(() => {});
+      me.ad = yeni; LSS('suffe.ben', me); LSS('suffe.adim', yeni); if (BU.uyeler[me.uid]) BU.uyeler[me.uid].ad = yeni; LSS('suffe.uyeler', BU.uyeler);
+      hsProfil(g); cizDurum();
     };
-    box.querySelectorAll('[data-ep]').forEach(b => b.onclick = async () => { await sb.from('davetler').delete().eq('eposta', b.dataset.ep); yonetim(box); });
-    box.querySelector('#bPk').onchange = async ev => {
-      const d = box.querySelector('#bPkDurum');
-      try { await BU.paketYukle(ev.target.files[0], m => d.textContent = m); katalogCek(); }
-      catch (e){ d.textContent = 'Olmadı: ' + (e.message || e); }
+    g.querySelector('#hsyS').onsubmit = async ev => {
+      ev.preventDefault(); const a = g.querySelector('#hsyS1').value, b = g.querySelector('#hsyS2').value;
+      if (a.length < 8) return msg('#hsySM', 'Şifre en az 8 karakter olmalı.');
+      if (a !== b) return msg('#hsySM', 'İki şifre aynı değil.');
+      const {error} = await sb.auth.updateUser({password: a});
+      if (error) return msg('#hsySM', /different from the old/i.test(error.message) ? 'Yeni şifre eskisiyle aynı olamaz.' : 'Olmadı: ' + error.message);
+      g.querySelector('#hsyS1').value = g.querySelector('#hsyS2').value = ''; msg('#hsySM', 'Şifren değişti.', true);
+    };
+    g.querySelector('#hsyR').onclick = async ev => {
+      const b = ev.currentTarget; b.disabled = true;
+      const {error} = await BU.sifreUnut(me.eposta);
+      if (error){ b.disabled = false; return msg('#hsyRM', /rate|security purposes/i.test(error.message) ? 'Az önce istendi; biraz bekleyip yeniden dene.' : 'Olmadı: ' + error.message); }
+      msg('#hsyRM', 'Bağlantı e-postana gönderildi.', true);
+    };
+    g.querySelector('#hsyG').onchange = ev => { store.set('grup', ev.target.checked); applyMarks(); refreshNoteViews(); };
+    g.querySelector('#hsyE').onclick = async ev => { ev.currentTarget.textContent = 'Eşitleniyor…'; await cek(); await gonder(); if (hsSekme === 'profil') hsProfil(g); };
+    g.querySelector('#hsyC').onclick = ev => { const b = ev.currentTarget; if (!b.dataset.ok){ b.dataset.ok = 1; b.textContent = bekleyen ? `${bekleyen} değişiklik gönderilmedi · yine de çık` : 'Emin misin? Çık'; return; } BU.cikis(); };
+  }
+
+  // ---- Halka
+  async function hsHalka(g, yon){
+    const satir = (o) => `<div class="hsy-uye"><span class="hsy-av k">${hsEsc(o.ad ? basHarf(o.ad) : '·')}</span>
+      <span class="hsy-uad"><b>${hsEsc(o.ad || 'Davet bekliyor')}</b>${o.ep ? `<small>${hsEsc(o.ep)}</small>` : ''}</span>
+      <span class="hsy-et ${o.bek ? 'bek' : o.rol === 'kurucu' ? 'kur' : o.rol === 'yönetici' ? 'yon' : ''}">${o.bek ? 'bekliyor' : o.rol}</span>
+      ${o.sil ? `<button class="hsy-mini" data-ep="${hsEsc(o.ep)}" aria-label="${hsEsc(o.ep)} davetini kaldır">×</button>` : ''}</div>`;
+    if (!yon){
+      const l = Object.entries(BU.uyeler).map(([uid, u]) => ({ad: u.ad, rol: rolAd(uid, u.rol)}));
+      g.innerHTML = `<section class="hsy-panel"><div class="hsy-kutu"><h3>Halka · ${l.length} üye</h3>${l.map(satir).join('')}<div style="height:6px"></div></div></section>`;
+      return;
+    }
+    g.innerHTML = '<section class="hsy-panel"><p class="hsy-ip">Yükleniyor…</p></section>';
+    const [{data: dv}, {data: uy}] = await Promise.all([sb.from('davetler').select('*').order('eklendi'), sb.from('uyeler').select('*').order('katildi')]);
+    if (uy && uy.length) BU.uyeleriAl(uy);
+    const uyeEp = new Map((uy || []).map(u => [u.eposta, u]));
+    const kat = (uy || []).map(u => ({ad: u.ad, ep: u.eposta, rol: rolAd(u.uid, u.rol), sil: u.eposta !== BU.me.eposta && u.uid !== BU.kurucuUid && (dv || []).some(d => d.eposta === u.eposta)}));
+    const bek = (dv || []).filter(d => !uyeEp.has(d.eposta)).map(d => ({ad: '', ep: d.eposta, rol: d.rol === 'yonetici' ? 'yönetici' : 'üye', bek: true, sil: true}));
+    g.innerHTML = `<section class="hsy-panel">
+      <div class="hsy-kutu"><h3>Davet et</h3><form class="hsy-alan" id="hsyD">
+        <div class="hsy-sira"><input type="email" id="hsyDe" placeholder="e-posta" required><select id="hsyDr"><option value="uye">üye</option><option value="yonetici">yönetici</option></select></div>
+        <div class="hsy-dug"><button class="hsy-btn pri">Davet et</button></div>
+        <p class="hsy-ip">Davet ettiğin kişi uygulamayı açıp bu e-postayla “Hesap aç” der. E-posta gönderilmez; ona sen haber ver.</p><p class="hsy-msg" id="hsyDm"></p></form></div>
+      <div class="hsy-kutu"><h3>Halka · ${kat.length} üye</h3>${kat.map(satir).join('')}
+        ${bek.length ? `<h3 class="ara">Bekleyen davetler · ${bek.length}</h3>${bek.map(satir).join('')}` : ''}<div style="height:6px"></div></div></section>`;
+    g.querySelector('#hsyD').onsubmit = async ev => {
+      ev.preventDefault(); const ep = g.querySelector('#hsyDe').value.trim().toLowerCase();
+      const {error} = await sb.from('davetler').upsert({eposta: ep, rol: g.querySelector('#hsyDr').value});
+      if (error){ const m = g.querySelector('#hsyDm'); m.className = 'hsy-msg hata'; m.textContent = error.message; return; }
+      hsHalka(g, yon);
+    };
+    g.querySelectorAll('[data-ep]').forEach(b => b.onclick = async () => {
+      if (!b.dataset.ok){ b.dataset.ok = 1; b.textContent = '?'; b.title = 'Bir daha bas: daveti kaldır'; return; }
+      await sb.from('davetler').delete().eq('eposta', b.dataset.ep); hsHalka(g, yon);
+    });
+    hs.querySelector('.hsy-sekme [data-s="halka"] span') && (hs.querySelector('.hsy-sekme [data-s="halka"] span').textContent = kat.length);
+  }
+
+  // ---- Kitaplar (kurucu)
+  const kapakRenk = key => { const c = (window.__suffeKapak && window.__suffeKapak(key)) || ''; const m = c.match(/--c1:([^;]+);[^"]*--acc:([^;"]+)/); return m ? [m[1], m[2]] : ['#1F3A78', '#AFC0E2']; };
+  const kapakMini = (key, ad, alt) => { const [a, b] = kapakRenk(key); return `<div class="hsy-kapak" style="background:linear-gradient(160deg,${a},${a} 60%,${b})"><span>${hsEsc(ad)}</span>${alt ? `<small>${hsEsc(alt)}</small>` : ''}</div>`; };
+  function hsKitaplar(g){
+    const kat = BU.katalog.slice().sort((a, b) => (a.sira ?? 0) - (b.sira ?? 0));
+    g.innerHTML = `<section class="hsy-panel">
+      <label class="hsy-birak" id="hsyB"><span class="hsy-ik"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+        <b>Kitap paketi ekle</b><span class="hsy-ip">…-paket.json dosyasını buraya sürükle ya da seç</span><span class="hsy-btn" style="display:inline-flex;align-items:center;margin-top:4px">Dosya seç</span>
+        <input type="file" id="hsyF" accept=".json,application/json" hidden></label>
+      <p class="hsy-msg hata" id="hsyFm"></p>
+      <div class="hsy-oniz" id="hsyO" hidden></div>
+      <div class="hsy-kutu"><h3>Kitaplıktaki kitaplar</h3>${kat.map((r, i) => `<div class="hsy-kitap">${kapakMini(r.key, r.meta.title)}
+        <span class="hsy-kb"><b>${hsEsc(r.meta.title)}</b><small>${hsEsc((r.meta.tag || '').replace(/ işlendi$/, ''))} · sürüm ${r.surum} · ${((r.boyut || 0) / 1e6).toLocaleString('tr-TR', {maximumFractionDigits: 1})} MB</small></span>
+        <span class="hsy-ok"><button class="hsy-mini" data-up="${i}" aria-label="${hsEsc(r.meta.title)}: yukarı" ${i ? '' : 'disabled'}>▲</button><button class="hsy-mini" data-dn="${i}" aria-label="${hsEsc(r.meta.title)}: aşağı" ${i < kat.length - 1 ? '' : 'disabled'}>▼</button></span></div>`).join('')}<div style="height:6px"></div></div>
+      <p class="hsy-ip">Oklarla Hizâne'deki sırayı değiştir. Bir kitabın yeni bölümleri için yeni paketini yukarıya bırakman yeter.</p></section>`;
+    const sirala = async (i, j) => {
+      [kat[i], kat[j]] = [kat[j], kat[i]];
+      g.querySelectorAll('.hsy-ok button').forEach(b => b.disabled = true);
+      const isler = kat.map((r, n) => r.sira === n ? null : sb.from('kitaplar').update({sira: n}).eq('key', r.key).then(({error}) => { if (!error) r.sira = n; return error; })).filter(Boolean);
+      const hata = (await Promise.all(isler)).find(Boolean);
+      BU.katalog.sort((a, b) => (a.sira ?? 0) - (b.sira ?? 0)); LSS('suffe.katalog', BU.katalog);
+      hsKitaplar(g); if (hata){ const m = g.querySelector('#hsyFm'); m.textContent = 'Sıra kaydedilemedi: ' + hata.message; }
+    };
+    g.querySelectorAll('[data-up]').forEach(b => b.onclick = () => sirala(+b.dataset.up, +b.dataset.up - 1));
+    g.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => sirala(+b.dataset.dn, +b.dataset.dn + 1));
+    const bk = g.querySelector('#hsyB'), f = g.querySelector('#hsyF');
+    ['dragenter', 'dragover'].forEach(t => bk.addEventListener(t, e => { e.preventDefault(); bk.classList.add('ust'); }));
+    ['dragleave', 'drop'].forEach(t => bk.addEventListener(t, e => { e.preventDefault(); bk.classList.remove('ust'); }));
+    bk.addEventListener('drop', e => { const x = e.dataTransfer.files[0]; if (x) hsOku(g, x); });
+    f.onchange = () => { if (f.files[0]) hsOku(g, f.files[0]); f.value = ''; };
+  }
+  async function hsOku(g, file){
+    const em = g.querySelector('#hsyFm'), o = g.querySelector('#hsyO'); em.textContent = ''; o.hidden = true;
+    let p; try { p = JSON.parse(await file.text()); } catch { em.textContent = 'Bu dosya okunamadı; bir kitap paketi (.json) seç.'; return; }
+    if (!p || p.tur !== 'suffe-paket' || !p.key || !p.meta){ em.textContent = 'Bu dosya bir kitap paketi değil.'; return; }
+    const m = p.meta, d = p.d || {}, eski = BU.katalog.find(r => r.key === p.key);
+    hsPaket = file;
+    const oz = [['İşlenen', (m.tag || '—').replace(/ işlendi$/, '')], ['Sayfalar', `${m.first ?? '—'}–${m.last ?? '—'}`], ['Ad', (m.ad ?? (d.varliklar || []).length).toLocaleString('tr-TR')],
+      ['Bağlantı', (m.bag ?? (d.iliskiler || []).length).toLocaleString('tr-TR')], ['Bölüm', String((m.bolumler || d.bolumler || []).length)], ['Boyut', (file.size / 1e6).toLocaleString('tr-TR', {maximumFractionDigits: 1}) + ' MB']];
+    p = null;
+    o.innerHTML = `<div class="hsy-oust">${kapakMini(m.key || '', m.title, m.author)}<div style="min-width:0"><h4>${hsEsc(m.title)}</h4><div class="hsy-ip">${hsEsc([m.author, m.tr].filter(Boolean).join(' · '))}</div>
+        <span class="hsy-deg ${eski ? '' : 'yeni'}">${eski ? `Güncelleme · sürüm ${eski.surum} → ${eski.surum + 1}` : 'Yeni kitap · kitaplığa eklenecek'}</span></div></div>
+      <div class="hsy-oz">${oz.map(([a, b]) => `<div><span>${a}</span><b>${hsEsc(b)}</b></div>`).join('')}</div>
+      <div class="hsy-dug" style="padding:0 16px 16px"><button class="hsy-btn pri" id="hsyY">Yükle ve herkese gönder</button><button class="hsy-btn" id="hsyV">Vazgeç</button></div>
+      <p class="hsy-msg" id="hsyYm" style="padding:0 16px 14px"></p>`;
+    o.hidden = false; o.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    o.querySelector('#hsyV').onclick = () => { o.hidden = true; hsPaket = null; };
+    o.querySelector('#hsyY').onclick = async ev => {
+      const b = ev.currentTarget, ym = o.querySelector('#hsyYm'); b.disabled = true; o.querySelector('#hsyV').disabled = true;
+      try { await BU.paketYukle(hsPaket, t => { ym.className = 'hsy-msg'; ym.textContent = t; }); ym.className = 'hsy-msg ok'; b.textContent = 'Yüklendi'; await katalogCek(); hsPaket = null; setTimeout(() => { if (hsSekme === 'kitaplar' && hs && !hs.hidden) hsKitaplar(g); }, 2500); }
+      catch (e){ ym.className = 'hsy-msg hata'; ym.textContent = 'Olmadı: ' + (e.message || e); b.disabled = false; o.querySelector('#hsyV').disabled = false; }
     };
   }
   function alertMsg(box, m){ const p = document.createElement('p'); p.className = 'meta'; p.style.color = 'var(--t-olay)'; p.textContent = m; box.prepend(p); }
@@ -5090,7 +5408,7 @@ const KARA = [[239,355,240,355,241,356,242,356,242,355,241,355,242,355,243,355,2
 const KENAR = (() => {
   const LSG = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
   const LSS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const ozel = () => !!(window.BULUT && BULUT.yonetici && BULUT.yonetici());   // Defter Alfabesi seçimi yalnız bu hesapta
+  const ozel = () => !!(window.BULUT && BULUT.kurucu && BULUT.kurucu());   // Defter Alfabesi seçimi yalnız kurucuda
   const notYazi = () => ozel() ? LSG('lib.notYazi', 'n') : 'n';
   const yaziUygula = () => document.documentElement.classList.toggle('nf-defter', notYazi() === 'd');
   yaziUygula();

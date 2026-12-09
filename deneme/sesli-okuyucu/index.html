@@ -3223,7 +3223,7 @@ $('#rBack').onclick = openLib;
 const $i = id => document.getElementById(id);
 const LS = {get(k, d){ try { const v = localStorage.getItem('suffe.ses.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v){ try { localStorage.setItem('suffe.ses.' + k, JSON.stringify(v)); } catch (e) {} }};
 const SS = window.speechSynthesis;
-const opt = {fn: LS.get('fn', false), tr: LS.get('tr', false), cap: LS.get('cap', false), rate: LS.get('rate', 1), voice: LS.get('voice', ''), eng: LS.get('eng', 'piper'), pv: LS.get('pv', 'dfki')};
+const opt = {fn: LS.get('fn', false), tr: LS.get('tr', false), cap: LS.get('cap', false), rate: LS.get('rate', 1), voice: LS.get('voice', ''), eng: LS.get('eng', 'piper'), pv: LS.get('pv', 'dfki'), ton: LS.get('ton', 'yumusak')};
 const HEAD = new Set(['kicker', 'h1', 'h2', 'part', 'parttitle']);
 const ABR = new Set(['s','bkz','vd','agy','yak','vb','örn','c','yy','dr','st','no','mr','mrs','vs','çev','ed','bk','krş','vol','pp','ss','sf','ibid','op','cit','hz','r.a','a.s','m','h']);
 const ORDW = ['','Birinci','İkinci','Üçüncü','Dördüncü','Beşinci','Altıncı','Yedinci','Sekizinci','Dokuzuncu','Onuncu','On birinci','On ikinci','On üçüncü','On dördüncü','On beşinci','On altıncı','On yedinci','On sekizinci','On dokuzuncu','Yirminci'];
@@ -3410,7 +3410,10 @@ function voiceDef(k){
 const PP = {w: null, ready: null, res: null, rej: null, ls0: 1, cache: new Map(), busy: null, wait: new Map(), extra: null, last: 0};
 const mb = n => (n / 1048576).toFixed(n > 1e7 ? 0 : 1).replace('.', ',');
 function dlShow(m){ const s = m.label + ': ' + mb(m.got) + (m.total ? ' / ' + mb(m.total) : '') + ' MB'; $i('ttsA').textContent = 'Ses indiriliyor (ilk sefer)'; $i('ttsB').textContent = s; $i('ttsInfo').textContent = 'İndiriliyor · ' + s; }
-const ppKey = i => opt.pv + '|' + opt.rate + '|' + i;
+const ppKey = i => opt.pv + '|' + opt.rate + '|' + opt.ton + '|' + i;
+const TEMPO = 0.9;                       // Piper'ın doğal hızı anlatıcıdan ~%10 yavaş: 1,0× = anlatıcının temposu
+const PITCH = () => opt.ton === 'yumusak' ? 0.944 : 1;   // yumuşak: bir yarım ton pes, süre aynı kalır
+function padOf(i){ const u = U[i], o = ORD.indexOf(i), nx = U[ORD[o + 1]]; if (HEAD.has(u.k)) return 0.9; if (!nx || nx.b !== u.b) return 0.85; return 0.5; }
 function ppInit(){
   if (PP.ready) return PP.ready;
   if (!PP.w){
@@ -3431,19 +3434,31 @@ function ppInit(){
 }
 function pump(){
   if (!PP.w || PP.busy || PP.res) return;
-  let key, parts;
+  let key, parts, pad = null;
   if (PP.extra){ ({key, parts} = PP.extra); PP.extra = null; }
   else {
     const o = pos(); let i = null; for (let k = o; k < Math.min(ORD.length, o + 4); k++) if (!PP.cache.has(ppKey(ORD[k]))){ i = ORD[k]; break; }
-    if (i == null) return; key = ppKey(i); parts = chunkSegs(U[i].segs);
+    if (i == null) return; key = ppKey(i); parts = chunkSegs(U[i].segs); pad = padOf(i);
   }
-  PP.busy = key; PP.w.postMessage({type: 'synth', id: key, key, parts, ls: PP.ls0 / opt.rate});
+  PP.busy = key; PP.w.postMessage({type: 'synth', id: key, key, parts, pad: pad == null ? 0.3 : pad, ls: PP.ls0 * TEMPO * PITCH() / opt.rate});
 }
 function trim(){ if (PP.cache.size < 40) return; const keep = new Set(), o = pos(); for (let k = Math.max(0, o - 3); k < Math.min(ORD.length, o + 6); k++) keep.add(ppKey(ORD[k])); for (const k of [...PP.cache.keys()]) if (!keep.has(k)) PP.cache.delete(k); }
 function getPcm(key, parts){ if (PP.cache.has(key)) return Promise.resolve(PP.cache.get(key)); return new Promise(r => { PP.wait.set(key, () => r(PP.cache.get(key))); if (parts) PP.extra = {key, parts}; pump(); }); }
 let actx = null, src = null;
 function ac(){ if (!actx){ try { navigator.audioSession && (navigator.audioSession.type = 'playback'); } catch (e) {} actx = new (window.AudioContext || window.webkitAudioContext)(); } if (actx.state === 'suspended') actx.resume(); return actx; }
-function playPcm(a, onend){ const c = ac(), b = c.createBuffer(1, a.pcm.length, a.sr); b.copyToChannel(a.pcm, 0); const s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); src = s; s.onended = () => { if (src === s) src = null; onend(); }; s.start(); }
+let chain = null;
+function outNode(c){
+  if (opt.ton !== 'yumusak') return c.destination;
+  if (chain && chain.c === c) return chain.in;
+  // yumuşak ton: alt-orta frekanslarda sıcaklık, sert ve tiz bölgede yumuşatma, hafif sıkıştırma
+  const f = (type, fr, g, q) => { const n = c.createBiquadFilter(); n.type = type; n.frequency.value = fr; n.gain.value = g; if (q) n.Q.value = q; return n; };
+  const warm = f('lowshelf', 230, 2.5), harsh = f('peaking', 3000, -2.5, 1), air = f('highshelf', 5200, -5), cut = f('lowpass', 9500, 0);
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -24; comp.knee.value = 18; comp.ratio.value = 2.5; comp.attack.value = 0.01; comp.release.value = 0.25;
+  const g = c.createGain(); g.gain.value = 1.2;
+  warm.connect(harsh); harsh.connect(air); air.connect(cut); cut.connect(comp); comp.connect(g); g.connect(c.destination);
+  chain = {c, in: warm}; return warm;
+}
+function playPcm(a, onend){ const c = ac(), b = c.createBuffer(1, a.pcm.length, a.sr); b.copyToChannel(a.pcm, 0); const s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = PITCH(); s.connect(outNode(c)); src = s; s.onended = () => { if (src === s) src = null; onend(); }; s.start(); }
 async function sayPiper(u, my, done){
   try {
     if (!PP.cache.has(ppKey(u.i))) $i('ttsA').textContent = 'Hazırlanıyor…';
@@ -3555,6 +3570,7 @@ bar.innerHTML = `<div class="ttstoast" id="ttsToast" role="status"></div>
   <span class="sp"></span>
   <div class="ttsset" id="ttsSet" hidden>
     <label>Ses motoru<select id="ttsEng"><option value="piper">Piper: uygulamanın kendi sesi</option><option value="dev">Cihazın kendi sesi</option></select></label>
+    <label id="ttsTonL">Ses tonu<select id="ttsTon"><option value="yumusak">Yumuşak (önerilen)</option><option value="dogal">Doğal</option></select></label>
     <label id="ttsPvL">Piper sesi<select id="ttsPv"><option value="dfki">DFKI</option><option value="fahrettin">Fahrettin</option><option value="fettah">Fettah</option></select></label>
     <label id="ttsVL" hidden>Cihaz sesi<select id="ttsVoice"></select></label>
     <div>
@@ -3581,17 +3597,18 @@ const setRate = r => { opt.rate = Math.round(r * 10) / 10; LS.set('rate', opt.ra
 $i('ttsRate').textContent = fmt(opt.rate);
 const RATES = [0.8, 1, 1.2, 1.4, 1.6, 0.6];
 $i('ttsRate').onclick = () => { const k = RATES.findIndex(r => Math.abs(r - opt.rate) < .05); setRate(RATES[(k + 1) % RATES.length]); toast('Hız ' + fmt(opt.rate)); };
-const showEng = () => { $i('ttsPvL').hidden = opt.eng !== 'piper'; $i('ttsVL').hidden = opt.eng !== 'dev'; $i('ttsDel').hidden = opt.eng !== 'piper'; loadVoices(); };
+const showEng = () => { $i('ttsPvL').hidden = $i('ttsTonL').hidden = opt.eng !== 'piper'; $i('ttsVL').hidden = opt.eng !== 'dev'; $i('ttsDel').hidden = opt.eng !== 'piper'; loadVoices(); };
 $i('ttsSetB').onclick = () => { showEng(); $i('ttsSet').hidden = !$i('ttsSet').hidden; };
-$i('ttsEng').value = opt.eng; $i('ttsPv').value = opt.pv;
+$i('ttsEng').value = opt.eng; $i('ttsPv').value = opt.pv; $i('ttsTon').value = opt.ton;
+$i('ttsTon').onchange = e => { opt.ton = e.target.value; LS.set('ton', opt.ton); PP.cache.clear(); if (playing) speak(); };
 $i('ttsEng').onchange = e => { if (playing) stop(); opt.eng = e.target.value; LS.set('eng', opt.eng); showEng(); };
 $i('ttsPv').onchange = e => { if (playing) stop(); opt.pv = e.target.value; LS.set('pv', opt.pv); PP.cache.clear(); PP.ready = null; $i('ttsInfo').textContent = 'Yeni ses ilk oynatmada indirilecek (yaklaşık 63 MB).'; };
 $i('ttsVoice').onchange = e => { opt.voice = e.target.value; LS.set('voice', opt.voice); if (playing) speak(); };
 for (const [id, k] of [['ttsOFn', 'fn'], ['ttsOTr', 'tr'], ['ttsOCap', 'cap']]){ $i(id).checked = opt[k]; $i(id).onchange = e => { opt[k] = e.target.checked; LS.set(k, opt[k]); if (U){ order(); status(); } }; }
-const DEN = 'Merhaba. Bu, Suffe okuyucusunun sesli okuma denemesidir. Lloyd George, Bethmann Hollweg ve Poincaré gibi yabancı adlar kendi dillerine göre okunur.';
+const DEN = 'Merhaba. Bu, Suffe okuyucusunun sesli okuma denemesidir. Hafıza, hikâye, kâğıt ve ilan gibi kelimeler sözlükteki telaffuzuyla; Lloyd George ve Poincaré gibi adlar kendi dillerinde okunur.';
 $i('ttsTry').onclick = async () => { if (playing) stop(); halt();
   if (opt.eng === 'dev'){ if (SS){ const sg = segText(DEN); let k = 0; const nx = () => { if (k < sg.length){ const s = sg[k++]; utter(s.t, nx, s.l); } }; nx(); } return; }
-  ac(); const my = ++tok; try { await ppInit(); const a = await getPcm('deneme|' + opt.pv + '|' + opt.rate, chunkSegs(segText(DEN))); if (my === tok && a) playPcm(a, () => {}); $i('ttsInfo').textContent = 'Ses hazır. Deneme cümlesi ' + (PP.last / 1000).toFixed(1).replace('.', ',') + ' saniyede üretildi.'; } catch (e){ toast('Ses başlatılamadı: ' + e.message); } };
+  ac(); const my = ++tok; try { await ppInit(); const a = await getPcm('deneme|' + opt.pv + '|' + opt.rate + '|' + opt.ton, chunkSegs(segText(DEN))); if (my === tok && a) playPcm(a, () => {}); $i('ttsInfo').textContent = 'Ses hazır. Deneme cümlesi ' + (PP.last / 1000).toFixed(1).replace('.', ',') + ' saniyede üretildi.'; } catch (e){ toast('Ses başlatılamadı: ' + e.message); } };
 $i('ttsDel').onclick = async () => { try { await caches.delete('suffe-piper-v1'); } catch (e) {} PP.ready = null; PP.cache.clear(); $i('ttsInfo').textContent = 'İndirilen sesler silindi. Bir sonraki oynatmada yeniden indirilir.'; };
 if (SS){ loadVoices(); SS.onvoiceschanged = loadVoices; }
 $i('rBack').addEventListener('click', () => stop());

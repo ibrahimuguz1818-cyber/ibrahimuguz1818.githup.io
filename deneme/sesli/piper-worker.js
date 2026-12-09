@@ -46,6 +46,7 @@ async function init(m) {
     sess = await O.InferenceSession.create(model, { executionProviders: ['wasm'] });
     voiceKey = m.voice.key;
   }
+  if (!LEX) { try { const j = JSON.parse(new TextDecoder().decode(await get(new URL('tr-lex.json', self.location.href).href, 'Telaffuz sözlüğü'))); LEX = j.lex || {}; } catch (e) { LEX = {}; } }
   postMessage({ type: 'ready', sr: cfg.audio.sample_rate, ls: cfg.inference.length_scale });
 }
 
@@ -68,10 +69,61 @@ function phonemize(text, voice) {
 // Yabancı dilin Türkçe seste olmayan sesleri en yakın Türkçe seslere çevrilir (Türk spikerin yabancı adı söyleyişi gibi)
 const FIX = {'ð':['d'],'θ':['t'],'ɐ':['a'],'ɑ':['a'],'ə':['ɛ'],'ɚ':['ɛ','ɾ'],'ɝ':['œ','ɾ'],'ɜ':['œ'],'ʲ':[],'x':['h'],'ʁ':['ɾ'],'̃':['n'],'ɒ':['ɔ'],'ʌ':['a'],'ç':['h'],'ŋ':['n','ɡ'],'ʏ':['y'],'ɵ':['ø'],'ɨ':['ɯ'],'ʔ':[],'ɬ':['l'],'ɕ':['ʃ'],'ʎ':['l','j'],'ɲ':['n','j'],'ɥ':['y'],'ʰ':[],'ˑ':[],'ɘ':['ɛ'],'ɞ':['œ'],'ɤ':['ɯ'],'ʉ':['y'],'ʍ':['w'],'ɱ':['m'],'ɣ':['ɡ'],'β':['v'],'ʋ':['v'],'ɦ':['h'],'ɹ':['ɾ']};
 let ID2 = null;
+// --- TDK telaffuz sözlüğü: uzun ünlüler (hafıza → ha:fıza) ve ince ünsüzler (hikâye, ilan, lazım) ---
+let LEX = null;
+const VOW = 'aeıioöuüâîû', VSYM = new Set([...'aeiouyøɯœɛɔɪʊæɑə']);
+const SUFS = 'ı i u ü a e ın in un ün nın nin nun nün da de ta te dan den tan ten nda nde ndan nden la le lar ler ya ye yı yi yu yü sı si su sü nı ni nu nü na ne ki ca ce ça çe cı ci cu cü çı çi çu çü lı li lu lü sız siz suz süz lık lik luk lük dır dir dur dür tır tir tur tür mız miz muz müz ken sal sel yla yle ıyla iyle uyla üyle ydı ydi dı di du dü tı ti tu tü ıdır idir'.split(' ').sort((a, b) => b.length - a.length);
+const parses = (r, d) => r === '' || (d < 3 && SUFS.some(s => r.startsWith(s) && parses(r.slice(s.length), d + 1)));
+const nvow = s => [...s].filter(c => VOW.includes(c)).length;
+function specOf(sp){ const u = sp.match(/u([\d.]+)/), p = sp.match(/p([\d.]+)/); return {L: u ? u[1].split('.').map(Number) : [], P: p ? p[1].split('.').map(Number) : [], l: /l/.test(sp.replace(/^u[\d.]*|p[\d.]*/g, '')), s: /s$/.test(sp)}; }
+function lexFind(w){
+  if (!LEX) return null;
+  if (LEX[w]) return {st: w, sp: specOf(LEX[w]), rest: ''};
+  for (let k = w.length - 1; k >= 4; k--){
+    const st = w.slice(0, k); if (!LEX[st]) continue;
+    const sp = specOf(LEX[st]), nv = nvow(st);
+    if (VOW.includes(st[st.length - 1]) && sp.L.includes(nv)) continue;   // -î sıfatları (tarihî, fikrî) yalnız tam eşleşmede
+    if (parses(w.slice(k), 0)) return {st, sp, rest: w.slice(k)};
+  }
+  return null;
+}
+function lexInfo(tok){
+  const w = tok.replace(/['’].*$/, '').replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase().replace(/[^a-zçğıöşüâîû]/g, '');
+  if (w.length < 3) return null;
+  const f = lexFind(w);
+  let L = [], P = [], l = false;
+  if (f){ const nv = nvow(f.st), vsuf = !!f.rest && VOW.includes(f.rest[0]); L = f.sp.L.filter(k => !f.sp.s || k < nv || vsuf); P = f.sp.P.slice(); l = f.sp.l; }
+  // yazıda şapkalı kâ, kû, gâ: önceki ünsüz incelir
+  let vi = 0; for (let i = 0; i < w.length; i++){ if (VOW.includes(w[i])){ vi++; if ('âû'.includes(w[i]) && i > 0 && 'kg'.includes(w[i - 1]) && !P.includes(vi)) P.push(vi); } }
+  return (L.length || P.length || l) ? {L, P, l} : null;
+}
+function adjust(syms, info){
+  const out = syms.slice(); let vi = 0;
+  for (let i = 0; i < out.length; i++){
+    if (!VSYM.has(out[i])) continue; vi++;
+    if (info.P.includes(vi)){ let j = i - 1; while (j >= 0 && 'ˈˌː'.includes(out[j])) j--; if (j >= 0){ if (out[j] === 'k') out[j] = 'c'; else if (out[j] === 'ɡ') out[j] = 'ɟ'; else if (out[j] === 'ɫ') out[j] = 'l'; } }
+    if (info.L.includes(vi) && out[i + 1] !== 'ː'){ out.splice(i + 1, 0, 'ː'); i++; }
+  }
+  return info.l ? out.map(s => s === 'ɫ' ? 'l' : s) : out;
+}
 const memo = new Map();
 async function symbols(seg) {
+  if (seg.l === 'tr' && LEX && !seg.raw) {
+    const toks = seg.t.split(/\s+/).filter(Boolean), out = []; let plain = [];
+    const flush = async () => { if (plain.length) { const s = await symbols({ l: 'tr', t: plain.join(' '), raw: 1 }); if (out.length) out.push(' '); out.push(...s); plain = []; } };
+    for (const tk of toks) {
+      const info = lexInfo(tk);
+      if (!info) { plain.push(tk); continue; }
+      await flush();
+      const mk = 'lx|' + tk; let s = memo.get(mk);
+      if (!s) { s = adjust(await symbols({ l: 'tr', t: tk, raw: 1 }), info); memo.set(mk, s); }
+      if (out.length) out.push(' '); out.push(...s);
+    }
+    await flush();
+    return out;
+  }
   const key = seg.l + '|' + seg.t;
-  if (seg.l !== 'tr' && memo.has(key)) return memo.get(key);
+  if ((seg.l !== 'tr' || seg.t.length < 40) && memo.has(key)) return memo.get(key);
   const lines = await phonemize(seg.t, seg.l === 'tr' ? cfg.espeak.voice : seg.l);
   const out = [];
   lines.forEach((ids, n) => {
@@ -81,7 +133,7 @@ async function symbols(seg) {
       if (seg.l !== 'tr' && FIX[s]) out.push(...FIX[s]); else out.push(s);
     }
   });
-  if (seg.l !== 'tr') { if (memo.size > 500) memo.clear(); memo.set(key, out); }
+  if (seg.l !== 'tr' || seg.t.length < 40) { if (memo.size > 3000) memo.clear(); memo.set(key, out); }
   return out;
 }
 async function idsOf(part) {
@@ -98,11 +150,11 @@ async function idsOf(part) {
   const ids = [...M['^'], ...M['_']];
   for (const s of syms) { const v = M[s]; if (v) ids.push(...v, ...M['_']); }
   ids.push(...M['$']);
-  return ids;
+  return ids.filter((x, k) => !(x === M[' '][0] && ids[k - 2] === M[' '][0]));
 }
 
 async function synth(m) {
-  const sr = cfg.audio.sample_rate, gap = new Float32Array(Math.round(sr * 0.12));
+  const sr = cfg.audio.sample_rate, gap = new Float32Array(Math.round(sr * 0.12)), tail = new Float32Array(Math.round(sr * (m.pad != null ? m.pad : 0.12)));
   const outs = [];
   for (const t of m.parts) {
     const ids = await idsOf(t);
@@ -116,6 +168,7 @@ async function synth(m) {
     const r = await sess.run(feeds);
     outs.push(r.output.data, gap);
   }
+  outs.pop(); outs.push(tail);
   const n = outs.reduce((a, x) => a + x.length, 0), pcm = new Float32Array(n); let o = 0;
   for (const x of outs) { pcm.set(x, o); o += x.length; }
   return pcm;
@@ -126,6 +179,7 @@ self.onmessage = async e => {
   try {
     if (m.type === 'init') await init(m);
     else if (m.type === 'synth') { const t0 = Date.now(); const pcm = await synth(m); postMessage({ type: 'audio', id: m.id, key: m.key, pcm, sr: cfg.audio.sample_rate, ms: Date.now() - t0 }, [pcm.buffer]); }
+    else if (m.type === 'phon') { await idsOf([{ l: 'tr', t: '.' }]); const out = []; for (const p of m.parts) out.push((await symbols(p)).join('')); postMessage({ type: 'phon', out }); }
     else if (m.type === 'flush') { try { await caches.delete(CACHE); } catch (x) {} voiceKey = null; postMessage({ type: 'flushed' }); }
   } catch (err) { postMessage({ type: 'error', id: m.id, msg: String(err && err.message || err) }); }
 };

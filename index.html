@@ -2802,6 +2802,7 @@ function buildBook(){
   flip.turnToPage(target);
   onFlip(flip.getCurrentPageIndex(), true);
   $('#paging').hidden = true;
+  if (window.__tts) window.__tts.rebuilt();
   if (window.__kenarCiz) window.__kenarCiz();
 }
 function onFlip(i, quiet){
@@ -2822,6 +2823,7 @@ function onFlip(i, quiet){
   if (tab === 'sema') drawGraph(); if (tab === 'harita') drawMap();
   if (selected) markWords(selected);
   if (window.__kenarCiz){ window.__kenarCiz(); setTimeout(window.__kenarCiz, 900); }
+  if (window.__tts) window.__tts.flipped();
 }
 const prev = () => flip && flip.flipPrev('top');
 const next = () => flip && flip.flipNext('top');
@@ -3216,6 +3218,414 @@ function openLib(){
   hidePop(); libRefresh();
 }
 $('#rBack').onclick = openLib;
+// ---- Sesli okuma (deneme): okuyucunun kendi sayfaları üzerinde cümle cümle okur ----
+{
+const $i = id => document.getElementById(id);
+const LS = {get(k, d){ try { const v = localStorage.getItem('suffe.ses.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v){ try { localStorage.setItem('suffe.ses.' + k, JSON.stringify(v)); } catch (e) {} }};
+const SS = window.speechSynthesis;
+const opt = {fn: LS.get('fn', false), tr: LS.get('tr', false), cap: LS.get('cap', false), rate: LS.get('rate', 1), voice: LS.get('voice', ''), eng: LS.get('eng', 'piper'), pv: LS.get('pv', 'dfki'), ton: LS.get('ton', 'yumusak')};
+const HEAD = new Set(['kicker', 'h1', 'h2', 'part', 'parttitle']);
+const ABR = new Set(['s','bkz','vd','agy','yak','vb','örn','c','yy','dr','st','no','mr','mrs','vs','çev','ed','bk','krş','vol','pp','ss','sf','ibid','op','cit','hz','r.a','a.s','m','h']);
+const ORDW = ['','Birinci','İkinci','Üçüncü','Dördüncü','Beşinci','Altıncı','Yedinci','Sekizinci','Dokuzuncu','Onuncu','On birinci','On ikinci','On üçüncü','On dördüncü','On beşinci','On altıncı','On yedinci','On sekizinci','On dokuzuncu','Yirminci'];
+const ROM = {I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10};
+function speakText(t){
+  return t.replace(/[*§¶]/g, '').replace(/\(\.\.\.\S?\)?/g, '').replace(/\[\.\.\.\]/g, '')
+   .replace(/\bs\.\s*(?=\d|[xivl]+\b)/g, 'sayfa ').replace(/\bbkz\./gi, 'bakınız').replace(/\bvd\./g, 've devamı').replace(/\bAgy\.?/g, 'aynı yer')
+   .replace(/\byak\./g, 'yaklaşık').replace(/\bvb\./g, 've benzeri').replace(/\börn\./g, 'örneğin').replace(/\byy\./g, 'yüzyıl').replace(/\bc\.\s*(?=[IVX\d])/g, 'cilt ').replace(/\bçev\./g, 'çeviren')
+   .replace(/%\s?(\d+(?:,\d+)?)/g, 'yüzde $1').replace(/(\d)\s*£/g, '$1 sterlin').replace(/£\s*(\d[\d.,]*)/g, '$1 sterlin').replace(/\s£\b/g, ' sterlin')
+   .replace(/(\d{1,4})\s?[-–]\s?(\d{1,4})\b/g, '$1 ile $2')
+   .replace(/\b(\d{1,2})\.\s(?=\p{L})/gu, (m, n) => ORDW[+n] ? ORDW[+n] + ' ' : m)
+   .replace(/\b(I{1,3}|IV|VI{0,3}|IX|X)\.\s(?=[A-ZÇĞİÖŞÜ])/g, (m, r) => ORDW[ROM[r]] + ' ')
+   .replace(/[“”"«»]/g, '').replace(/\s—\s|—/g, ', ').replace(/\s+/g, ' ').trim();
+}
+
+// --- yabancı kelimeler: hangi dilde okunacağı (İngilizce, Almanca, Fransızca; gerisi Türkçe) ---
+const TRCH = /[çğışİÇĞŞâîû]/;
+const STRONG = /w|q|x|ß|ä|[éèêëàôœ]|ck|sch|tz|aux$|eau/;            // Türkçe kelimede hiç geçmeyenler
+const WEAK = /th|sh|ph|ch|ee|oo|ou|ea|ie|ei|au|eu/;                     // Türkçede ek sınırında geçebilir (ithal, cephe): yalnız özel adlarda
+const DE_N = /^(bismarck|bülow|bethmann|hollweg|wilhelm|moltke|tirpitz|ludendorff|wehler|westarp|warburg|ballin|rothschild|helfferich|havenstein|wermuth|gerloff|erzberger|bassermann|schmoller|wagner|weber|kroboth|hentschel|keim|bernhardi|kehr|rathenau|delbrück|bebel|holstein|metternich|lichnowsky|jagow|zimmermann|falkenhayn|schlieffen|kaiser|heydebrand|spitzemberg|miquel|stresemann|hindenburg|bernstein)$/;
+const FR_N = /^(poincaré|caillaux|clemenceau|delcassé|joffre|jaurès|viviani|cambon|paléologue|briand|ribot|millerand|messimy)$/;
+const FW = new Set(['the','of','and','with','for','from','by','was','were','are','their','into','upon','von','und','der','die','das','des','dem','zu','zur','zum','mit','für','über','auf','im','ein','eine','et','les','du','des','aux','une','sur','avec']);
+const LP = {
+  de: [[DE_N, 6], [/sch|ß|tz|ä/, 2], [/mann$|berg|burg|stein|reich|ung$|keit|heit|steuer|amt$|kaiser|helm|bund|^(von|und|der|die|das|dem|zu|zur|zum|mit|für|über|auf|im|ein|eine)$/, 3], [/ei|ie|eu|au/, 1], [/^w[aeiouä]/, 1], [/[öü]/, 2], [/^v[aeiou]/, 1]],
+  fr: [[FR_N, 6], [/[éèêëàôœ]|eau|aux$|eux$|ille$|^(et|les|du|des|aux|une|sur|avec|la|le|de)$/, 3], [/oi|ou$|é/, 1]],
+  en: [[/th|sh|ee|oo|ea|ou/, 1], [/w/, 1], [/(ey|ry|ly|by|dy|ny|ty)$|ing$|tion$|^(the|of|and|with|for|from|by|is|was)$/, 2], [/ck|ph/, 1]]
+};
+function foreign(w, first){
+  const l = w.toLocaleLowerCase('tr');
+  if (!/^[\p{L}-]+$/u.test(w) || TRCH.test(w)) return false;
+  if (/[öü]/.test(l) && !/[äß]|sch|tz|ei|ie|eu|au|w/.test(l)) return false;   // ö/ü + Almanca iz yoksa Türkçe
+  if (FW.has(l) || STRONG.test(l) || DE_N.test(l) || FR_N.test(l)) return true;
+  if (!first && /^\p{Lu}/u.test(w) && (WEAK.test(l) || (w.length > 3 && /^Ll|(ey|ry|ly|by|dy|ny)$|mann$|berg$|burg$|stein$/.test(w)))) return true;
+  return false;
+}
+const trLook = w => TRCH.test(w) || (/[öü]/i.test(w) && !/[äß]|sch|tz|ei|ie|eu|au|w/i.test(w)) || /^(ve|ile|bir|bu|şu|da|de|ki|mi|ya|ama|gibi|için|olan|ise)$/i.test(w);
+function scoreOf(w){ const l = w.toLocaleLowerCase('tr'), s = {en: 0, de: 0, fr: 0}; for (const k in LP) for (const [re, n] of LP[k]) if (re.test(l)) s[k] += n; return s; }
+const LANG = {en: 'en-us', de: 'de', fr: 'fr'};
+// varlığın (kişi, kurum, eser) tam adına bakarak dilini bul: "William Gladstone" → metindeki "Gladstone" da İngilizce okunur
+const ENTL = new Map();
+function entLang(ei){
+  const id = FLOW.ids[ei]; if (ENTL.has(id)) return ENTL.get(id);
+  const e = E[id], ad = e ? String(e.ad || '').replace(/\([^)]*\)/g, ' ') : ''; let L = 'tr';
+  const ws = ad.split(/\s+/).map(w => w.replace(/[^\p{L}-]/gu, '')).filter(w => w && !trLook(w));
+  if (e && e.t !== 'yer' && ws.some((w, k) => foreign(w, false) || (k > 0 && foreign(w, true)))){
+    const s = {en: 0, de: 0, fr: 0}; ws.forEach(w => { const o = scoreOf(w); s.en += o.en; s.de += o.de; s.fr += o.fr; });
+    L = s.de > s.en && s.de >= s.fr ? 'de' : s.fr > s.en && s.fr > s.de ? 'fr' : 'en';
+  }
+  const r = {L, w: new Set(ws.map(w => w.toLocaleLowerCase('tr')))};
+  ENTL.set(id, r); return r;
+}
+const Q1 = /^[“"‘«(]/, Q2 = /[”"’»)][.,;:!?]*$/;
+// ws: [{w, e}] (e: varlık kimliği ya da -1). Döner: [{l, t, j}]
+function segWords(ws){
+  const n = ws.length, part = ws.map(x => {
+    const raw = x.w.replace(/^[“"‘«(\[]+/, '').replace(/[”"’»)\].,;:!?…]+$/, '');
+    const m = raw.match(/^(.+?)['’]([\p{L}]+)$/u);
+    return {raw, stem: m ? m[1] : raw, suf: m ? m[2] : ''};
+  });
+  const HN = part.map((p, i) => { if (ws[i].e < 0 || trLook(p.stem) || !/\p{L}/u.test(p.stem)) return null; const r = entLang(ws[i].e); return r.L !== 'tr' && r.w.has(p.stem.toLocaleLowerCase('tr')) ? r.L : null; });
+  const F = part.map((p, i) => !!HN[i] || foreign(p.stem, i === 0));
+  // tırnak içi başlıklar: kelimelerin çoğu yabancıysa hepsi
+  for (let i = 0; i < n; i++) if (Q1.test(ws[i].w)){ let j = i; while (j < n - 1 && !Q2.test(ws[j].w)) j++; const k = F.slice(i, j + 1).filter(Boolean).length; if (k && k * 2.5 >= j - i + 1) for (let q = i; q <= j; q++) if (!trLook(part[q].stem) && /\p{L}/u.test(part[q].stem) && !/^\d/.test(part[q].stem)) F[q] = true; i = j; }
+  // iki yabancı kelime arasında kalan kelime
+  for (let i = 1; i < n - 1; i++) if (!F[i] && F[i - 1] && F[i + 1] && !trLook(part[i].stem) && /^\p{Lu}\p{L}*$/u.test(part[i].stem)) F[i] = true;
+  // dizileri dillerine göre işaretle
+  const L = new Array(n).fill('tr');
+  for (let i = 0; i < n;){ if (!F[i]){ i++; continue; } let j = i; while (j + 1 < n && F[j + 1] && !/[.;:!?]$/.test(ws[j].w)) j++;
+    const s = {en: 0, de: 0, fr: 0}; for (let k = i; k <= j; k++){ const o = scoreOf(part[k].stem); s.en += o.en; s.de += o.de; s.fr += o.fr; if (HN[k]) s[HN[k]] += 8; }
+    const best = s.de > s.en && s.de >= s.fr ? 'de' : s.fr > s.en && s.fr > s.de ? 'fr' : 'en';
+    for (let k = i; k <= j; k++) L[k] = LANG[best]; i = j + 1; }
+  const out = [];
+  const push = (l, t, j) => { const last = out[out.length - 1]; if (last && last.l === l && !j) last.t += ' ' + t; else out.push({l, t, j: j ? 1 : 0}); };
+  ws.forEach((x, i) => {
+    if (L[i] === 'tr'){ push('tr', x.w); return; }
+    const p = part[i];
+    if (p.suf && p.suf !== 's'){ push(L[i], p.stem); push('tr', "'" + p.suf, 1); }
+    else push(L[i], x.w.replace(/[“”"«»‘]/g, ''));
+  });
+  return out.map(s => ({l: s.l, t: s.l === 'tr' ? speakText(s.t) : s.t.replace(/[“”"«»*§]/g, '').trim(), j: s.j})).filter(s => s.t);
+}
+const segText = str => segWords(str.split(/\s+/).filter(Boolean).map(w => ({w, e: -1})));
+const segStr = segs => segs.map(s => s.t).join(' ');
+// --- metni cümlelere böl (blok ve kelime sırasıyla; okuyucunun kelime kimlikleri korunur) ---
+let U = null, ORD = [], PAGES = [], cur = -1, playing = false, tok = 0, auto = false;
+const isWord = x => x[1] === 0;
+function endsAt(c, i){
+  const w = c[i][0]; if (!/[.!?…]["”’)»]*$/.test(w)) return false;
+  const core = w.replace(/["”’)»]+$/, '').replace(/[.!?…]+$/, '').replace(/^[(“"‘«]+/, '');
+  if (ABR.has(core.toLocaleLowerCase('tr')) || /^[A-ZÇĞİÖŞÜ]$/.test(core) || /^\d{1,2}$/.test(core) || /^[IVX]{1,4}$/.test(core)) return false;
+  let j = i + 1; while (j < c.length && !isWord(c[j])) j++;
+  return j >= c.length || /^[“"‘«(A-ZÇĞİÖŞÜ0-9]/.test(c[j][0]);
+}
+function build(){
+  U = [];
+  let head = null;
+  BL.forEach((bl, b) => {
+    const t = bl.t, c = bl.c;
+    if (t === 'ar') { head = null; return; }
+    if (t === 'tr'){
+      const cells = [[]]; let p = null;
+      c.forEach(x => { if (x[1] === 3) cells.push([]); else if (x[1] === 0){ cells[cells.length - 1].push(x[0]); if (p == null) p = x[2]; } });
+      const cs = cells.map(a => a.join(' ').trim());
+      let say;
+      if (!head){ head = cs; say = 'Tablo sütunları: ' + cs.filter(Boolean).join(', '); }
+      else say = cs[0] + ': ' + cs.slice(1).map((v, k) => (head[k + 1] || '') + ' ' + (v && v !== '-' ? v : 'veri yok')).join('; ');
+      U.push({b, i0: 0, i1: c.length - 1, p: p != null ? p : c[0][2], k: 'tr', segs: segText(say)});
+      return;
+    }
+    head = null;
+    let s = null;
+    for (let i = 0; i < c.length; i++){
+      const x = c[i];
+      if (x[1] !== 0){ if (s && x[1] === 1) s.i1 = i; continue; }
+      if (!s) s = {b, i0: i, i1: i, p: x[2], k: t, ws: []};
+      s.ws.push({w: x[0], e: x[3] == null ? -1 : x[3]}); s.i1 = i;
+      if (endsAt(c, i)){ let j = i + 1; while (j < c.length && c[j][1] === 1) j++; s.i1 = j - 1; i = j - 1; U.push(s); s = null; }
+    }
+    if (s) U.push(s);
+  });
+  U.forEach((u, i) => { u.i = i; if (u.ws){ u.segs = segWords(u.ws); delete u.ws; } });
+  PAGES = [...new Set(U.map(u => u.p))].sort((a, b) => a - b);
+  order();
+}
+const enabled = u => u.k === 'fn' ? opt.fn : u.k === 'tr' ? opt.tr : (u.k === 'cap' || u.k === 'cap2') ? opt.cap : true;
+function order(){
+  const by = new Map(); U.forEach(u => { if (!enabled(u)) return; if (!by.has(u.p)) by.set(u.p, [[], []]); by.get(u.p)[u.k === 'fn' ? 1 : 0].push(u.i); });
+  ORD = []; for (const p of PAGES){ const g = by.get(p); if (g) ORD.push(...g[0], ...g[1]); }
+}
+const pos = () => { let k = ORD.indexOf(cur); if (k < 0){ k = ORD.findIndex(i => i >= cur); if (k < 0) k = 0; } return k; };
+const firstOn = p => ORD.find(i => U[i].p >= p);
+// --- görünüm: okunan cümleyi işaretle, sayfayı izle ---
+let marked = [];
+function mark(){
+  marked.forEach(e => e.classList.remove('tts')); marked = [];
+  const u = U && U[cur]; if (!u || !$i('ttsBar') || $i('ttsBar').hidden) return;
+  for (let i = u.i0; i <= u.i1; i++){
+    const w = WIDX.get(u.b + '.' + i); if (w) marked.push(w);
+    if (i > u.i0){ const s = SIDX.get(u.b + '.' + i); if (s) marked.push(s); }
+  }
+  marked.forEach(e => e.classList.add('tts'));
+  const e0 = marked[0], pb = e0 && e0.closest('.pb.tasar');
+  if (pb){ const r = e0.getBoundingClientRect(), q = pb.getBoundingClientRect(); if (r.top < q.top || r.bottom > q.bottom) pb.scrollTop += r.top - q.top - q.height / 3; }
+}
+function follow(){ const u = U[cur]; if (u && !visible.includes(u.p)){ auto = true; go(u.p); } }
+const NAMES = {fn: 'Dipnot', tr: 'Tablo', cap: 'Tablo başlığı', cap2: 'Tablo notu', h1: 'Bölüm başlığı', h2: 'Ara başlık', kicker: 'Bölüm', part: 'Kısım', parttitle: 'Kısım', q: 'Alıntı', p: 'Paragraf', li: 'Madde', v: 'Dize'};
+function status(main){
+  const u = U && U[cur]; if (!u) return;
+  const paras = [...new Set(ORD.filter(i => U[i].p === u.p && U[i].k === 'p').map(i => U[i].b))], pi = paras.indexOf(u.b) + 1;
+  $i('ttsA').textContent = main || (playing ? 'Okunuyor' : 'Duraklatıldı');
+  $i('ttsB').textContent = 's. ' + u.p + ' · ' + (NAMES[u.k] || 'Metin') + (u.k === 'p' && pi > 0 ? ' ' + pi : '');
+}
+function at(i){ if (i == null || !U[i]) return; cur = i; mark(); follow(); status(); if (playing) speak(); }
+// --- konuşma motorları ---
+let voices = [];
+function chunks(t){ if (t.length <= 260) return [t]; const out = []; let r = t; while (r.length > 260){ let k = -1; for (const ch of [';', ':', ',', ' ']){ k = r.lastIndexOf(ch, 260); if (k > 80) break; } if (k <= 0) k = 260; out.push(r.slice(0, k + 1).trim()); r = r.slice(k + 1); } if (r.trim()) out.push(r.trim()); return out; }
+function chunkSegs(segs){
+  const flat = [];
+  for (const s of segs) if (s.l === 'tr' && s.t.length > 260) chunks(s.t).forEach((t, k) => flat.push({l: 'tr', t, j: k ? 0 : s.j, cut: k > 0})); else flat.push(s);
+  const out = []; let cur = [], len = 0;
+  for (const s of flat){ if (cur.length && (s.cut || len + s.t.length > 260) && !s.j){ out.push(cur); cur = []; len = 0; } cur.push(s); len += s.t.length + 1; }
+  if (cur.length) out.push(cur);
+  return out.length ? out : [[{l: 'tr', t: '.'}]];
+}
+const pickVoice = l => { if (l === 'tr') return voices.find(v => v.name === opt.voice); const p = l.slice(0, 2); return voices.find(v => v.lang && v.lang.toLowerCase().startsWith(p)) || voices.find(v => v.name === opt.voice); };
+function utter(text, onend, lang){
+  const ut = new SpeechSynthesisUtterance(text); ut.lang = 'tr-TR'; ut.rate = opt.rate;
+  const v = pickVoice(lang || 'tr'); if (v){ ut.voice = v; ut.lang = v.lang; }
+  ut.onend = onend; ut.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') onend(); };
+  SS.speak(ut);
+}
+function sayDev(u, my, done){
+  if (!SS){ stop('Bu tarayıcıda cihaz sesi yok'); return; }
+  const parts = u.segs.length ? u.segs : [{l: 'tr', t: '.'}]; let k = 0;
+  const nx = () => { if (my !== tok) return; if (k < parts.length){ const s = parts[k++]; utter(s.t, nx, s.l); return; } done(); };
+  setTimeout(nx, 40);
+}
+const abs = p => new URL(p, location.href).href;
+const BASES = {ortBase: 'https://cdnjs.cloudflare.com/ajax/libs/onnxruntime-web/1.18.0/', pwBase: 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize', phonJs: abs('ses/piper-phonemize.js')};
+function voiceDef(k){
+  const p = 'tr/tr_TR/' + k + '/medium/tr_TR-' + k + '-medium.onnx', H = ['https://huggingface.co/rhasspy/piper-voices/resolve/main/', 'https://huggingface.co/diffusionstudio/piper-voices/resolve/main/'];
+  return {key: k, onnx: H.map(h => h + p), json: H.map(h => h + p + '.json')};
+}
+const PP = {w: null, ready: null, res: null, rej: null, ls0: 1, cache: new Map(), busy: null, wait: new Map(), extra: null, last: 0};
+const mb = n => (n / 1048576).toFixed(n > 1e7 ? 0 : 1).replace('.', ',');
+function dlShow(m){ const s = m.label + ': ' + mb(m.got) + (m.total ? ' / ' + mb(m.total) : '') + ' MB'; $i('ttsA').textContent = 'Ses indiriliyor (ilk sefer)'; $i('ttsB').textContent = s; $i('ttsInfo').textContent = 'İndiriliyor · ' + s; }
+const ppKey = i => opt.pv + '|' + opt.rate + '|' + opt.ton + '|' + i;
+const TEMPO = 0.9;                       // Piper'ın doğal hızı anlatıcıdan ~%10 yavaş: 1,0× = anlatıcının temposu
+const PITCH = () => opt.ton === 'yumusak' ? 0.944 : 1;   // yumuşak: bir yarım ton pes, süre aynı kalır
+function padOf(i){ const u = U[i], o = ORD.indexOf(i), nx = U[ORD[o + 1]]; if (HEAD.has(u.k)) return 0.9; if (!nx || nx.b !== u.b) return 0.85; return 0.5; }
+function ppInit(){
+  if (PP.ready) return PP.ready;
+  if (!PP.w){
+    PP.w = new Worker('ses/piper-worker.js');
+    PP.w.onmessage = e => { const m = e.data;
+      if (m.type === 'prog') dlShow(m);
+      else if (m.type === 'ready'){ PP.ls0 = m.ls; PP.res && PP.res(); }
+      else if (m.type === 'audio'){ PP.busy = null; PP.cache.set(m.key, {pcm: m.pcm, sr: m.sr}); PP.last = m.ms; const w = PP.wait.get(m.key); if (w){ PP.wait.delete(m.key); w(); } pump(); }
+      else if (m.type === 'error'){ if (m.id == null && PP.rej) PP.rej(new Error(m.msg)); else { PP.busy = null; PP.cache.set(m.id, null); const w = PP.wait.get(m.id); if (w){ PP.wait.delete(m.id); w(); } pump(); } }
+    };
+    PP.w.onerror = e => { PP.rej && PP.rej(new Error(e.message || 'ses motoru açılamadı')); };
+  }
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+  PP.ready = new Promise((res, rej) => { PP.res = res; PP.rej = rej; }).then(() => { PP.res = PP.rej = null; $i('ttsInfo').textContent = 'Ses hazır ve bu tarayıcıda saklı; internetsiz de çalışır.'; },
+    e => { PP.res = PP.rej = null; PP.ready = null; $i('ttsInfo').textContent = 'Ses yüklenemedi: ' + e.message; throw e; });
+  PP.w.postMessage(Object.assign({type: 'init', voice: voiceDef(opt.pv)}, BASES));
+  return PP.ready;
+}
+function pump(){
+  if (!PP.w || PP.busy || PP.res) return;
+  let key, parts, pad = null;
+  if (PP.extra){ ({key, parts} = PP.extra); PP.extra = null; }
+  else {
+    const o = pos(); let i = null; for (let k = o; k < Math.min(ORD.length, o + 4); k++) if (!PP.cache.has(ppKey(ORD[k]))){ i = ORD[k]; break; }
+    if (i == null) return; key = ppKey(i); parts = chunkSegs(U[i].segs); pad = padOf(i);
+  }
+  PP.busy = key; PP.w.postMessage({type: 'synth', id: key, key, parts, pad: pad == null ? 0.3 : pad, ls: PP.ls0 * TEMPO * PITCH() / opt.rate});
+}
+function trim(){ if (PP.cache.size < 40) return; const keep = new Set(), o = pos(); for (let k = Math.max(0, o - 3); k < Math.min(ORD.length, o + 6); k++) keep.add(ppKey(ORD[k])); for (const k of [...PP.cache.keys()]) if (!keep.has(k)) PP.cache.delete(k); }
+function getPcm(key, parts){ if (PP.cache.has(key)) return Promise.resolve(PP.cache.get(key)); return new Promise(r => { PP.wait.set(key, () => r(PP.cache.get(key))); if (parts) PP.extra = {key, parts}; pump(); }); }
+let actx = null, src = null;
+function ac(){ if (!actx){ try { navigator.audioSession && (navigator.audioSession.type = 'playback'); } catch (e) {} actx = new (window.AudioContext || window.webkitAudioContext)(); } if (actx.state === 'suspended') actx.resume(); return actx; }
+let chain = null;
+function outNode(c){
+  if (opt.ton !== 'yumusak') return c.destination;
+  if (chain && chain.c === c) return chain.in;
+  // yumuşak ton: alt-orta frekanslarda sıcaklık, sert ve tiz bölgede yumuşatma, hafif sıkıştırma
+  const f = (type, fr, g, q) => { const n = c.createBiquadFilter(); n.type = type; n.frequency.value = fr; n.gain.value = g; if (q) n.Q.value = q; return n; };
+  const warm = f('lowshelf', 230, 2.5), harsh = f('peaking', 3000, -2.5, 1), air = f('highshelf', 5200, -5), cut = f('lowpass', 9500, 0);
+  const comp = c.createDynamicsCompressor(); comp.threshold.value = -24; comp.knee.value = 18; comp.ratio.value = 2.5; comp.attack.value = 0.01; comp.release.value = 0.25;
+  const g = c.createGain(); g.gain.value = 1.2;
+  warm.connect(harsh); harsh.connect(air); air.connect(cut); cut.connect(comp); comp.connect(g); g.connect(c.destination);
+  chain = {c, in: warm}; return warm;
+}
+function playPcm(a, onend){ const c = ac(), b = c.createBuffer(1, a.pcm.length, a.sr); b.copyToChannel(a.pcm, 0); const s = c.createBufferSource(); s.buffer = b; s.playbackRate.value = PITCH(); s.connect(outNode(c)); src = s; s.onended = () => { if (src === s) src = null; onend(); }; s.start(); }
+async function sayPiper(u, my, done){
+  try {
+    if (!PP.cache.has(ppKey(u.i))) $i('ttsA').textContent = 'Hazırlanıyor…';
+    await ppInit(); const a = await getPcm(ppKey(u.i)); if (my !== tok) return; if (!a){ done(); return; }
+    status(); playPcm(a, () => { if (my === tok) done(); }); pump(); trim();
+  } catch (e){ if (my === tok) stop('Ses başlatılamadı: ' + e.message); }
+}
+function halt(){ if (SS) SS.cancel(); if (src){ const s = src; src = null; try { s.stop(); } catch (e) {} } }
+function speak(){
+  const my = ++tok; halt();
+  const done = () => { if (my !== tok || !playing) return; const o = pos(); if (o + 1 >= ORD.length){ stop('Kitabın sonuna gelindi'); return; } at(ORD[o + 1]); };
+  (opt.eng === 'dev' ? sayDev : sayPiper)(U[cur], my, done);
+}
+function setPlay(on){ playing = on; $i('ttsPi').toggleAttribute('hidden', on); $i('ttsSi').toggleAttribute('hidden', !on); $i('ttsPlay').setAttribute('aria-label', on ? 'Duraklat' : 'Oynat'); }
+function stop(msg){ tok++; halt(); if (!$i('ttsBar')) return; setPlay(false); status(); if (msg) toast(msg); }
+function ensure(){ if (!U) build(); if (cur < 0 || !U[cur] || !visible.includes(U[cur].p)){ const f = firstOn(visible[0]); if (f != null) cur = f; } }
+function toggle(){
+  if (playing){ stop(); return; }
+  if (opt.eng === 'dev' && !SS){ toast('Bu tarayıcıda cihaz sesi yok; Piper motorunu seçin'); return; }
+  if (opt.eng === 'piper') ac();
+  ensure(); if (!enabled(U[cur])) cur = ORD[pos()];
+  setPlay(true); mark(); follow(); status(); speak();
+}
+// --- atlama: basış sayısı 380 ms içinde toplanır (1 paragraf, 2 sayfa, 3 başlık) ---
+const LBL = ['', 'Paragraf', 'Sayfa', 'Başlık'];
+const isHead = k => HEAD.has(U[ORD[k]].k) && !(U[ORD[k]].k === 'h1' && k > 0 && U[ORD[k - 1]].k === 'kicker');
+function jump(dir, n){
+  ensure(); const o = pos(), u = U[cur]; let t = null;
+  if (dir > 0){
+    if (n === 1) t = ORD.find((i, k) => k > o && U[i].b !== u.b);
+    else if (n === 2) t = ORD.find(i => U[i].p > u.p);
+    else { const k = ORD.findIndex((i, k) => k > o && isHead(k)); t = k < 0 ? null : ORD[k]; }
+  } else {
+    if (n === 1){ let k = o; while (k > 0 && U[ORD[k - 1]].b === u.b) k--; if (k === o && o > 0){ k = o - 1; const pb = U[ORD[k]].b; while (k > 0 && U[ORD[k - 1]].b === pb) k--; } t = ORD[k]; }
+    else if (n === 2){ const f = ORD.find(i => U[i].p === u.p); if (f !== cur) t = f; else { const pp = PAGES.filter(p => p < u.p && ORD.some(i => U[i].p === p)).pop(); t = pp == null ? null : ORD.find(i => U[i].p === pp); } }
+    else { let k = o; while (k >= 0 && !isHead(k)) k--; if (k === o || k < 0){ k = Math.min(k, o) - 1; while (k >= 0 && !isHead(k)) k--; } t = k < 0 ? ORD[0] : ORD[k]; }
+  }
+  if (t == null){ toast(dir > 0 ? 'İleride ' + LBL[n].toLocaleLowerCase('tr') + ' yok' : 'Daha geride ' + LBL[n].toLocaleLowerCase('tr') + ' yok'); return; }
+  toast((dir > 0 ? 'İleri: ' : 'Geri: ') + LBL[n] + ' · s. ' + U[t].p); at(t);
+}
+function presser(btn, dir){
+  const st = {n: 0, t: 0}, dots = [...btn.querySelectorAll('i')];
+  btn.addEventListener('click', () => {
+    st.n = Math.min(3, st.n + 1); dots.forEach((d, k) => d.classList.toggle('f', k < st.n)); toast((dir > 0 ? 'İleri: ' : 'Geri: ') + LBL[st.n] + '…');
+    clearTimeout(st.t); st.t = setTimeout(() => { const n = st.n; st.n = 0; dots.forEach(d => d.classList.remove('f')); jump(dir, n); }, 380);
+  });
+}
+let tt; function toast(m){ const e = $i('ttsToast'); e.textContent = m; e.classList.add('v'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('v'), 1400); }
+function loadVoices(){
+  if (!SS) return; voices = SS.getVoices();
+  const tr = voices.filter(v => /^tr/i.test(v.lang)), others = voices.filter(v => !/^tr/i.test(v.lang));
+  if (!opt.voice || !voices.some(v => v.name === opt.voice)) opt.voice = tr[0] ? tr[0].name : '';
+  $i('ttsVoice').innerHTML = (tr.length ? '<optgroup label="Türkçe">' + tr.map(v => '<option>' + esc(v.name) + '</option>').join('') + '</optgroup>' : '<option value="">Bu tarayıcıda Türkçe ses yok</option>') + (others.length ? '<optgroup label="Diğer diller">' + others.map(v => '<option>' + esc(v.name) + '</option>').join('') + '</optgroup>' : '');
+  $i('ttsVoice').value = opt.voice;
+}
+// --- arayüz ---
+const ICO = {
+  back: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 5h2v14H6zM19 6v12l-9-6z"/></svg>',
+  fwd: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16 5h2v14h-2zM5 6v12l9-6z"/></svg>',
+  play: '<svg id="ttsPi" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><svg id="ttsSi" hidden viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>',
+  ear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+  x: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+const css = document.createElement('style');
+css.textContent = `
+.reader{--tts:#1F3A78}.reader[data-rt="gece"]{--tts:#9DB8FF}
+.pb .w.tts,.pb .s.tts{background:color-mix(in srgb,var(--tts) 17%,transparent);box-shadow:0 2px 0 color-mix(in srgb,var(--tts) 55%,transparent);border-radius:2px}
+.ttsbar{position:relative;display:flex;align-items:center;gap:6px;padding:7px max(12px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));border-top:1px solid color-mix(in srgb,var(--text) 9%,transparent);background:var(--paper);color:var(--text);font-family:var(--f-ui)}
+.ttsbar button{font:inherit;color:inherit;cursor:pointer}
+.ttsbar [hidden],.ttsset[hidden]{display:none!important}
+.ttsbar .tb{width:44px;height:44px;border:0;border-radius:999px;background:none;display:grid;place-items:center;position:relative;flex:none}
+.ttsbar .tb:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
+.ttsbar .tb i{position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:color-mix(in srgb,var(--text) 18%,transparent)}
+.ttsbar .tb i:nth-of-type(1){left:15px}.ttsbar .tb i:nth-of-type(2){left:20px}.ttsbar .tb i:nth-of-type(3){left:25px}
+.ttsbar .tb i.f{background:var(--tts)}
+.ttsbar .tp{width:48px;height:48px;background:var(--text)!important;color:var(--paper)}
+.ttsbar .tst{flex:1;min-width:0;padding-left:8px;font-size:12px;line-height:1.3;color:var(--text-2)}
+.ttsbar .tst b{display:block;color:var(--text);font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttsbar .tst span{font-family:var(--f-mono);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.ttsbar .chip{height:34px;padding:0 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--text) 16%,transparent);background:none;font-family:var(--f-mono);font-size:12px;flex:none}
+.ttsbar .ib2{width:38px;height:38px;border:0;border-radius:999px;background:none;display:grid;place-items:center;flex:none;color:var(--text-2)}
+.ttsbar .ib2:hover{background:color-mix(in srgb,var(--text) 7%,transparent);color:var(--text)}
+.ttstoast{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);background:var(--text);color:var(--paper);padding:7px 14px;border-radius:999px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none;z-index:5}
+.ttstoast.v{opacity:1;transform:translate(-50%,0)}
+.ttsset{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(100% + 8px);width:min(340px,calc(100vw - 24px));background:var(--paper);color:var(--text);border:1px solid color-mix(in srgb,var(--text) 12%,transparent);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:14px 16px;display:grid;gap:10px;z-index:6;font-size:13.5px}
+.ttsset label{display:grid;gap:5px;color:var(--text-2);font-size:12.5px}
+.ttsset select{height:38px;border-radius:10px;border:1px solid color-mix(in srgb,var(--text) 15%,transparent);background:var(--paper);color:var(--text);padding:0 8px;font-size:14px}
+.ttsset .row{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--text);font-size:13.5px;min-height:34px;border-bottom:1px solid color-mix(in srgb,var(--text) 7%,transparent)}
+.ttsset .row input{width:18px;height:18px;accent-color:var(--tts)}
+.ttsset .inf{font-size:12px;line-height:1.45;color:var(--text-2)}
+.ttsset .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ttsset .two button{height:36px;border-radius:999px;border:1px solid color-mix(in srgb,var(--text) 16%,transparent);background:none;font-size:13px}
+.ttsset .help{font-size:12px;color:var(--text-2);line-height:1.45;border-top:1px solid color-mix(in srgb,var(--text) 7%,transparent);padding-top:8px}
+@media(max-width:560px){.ttsbar{flex-wrap:wrap;row-gap:2px}.ttsbar .tst{order:-1;flex-basis:100%;text-align:center;padding:0}.ttsbar .tst b,.ttsbar .tst span{display:inline}.ttsbar .tst span:before{content:" · "}.ttsbar .sp{flex:1}}
+`;
+document.head.appendChild(css);
+const bar = document.createElement('div');
+bar.className = 'ttsbar'; bar.id = 'ttsBar'; bar.hidden = true;
+bar.innerHTML = `<div class="ttstoast" id="ttsToast" role="status"></div>
+  <span class="sp"></span>
+  <button class="tb" id="ttsBack" aria-label="Geri: 1 bas paragraf, 2 bas sayfa, 3 bas başlık" title="Geri · 1 bas paragraf, 2 bas sayfa, 3 bas başlık">${ICO.back}<i></i><i></i><i></i></button>
+  <button class="tb tp" id="ttsPlay" aria-label="Oynat">${ICO.play}</button>
+  <button class="tb" id="ttsFwd" aria-label="İleri: 1 bas paragraf, 2 bas sayfa, 3 bas başlık" title="İleri · 1 bas paragraf, 2 bas sayfa, 3 bas başlık">${ICO.fwd}<i></i><i></i><i></i></button>
+  <div class="tst"><b id="ttsA">Sesli okuma</b><span id="ttsB">Oynata basın; bu sayfanın başından okur</span></div>
+  <button class="chip" id="ttsRate" aria-label="Okuma hızı">1,0×</button>
+  <button class="ib2" id="ttsSetB" aria-label="Ses ayarları" title="Ses ayarları">${ICO.gear}</button>
+  <button class="ib2" id="ttsX" aria-label="Sesli okumayı kapat" title="Kapat">${ICO.x}</button>
+  <span class="sp"></span>
+  <div class="ttsset" id="ttsSet" hidden>
+    <label>Ses motoru<select id="ttsEng"><option value="piper">Piper: uygulamanın kendi sesi</option><option value="dev">Cihazın kendi sesi</option></select></label>
+    <label id="ttsTonL">Ses tonu<select id="ttsTon"><option value="yumusak">Yumuşak (önerilen)</option><option value="dogal">Doğal</option></select></label>
+    <label id="ttsPvL">Piper sesi<select id="ttsPv"><option value="dfki">DFKI</option><option value="fahrettin">Fahrettin</option><option value="fettah">Fettah</option></select></label>
+    <label id="ttsVL" hidden>Cihaz sesi<select id="ttsVoice"></select></label>
+    <div>
+      <label class="row"><span>Dipnotları oku</span><input type="checkbox" id="ttsOFn"></label>
+      <label class="row"><span>Tabloları satır satır oku</span><input type="checkbox" id="ttsOTr"></label>
+      <label class="row"><span>Tablo ve şekil başlıklarını oku</span><input type="checkbox" id="ttsOCap"></label>
+    </div>
+    <div class="two"><button id="ttsTry">Sesi dinle</button><button id="ttsDel">İndirilenleri sil</button></div>
+    <div class="inf" id="ttsInfo">Piper ilk kullanımda bir kez yaklaşık 90 MB indirir, sonra bu tarayıcıda saklar.</div>
+    <div class="help">İleri / geri: 1 bas paragraf · 2 bas sayfa · 3 bas başlık. Geri, önce bulunduğun yerin başına döner.</div>
+  </div>`;
+$i('stage').after(bar);
+const eb = document.createElement('button');
+eb.className = 'ib'; eb.id = 'rTts'; eb.setAttribute('aria-label', 'Sesli okuma'); eb.title = 'Sesli okuma'; eb.innerHTML = ICO.ear;
+$i('rAa').before(eb);
+function openBar(){ bar.hidden = false; eb.classList.add('on'); repaginate(); }
+function closeBar(){ stop(); marked.forEach(e => e.classList.remove('tts')); marked = []; bar.hidden = true; $i('ttsSet').hidden = true; eb.classList.remove('on'); repaginate(); }
+eb.onclick = () => bar.hidden ? openBar() : closeBar();
+$i('ttsX').onclick = closeBar;
+$i('ttsPlay').onclick = toggle;
+presser($i('ttsFwd'), 1); presser($i('ttsBack'), -1);
+const fmt = r => r.toFixed(1).replace('.', ',') + '×';
+const setRate = r => { opt.rate = Math.round(r * 10) / 10; LS.set('rate', opt.rate); $i('ttsRate').textContent = fmt(opt.rate); PP.cache.clear(); if (playing) speak(); };
+$i('ttsRate').textContent = fmt(opt.rate);
+const RATES = [0.8, 1, 1.2, 1.4, 1.6, 0.6];
+$i('ttsRate').onclick = () => { const k = RATES.findIndex(r => Math.abs(r - opt.rate) < .05); setRate(RATES[(k + 1) % RATES.length]); toast('Hız ' + fmt(opt.rate)); };
+const showEng = () => { $i('ttsPvL').hidden = $i('ttsTonL').hidden = opt.eng !== 'piper'; $i('ttsVL').hidden = opt.eng !== 'dev'; $i('ttsDel').hidden = opt.eng !== 'piper'; loadVoices(); };
+$i('ttsSetB').onclick = () => { showEng(); $i('ttsSet').hidden = !$i('ttsSet').hidden; };
+$i('ttsEng').value = opt.eng; $i('ttsPv').value = opt.pv; $i('ttsTon').value = opt.ton;
+$i('ttsTon').onchange = e => { opt.ton = e.target.value; LS.set('ton', opt.ton); PP.cache.clear(); if (playing) speak(); };
+$i('ttsEng').onchange = e => { if (playing) stop(); opt.eng = e.target.value; LS.set('eng', opt.eng); showEng(); };
+$i('ttsPv').onchange = e => { if (playing) stop(); opt.pv = e.target.value; LS.set('pv', opt.pv); PP.cache.clear(); PP.ready = null; $i('ttsInfo').textContent = 'Yeni ses ilk oynatmada indirilecek (yaklaşık 63 MB).'; };
+$i('ttsVoice').onchange = e => { opt.voice = e.target.value; LS.set('voice', opt.voice); if (playing) speak(); };
+for (const [id, k] of [['ttsOFn', 'fn'], ['ttsOTr', 'tr'], ['ttsOCap', 'cap']]){ $i(id).checked = opt[k]; $i(id).onchange = e => { opt[k] = e.target.checked; LS.set(k, opt[k]); if (U){ order(); status(); } }; }
+const DEN = 'Merhaba. Bu, Suffe okuyucusunun sesli okuma denemesidir. Hafıza, hikâye, kâğıt ve ilan gibi kelimeler sözlükteki telaffuzuyla; Lloyd George ve Poincaré gibi adlar kendi dillerinde okunur.';
+$i('ttsTry').onclick = async () => { if (playing) stop(); halt();
+  if (opt.eng === 'dev'){ if (SS){ const sg = segText(DEN); let k = 0; const nx = () => { if (k < sg.length){ const s = sg[k++]; utter(s.t, nx, s.l); } }; nx(); } return; }
+  ac(); const my = ++tok; try { await ppInit(); const a = await getPcm('deneme|' + opt.pv + '|' + opt.rate + '|' + opt.ton, chunkSegs(segText(DEN))); if (my === tok && a) playPcm(a, () => {}); $i('ttsInfo').textContent = 'Ses hazır. Deneme cümlesi ' + (PP.last / 1000).toFixed(1).replace('.', ',') + ' saniyede üretildi.'; } catch (e){ toast('Ses başlatılamadı: ' + e.message); } };
+$i('ttsDel').onclick = async () => { try { await caches.delete('suffe-piper-v1'); } catch (e) {} PP.ready = null; PP.cache.clear(); $i('ttsInfo').textContent = 'İndirilen sesler silindi. Bir sonraki oynatmada yeniden indirilir.'; };
+if (SS){ loadVoices(); SS.onvoiceschanged = loadVoices; }
+$i('rBack').addEventListener('click', () => stop());
+// okuyucu kancaları: sayfa çevrilince ve kitap yeniden dizilince
+window.__ttsSeg = i => { if (!U) build(); return i == null ? U.length : U[i]; };
+window.__tts = {
+  flipped(){
+    if (!U || bar.hidden) return;
+    if (auto){ auto = false; mark(); return; }
+    if (U[cur] && visible.includes(U[cur].p)){ mark(); return; }
+    const f = firstOn(visible[0]); if (f == null) return;
+    if (playing){ at(f); toast('Okuma bu sayfadan devam ediyor'); } else { cur = f; mark(); status(); }
+  },
+  rebuilt(){ if (U && !bar.hidden) mark(); }
+};
+}
+
 window.AD = {BK, switchBook, openReader, openLib, setTab, openDetail, closeDetail, renderIndex, E, PAGES, IMG, chapterOf, D,
   setFilter: t => { renderIndex(); $('#q').value = ''; const b = document.querySelector(`#filters button[data-t="${t}"]`); if (b) b.click(); }};
 

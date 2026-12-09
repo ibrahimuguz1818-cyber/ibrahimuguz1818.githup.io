@@ -3238,6 +3238,75 @@ function speakText(t){
    .replace(/\b(I{1,3}|IV|VI{0,3}|IX|X)\.\s(?=[A-ZÇĞİÖŞÜ])/g, (m, r) => ORDW[ROM[r]] + ' ')
    .replace(/[“”"«»]/g, '').replace(/\s—\s|—/g, ', ').replace(/\s+/g, ' ').trim();
 }
+
+// --- yabancı kelimeler: hangi dilde okunacağı (İngilizce, Almanca, Fransızca; gerisi Türkçe) ---
+const TRCH = /[çğışİÇĞŞâîû]/;
+const STRONG = /w|q|x|ß|ä|[éèêëàôœ]|ck|sch|tz|aux$|eau/;            // Türkçe kelimede hiç geçmeyenler
+const WEAK = /th|sh|ph|ch|ee|oo|ou|ea|ie|ei|au|eu/;                     // Türkçede ek sınırında geçebilir (ithal, cephe): yalnız özel adlarda
+const DE_N = /^(bismarck|bülow|bethmann|hollweg|wilhelm|moltke|tirpitz|ludendorff|wehler|westarp|warburg|ballin|rothschild|helfferich|havenstein|wermuth|gerloff|erzberger|bassermann|schmoller|wagner|weber|kroboth|hentschel|keim|bernhardi|kehr|rathenau|delbrück|bebel|holstein|metternich|lichnowsky|jagow|zimmermann|falkenhayn|schlieffen|kaiser|heydebrand|spitzemberg|miquel|stresemann|hindenburg|bernstein)$/;
+const FR_N = /^(poincaré|caillaux|clemenceau|delcassé|joffre|jaurès|viviani|cambon|paléologue|briand|ribot|millerand|messimy)$/;
+const FW = new Set(['the','of','and','with','for','from','by','was','were','are','their','into','upon','von','und','der','die','das','des','dem','zu','zur','zum','mit','für','über','auf','im','ein','eine','et','les','du','des','aux','une','sur','avec']);
+const LP = {
+  de: [[DE_N, 6], [/sch|ß|tz|ä/, 2], [/mann$|berg|burg|stein|reich|ung$|keit|heit|steuer|amt$|kaiser|helm|bund|^(von|und|der|die|das|dem|zu|zur|zum|mit|für|über|auf|im|ein|eine)$/, 3], [/ei|ie|eu|au/, 1], [/^w[aeiouä]/, 1], [/[öü]/, 2], [/^v[aeiou]/, 1]],
+  fr: [[FR_N, 6], [/[éèêëàôœ]|eau|aux$|eux$|ille$|^(et|les|du|des|aux|une|sur|avec|la|le|de)$/, 3], [/oi|ou$|é/, 1]],
+  en: [[/th|sh|ee|oo|ea|ou/, 1], [/w/, 1], [/(ey|ry|ly|by|dy|ny|ty)$|ing$|tion$|^(the|of|and|with|for|from|by|is|was)$/, 2], [/ck|ph/, 1]]
+};
+function foreign(w, first){
+  const l = w.toLocaleLowerCase('tr');
+  if (!/^[\p{L}-]+$/u.test(w) || TRCH.test(w)) return false;
+  if (/[öü]/.test(l) && !/[äß]|sch|tz|ei|ie|eu|au|w/.test(l)) return false;   // ö/ü + Almanca iz yoksa Türkçe
+  if (FW.has(l) || STRONG.test(l) || DE_N.test(l) || FR_N.test(l)) return true;
+  if (!first && /^\p{Lu}/u.test(w) && (WEAK.test(l) || (w.length > 3 && /^Ll|(ey|ry|ly|by|dy|ny)$|mann$|berg$|burg$|stein$/.test(w)))) return true;
+  return false;
+}
+const trLook = w => TRCH.test(w) || (/[öü]/i.test(w) && !/[äß]|sch|tz|ei|ie|eu|au|w/i.test(w)) || /^(ve|ile|bir|bu|şu|da|de|ki|mi|ya|ama|gibi|için|olan|ise)$/i.test(w);
+function scoreOf(w){ const l = w.toLocaleLowerCase('tr'), s = {en: 0, de: 0, fr: 0}; for (const k in LP) for (const [re, n] of LP[k]) if (re.test(l)) s[k] += n; return s; }
+const LANG = {en: 'en-us', de: 'de', fr: 'fr'};
+// varlığın (kişi, kurum, eser) tam adına bakarak dilini bul: "William Gladstone" → metindeki "Gladstone" da İngilizce okunur
+const ENTL = new Map();
+function entLang(ei){
+  const id = FLOW.ids[ei]; if (ENTL.has(id)) return ENTL.get(id);
+  const e = E[id], ad = e ? String(e.ad || '').replace(/\([^)]*\)/g, ' ') : ''; let L = 'tr';
+  const ws = ad.split(/\s+/).map(w => w.replace(/[^\p{L}-]/gu, '')).filter(w => w && !trLook(w));
+  if (e && e.t !== 'yer' && ws.some((w, k) => foreign(w, false) || (k > 0 && foreign(w, true)))){
+    const s = {en: 0, de: 0, fr: 0}; ws.forEach(w => { const o = scoreOf(w); s.en += o.en; s.de += o.de; s.fr += o.fr; });
+    L = s.de > s.en && s.de >= s.fr ? 'de' : s.fr > s.en && s.fr > s.de ? 'fr' : 'en';
+  }
+  const r = {L, w: new Set(ws.map(w => w.toLocaleLowerCase('tr')))};
+  ENTL.set(id, r); return r;
+}
+const Q1 = /^[“"‘«(]/, Q2 = /[”"’»)][.,;:!?]*$/;
+// ws: [{w, e}] (e: varlık kimliği ya da -1). Döner: [{l, t, j}]
+function segWords(ws){
+  const n = ws.length, part = ws.map(x => {
+    const raw = x.w.replace(/^[“"‘«(\[]+/, '').replace(/[”"’»)\].,;:!?…]+$/, '');
+    const m = raw.match(/^(.+?)['’]([\p{L}]+)$/u);
+    return {raw, stem: m ? m[1] : raw, suf: m ? m[2] : ''};
+  });
+  const HN = part.map((p, i) => { if (ws[i].e < 0 || trLook(p.stem) || !/\p{L}/u.test(p.stem)) return null; const r = entLang(ws[i].e); return r.L !== 'tr' && r.w.has(p.stem.toLocaleLowerCase('tr')) ? r.L : null; });
+  const F = part.map((p, i) => !!HN[i] || foreign(p.stem, i === 0));
+  // tırnak içi başlıklar: kelimelerin çoğu yabancıysa hepsi
+  for (let i = 0; i < n; i++) if (Q1.test(ws[i].w)){ let j = i; while (j < n - 1 && !Q2.test(ws[j].w)) j++; const k = F.slice(i, j + 1).filter(Boolean).length; if (k && k * 2.5 >= j - i + 1) for (let q = i; q <= j; q++) if (!trLook(part[q].stem) && /\p{L}/u.test(part[q].stem) && !/^\d/.test(part[q].stem)) F[q] = true; i = j; }
+  // iki yabancı kelime arasında kalan kelime
+  for (let i = 1; i < n - 1; i++) if (!F[i] && F[i - 1] && F[i + 1] && !trLook(part[i].stem) && /^\p{Lu}\p{L}*$/u.test(part[i].stem)) F[i] = true;
+  // dizileri dillerine göre işaretle
+  const L = new Array(n).fill('tr');
+  for (let i = 0; i < n;){ if (!F[i]){ i++; continue; } let j = i; while (j + 1 < n && F[j + 1] && !/[.;:!?]$/.test(ws[j].w)) j++;
+    const s = {en: 0, de: 0, fr: 0}; for (let k = i; k <= j; k++){ const o = scoreOf(part[k].stem); s.en += o.en; s.de += o.de; s.fr += o.fr; if (HN[k]) s[HN[k]] += 8; }
+    const best = s.de > s.en && s.de >= s.fr ? 'de' : s.fr > s.en && s.fr > s.de ? 'fr' : 'en';
+    for (let k = i; k <= j; k++) L[k] = LANG[best]; i = j + 1; }
+  const out = [];
+  const push = (l, t, j) => { const last = out[out.length - 1]; if (last && last.l === l && !j) last.t += ' ' + t; else out.push({l, t, j: j ? 1 : 0}); };
+  ws.forEach((x, i) => {
+    if (L[i] === 'tr'){ push('tr', x.w); return; }
+    const p = part[i];
+    if (p.suf && p.suf !== 's'){ push(L[i], p.stem); push('tr', "'" + p.suf, 1); }
+    else push(L[i], x.w.replace(/[“”"«»‘]/g, ''));
+  });
+  return out.map(s => ({l: s.l, t: s.l === 'tr' ? speakText(s.t) : s.t.replace(/[“”"«»*§]/g, '').trim(), j: s.j})).filter(s => s.t);
+}
+const segText = str => segWords(str.split(/\s+/).filter(Boolean).map(w => ({w, e: -1})));
+const segStr = segs => segs.map(s => s.t).join(' ');
 // --- metni cümlelere böl (blok ve kelime sırasıyla; okuyucunun kelime kimlikleri korunur) ---
 let U = null, ORD = [], PAGES = [], cur = -1, playing = false, tok = 0, auto = false;
 const isWord = x => x[1] === 0;
@@ -3261,7 +3330,7 @@ function build(){
       let say;
       if (!head){ head = cs; say = 'Tablo sütunları: ' + cs.filter(Boolean).join(', '); }
       else say = cs[0] + ': ' + cs.slice(1).map((v, k) => (head[k + 1] || '') + ' ' + (v && v !== '-' ? v : 'veri yok')).join('; ');
-      U.push({b, i0: 0, i1: c.length - 1, p: p != null ? p : c[0][2], k: 'tr', say: speakText(say)});
+      U.push({b, i0: 0, i1: c.length - 1, p: p != null ? p : c[0][2], k: 'tr', segs: segText(say)});
       return;
     }
     head = null;
@@ -3270,12 +3339,12 @@ function build(){
       const x = c[i];
       if (x[1] !== 0){ if (s && x[1] === 1) s.i1 = i; continue; }
       if (!s) s = {b, i0: i, i1: i, p: x[2], k: t, ws: []};
-      s.ws.push(x[0]); s.i1 = i;
+      s.ws.push({w: x[0], e: x[3] == null ? -1 : x[3]}); s.i1 = i;
       if (endsAt(c, i)){ let j = i + 1; while (j < c.length && c[j][1] === 1) j++; s.i1 = j - 1; i = j - 1; U.push(s); s = null; }
     }
     if (s) U.push(s);
   });
-  U.forEach((u, i) => { u.i = i; if (u.ws){ u.say = speakText(u.ws.join(' ')); delete u.ws; } });
+  U.forEach((u, i) => { u.i = i; if (u.ws){ u.segs = segWords(u.ws); delete u.ws; } });
   PAGES = [...new Set(U.map(u => u.p))].sort((a, b) => a - b);
   order();
 }
@@ -3311,16 +3380,25 @@ function at(i){ if (i == null || !U[i]) return; cur = i; mark(); follow(); statu
 // --- konuşma motorları ---
 let voices = [];
 function chunks(t){ if (t.length <= 260) return [t]; const out = []; let r = t; while (r.length > 260){ let k = -1; for (const ch of [';', ':', ',', ' ']){ k = r.lastIndexOf(ch, 260); if (k > 80) break; } if (k <= 0) k = 260; out.push(r.slice(0, k + 1).trim()); r = r.slice(k + 1); } if (r.trim()) out.push(r.trim()); return out; }
-function utter(text, onend){
+function chunkSegs(segs){
+  const flat = [];
+  for (const s of segs) if (s.l === 'tr' && s.t.length > 260) chunks(s.t).forEach((t, k) => flat.push({l: 'tr', t, j: k ? 0 : s.j, cut: k > 0})); else flat.push(s);
+  const out = []; let cur = [], len = 0;
+  for (const s of flat){ if (cur.length && (s.cut || len + s.t.length > 260) && !s.j){ out.push(cur); cur = []; len = 0; } cur.push(s); len += s.t.length + 1; }
+  if (cur.length) out.push(cur);
+  return out.length ? out : [[{l: 'tr', t: '.'}]];
+}
+const pickVoice = l => { if (l === 'tr') return voices.find(v => v.name === opt.voice); const p = l.slice(0, 2); return voices.find(v => v.lang && v.lang.toLowerCase().startsWith(p)) || voices.find(v => v.name === opt.voice); };
+function utter(text, onend, lang){
   const ut = new SpeechSynthesisUtterance(text); ut.lang = 'tr-TR'; ut.rate = opt.rate;
-  const v = voices.find(v => v.name === opt.voice); if (v){ ut.voice = v; ut.lang = v.lang; }
+  const v = pickVoice(lang || 'tr'); if (v){ ut.voice = v; ut.lang = v.lang; }
   ut.onend = onend; ut.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') onend(); };
   SS.speak(ut);
 }
 function sayDev(u, my, done){
   if (!SS){ stop('Bu tarayıcıda cihaz sesi yok'); return; }
-  const parts = chunks(u.say || '.'); let k = 0;
-  const nx = () => { if (my !== tok) return; if (k < parts.length){ utter(parts[k++], nx); return; } done(); };
+  const parts = u.segs.length ? u.segs : [{l: 'tr', t: '.'}]; let k = 0;
+  const nx = () => { if (my !== tok) return; if (k < parts.length){ const s = parts[k++]; utter(s.t, nx, s.l); return; } done(); };
   setTimeout(nx, 40);
 }
 const abs = p => new URL(p, location.href).href;
@@ -3357,7 +3435,7 @@ function pump(){
   if (PP.extra){ ({key, parts} = PP.extra); PP.extra = null; }
   else {
     const o = pos(); let i = null; for (let k = o; k < Math.min(ORD.length, o + 4); k++) if (!PP.cache.has(ppKey(ORD[k]))){ i = ORD[k]; break; }
-    if (i == null) return; key = ppKey(i); parts = chunks(U[i].say || '.');
+    if (i == null) return; key = ppKey(i); parts = chunkSegs(U[i].segs);
   }
   PP.busy = key; PP.w.postMessage({type: 'synth', id: key, key, parts, ls: PP.ls0 / opt.rate});
 }
@@ -3510,14 +3588,15 @@ $i('ttsEng').onchange = e => { if (playing) stop(); opt.eng = e.target.value; LS
 $i('ttsPv').onchange = e => { if (playing) stop(); opt.pv = e.target.value; LS.set('pv', opt.pv); PP.cache.clear(); PP.ready = null; $i('ttsInfo').textContent = 'Yeni ses ilk oynatmada indirilecek (yaklaşık 63 MB).'; };
 $i('ttsVoice').onchange = e => { opt.voice = e.target.value; LS.set('voice', opt.voice); if (playing) speak(); };
 for (const [id, k] of [['ttsOFn', 'fn'], ['ttsOTr', 'tr'], ['ttsOCap', 'cap']]){ $i(id).checked = opt[k]; $i(id).onchange = e => { opt[k] = e.target.checked; LS.set(k, opt[k]); if (U){ order(); status(); } }; }
-const DEN = 'Merhaba. Bu, Suffe okuyucusunun sesli okuma denemesidir. Okunan cümle sayfada işaretlenir.';
+const DEN = 'Merhaba. Bu, Suffe okuyucusunun sesli okuma denemesidir. Lloyd George, Bethmann Hollweg ve Poincaré gibi yabancı adlar kendi dillerine göre okunur.';
 $i('ttsTry').onclick = async () => { if (playing) stop(); halt();
-  if (opt.eng === 'dev'){ if (SS) utter(DEN, () => {}); return; }
-  ac(); const my = ++tok; try { await ppInit(); const a = await getPcm('deneme|' + opt.pv + '|' + opt.rate, chunks(DEN)); if (my === tok && a) playPcm(a, () => {}); $i('ttsInfo').textContent = 'Ses hazır. Deneme cümlesi ' + (PP.last / 1000).toFixed(1).replace('.', ',') + ' saniyede üretildi.'; } catch (e){ toast('Ses başlatılamadı: ' + e.message); } };
+  if (opt.eng === 'dev'){ if (SS){ const sg = segText(DEN); let k = 0; const nx = () => { if (k < sg.length){ const s = sg[k++]; utter(s.t, nx, s.l); } }; nx(); } return; }
+  ac(); const my = ++tok; try { await ppInit(); const a = await getPcm('deneme|' + opt.pv + '|' + opt.rate, chunkSegs(segText(DEN))); if (my === tok && a) playPcm(a, () => {}); $i('ttsInfo').textContent = 'Ses hazır. Deneme cümlesi ' + (PP.last / 1000).toFixed(1).replace('.', ',') + ' saniyede üretildi.'; } catch (e){ toast('Ses başlatılamadı: ' + e.message); } };
 $i('ttsDel').onclick = async () => { try { await caches.delete('suffe-piper-v1'); } catch (e) {} PP.ready = null; PP.cache.clear(); $i('ttsInfo').textContent = 'İndirilen sesler silindi. Bir sonraki oynatmada yeniden indirilir.'; };
 if (SS){ loadVoices(); SS.onvoiceschanged = loadVoices; }
 $i('rBack').addEventListener('click', () => stop());
 // okuyucu kancaları: sayfa çevrilince ve kitap yeniden dizilince
+window.__ttsSeg = i => { if (!U) build(); return i == null ? U.length : U[i]; };
 window.__tts = {
   flipped(){
     if (!U || bar.hidden) return;

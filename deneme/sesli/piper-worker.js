@@ -75,14 +75,14 @@ const VOW = 'aeıioöuüâîû', VSYM = new Set([...'aeiouyøɯœɛɔɪʊæɑə'
 const SUFS = 'ı i u ü a e ın in un ün nın nin nun nün da de ta te dan den tan ten nda nde ndan nden la le lar ler ya ye yı yi yu yü sı si su sü nı ni nu nü na ne ki ca ce ça çe cı ci cu cü çı çi çu çü lı li lu lü sız siz suz süz lık lik luk lük dır dir dur dür tır tir tur tür mız miz muz müz ken sal sel yla yle ıyla iyle uyla üyle ydı ydi dı di du dü tı ti tu tü ıdır idir'.split(' ').sort((a, b) => b.length - a.length);
 const parses = (r, d) => r === '' || (d < 3 && SUFS.some(s => r.startsWith(s) && parses(r.slice(s.length), d + 1)));
 const nvow = s => [...s].filter(c => VOW.includes(c)).length;
-function specOf(sp){ const u = sp.match(/u([\d.]+)/), p = sp.match(/p([\d.]+)/); return {L: u ? u[1].split('.').map(Number) : [], P: p ? p[1].split('.').map(Number) : [], l: /l/.test(sp.replace(/^u[\d.]*|p[\d.]*/g, '')), s: /s$/.test(sp)}; }
+function specOf(sp){ const u = sp.match(/u([\d.]+)/), p = sp.match(/p([\d.]+)/); const r = sp.replace(/u[\d.]*|p[\d.]*/g, ''); return {L: u ? u[1].split('.').map(Number) : [], P: p ? p[1].split('.').map(Number) : [], l: r.includes('l'), a: r.includes('a'), s: r.endsWith('s')}; }
 function lexFind(w){
   if (!LEX) return null;
   if (LEX[w]) return {st: w, sp: specOf(LEX[w]), rest: ''};
   for (let k = w.length - 1; k >= 4; k--){
     const st = w.slice(0, k); if (!LEX[st]) continue;
     const sp = specOf(LEX[st]), nv = nvow(st);
-    if (VOW.includes(st[st.length - 1]) && sp.L.includes(nv)) continue;   // -î sıfatları (tarihî, fikrî) yalnız tam eşleşmede
+    if (sp.a) continue;   // tarihî/tarih+i gibi karışabilen -î sıfatları yalnız tam eşleşmede
     if (parses(w.slice(k), 0)) return {st, sp, rest: w.slice(k)};
   }
   return null;

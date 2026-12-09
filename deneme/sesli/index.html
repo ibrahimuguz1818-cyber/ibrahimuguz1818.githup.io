@@ -342,7 +342,7 @@ function speak(){
   (opt.eng==='dev'?sayDev:sayPiper)(U[cur],my,done);
 }
 let keep=null;
-function setPlay(on){playing=on;$('icoP').hidden=on;$('icoS').hidden=!on;$('play').setAttribute('aria-label',on?'Duraklat':'Oynat');
+function setPlay(on){playing=on;$('icoP').toggleAttribute('hidden',on);$('icoS').toggleAttribute('hidden',!on);$('play').setAttribute('aria-label',on?'Duraklat':'Oynat');
   clearInterval(keep);if(on&&opt.eng==='dev'&&SS)keep=setInterval(()=>{if(SS.speaking&&!SS.paused&&/Chrome/.test(navigator.userAgent)&&!/Android|Mobile/.test(navigator.userAgent)){SS.pause();SS.resume()}},10000)}
 function stop(msg){tok++;halt();setPlay(false);status();if(msg)toast(msg)}
 function toggle(){

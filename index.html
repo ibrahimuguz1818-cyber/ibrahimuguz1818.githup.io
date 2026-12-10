@@ -454,6 +454,23 @@ button.src:hover{border-color:var(--rust);color:var(--rust)}
   .bookcard{grid-template-columns:100px 1fr}
   .cover{height:150px}
 }
+@media (max-width:600px){
+  .rbar{gap:2px;padding:0 max(6px,env(safe-area-inset-right,0px)) 0 max(6px,env(safe-area-inset-left,0px))}
+  .rbar>*{flex-shrink:0}
+  .rbar .back{font-size:0;gap:0;padding:8px 6px}
+  .rbar .back svg{width:20px;height:20px}
+  .rbar .pgjump>span{display:none}
+  .rbar .pgjump input{width:42px}
+  .rbar .ib{width:36px;height:36px}
+  .rbar .bcip{padding:0 7px!important}
+  .rbar .ttl{display:block;flex:1 1 0;flex-shrink:1;width:0;visibility:hidden;min-width:0}
+}
+@media (max-width:360px){.rbar #rOrig{display:none}}
+.pgrip{display:none}
+@media (max-width:1100px){
+  .reader .panel .pgrip{display:flex;justify-content:center;align-items:center;width:100%;height:26px;border:0;background:none;padding:0;cursor:pointer;flex:none}
+  .reader .panel .pgrip i{width:44px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--text) 22%,transparent)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .hero{grid-template-columns:1fr;padding-block:40px 34px}.hero>div{max-width:780px}
 /* ---- Suffe krokisi ---- */
@@ -1438,6 +1455,7 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
     <div class="rstatus" id="rStatus"></div>
   </div>
   <aside class="panel" id="panel">
+    <button class="pgrip" id="rGrip" aria-label="Paneli kapat" title="Paneli kapat"><i></i></button>
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="sayfa" aria-selected="true">Sayfa<span class="count" id="cntPage"></span></button>
       <button role="tab" data-tab="sema" aria-selected="false">Şecere</button>
@@ -2886,6 +2904,12 @@ document.addEventListener('click', ev => { if (!ev.target.closest('.menu') && !e
 // panel
 function setPanel(on){ reader.classList.toggle('nopanel', !on); $('#rPanel').classList.toggle('on', on); store.set('panel', on); if (innerWidth > 1100) repaginate(); }
 $('#rPanel').onclick = () => setPanel(reader.classList.contains('nopanel'));
+$('#rGrip').onclick = () => setPanel(false);
+{ // tutamağı aşağı çekerek de kapanır
+  let y0 = null; const g = $('#rGrip');
+  g.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, {passive: true});
+  g.addEventListener('touchend', e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 30) setPanel(false); y0 = null; }, {passive: true});
+}
 const _openDetail = openDetail;
 openDetail = function(id, push = true){ if (reader.classList.contains('nopanel')) setPanel(true); _openDetail(id, push); };
 // asıl sayfa

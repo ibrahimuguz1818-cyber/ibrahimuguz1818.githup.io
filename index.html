@@ -5689,6 +5689,7 @@ syncDirty = SYNC.kirli || (() => {});
     renderer.autoClear = false; renderer.shadowMap.autoUpdate = false;
     renderer.clearDepth();
     sahne.overrideMaterial = derinM; renderer.render(sahne, kamera); sahne.overrideMaterial = null;
+    renderer.render(noktaS, kamera);
     renderer.render(cizS, kamera);
     renderer.autoClear = true; renderer.shadowMap.autoUpdate = true;
   }
@@ -5710,73 +5711,6 @@ syncDirty = SYNC.kirli || (() => {});
     nmat.uniforms.wMer.value.set(wx, wy); nmat.uniforms.wYar.value.set(D * .19 * DPR, 1);
   }
 
-  // ---- sahne → nokta tozu (konum sapması ve hız GPU'da; sitedeki başlık tozunun fiziği) ----
-  const ortoK = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const HUCRE = 2, BOY = 1;   // cihaz pikseli
-  let GW = 1, GH = 1, hedef, simA, simB, noktalar;
-  const BAYER = `
-    float bayer2(vec2 a){ a = floor(a); return fract(a.x / 2. + a.y * a.y * .75); }
-    float bayer4(vec2 a){ return bayer2(.5 * a) * .25 + bayer2(a); }
-    float bayer8(vec2 a){ return bayer4(.5 * a) * .25 + bayer2(a); }
-    float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }`;
-  const simM = new THREE.ShaderMaterial({
-    uniforms: {tOnce: {value: null}, boy: {value: BOY}, grid: {value: new THREE.Vector2()}, hucre: {value: HUCRE}, fare: {value: new THREE.Vector2(-1e5, -1e5)},
-      vf: {value: new THREE.Vector2()}, f: {value: 1}, R: {value: 170}, zaman: {value: 0}, olcek: {value: DPR}},
-    vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0., 1.); }',
-    fragmentShader: `
-      precision highp float;
-      uniform sampler2D tOnce; uniform vec2 grid; uniform float hucre; uniform float boy; uniform vec2 fare; uniform vec2 vf; uniform float f; uniform float R; uniform float zaman; uniform float olcek;
-      ${BAYER}
-      void main(){
-        vec2 id = floor(gl_FragCoord.xy);
-        vec4 s = texture2D(tOnce, (id + .5) / grid);
-        vec2 sap = s.xy, hiz = s.zw;
-        vec2 p = id * hucre + boy * .5 + sap;
-        vec2 a = -sap * .0035 * f;
-        vec2 d = p - fare; float dd = length(d);
-        if (dd < R){
-          float k = 1. - dd / R, k2 = k * k, q = k2 * 2.2 * olcek * f / max(dd, 1.);
-          a += vec2(d.x * q - d.y * q * .25, d.y * q + d.x * q * .25);
-          a += vf * k2 * .55 * f;
-          a += (vec2(h21(id + zaman), h21(id + zaman + 3.17)) - .5) * k * 1.4 * olcek * f;
-        }
-        hiz = hiz * pow(.935, f) + a;
-        sap += hiz * f;
-        gl_FragColor = vec4(sap, hiz);
-      }`
-  });
-  const simS = new THREE.Scene(); simS.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), simM));
-  const nmat = new THREE.ShaderMaterial({
-    uniforms: {tSim: {value: null}, tSahne: {value: null}, grid: {value: new THREE.Vector2()}, ekran: {value: new THREE.Vector2()}, hucre: {value: HUCRE}, boy: {value: BOY}, renk: {value: new THREE.Color('#262626')}, tIsik: {value: null}, tHale: {value: null}, sicak: {value: new THREE.Color('#d9822b')}, sicak2: {value: new THREE.Color('#ffc65c')}, mMer: {value: new THREE.Vector2()}, mYar: {value: new THREE.Vector2(1e5, 2e5)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}},
-    vertexShader: `
-      uniform sampler2D tSim; uniform sampler2D tSahne; uniform vec2 grid; uniform vec2 ekran; uniform float hucre; uniform float boy; uniform vec2 mMer; uniform vec2 mYar; uniform vec2 wMer; uniform vec2 wYar; uniform sampler2D tIsik; uniform sampler2D tHale; uniform vec3 renk; uniform vec3 sicak; uniform vec3 sicak2; varying float vt; varying vec3 vRenk;
-      ${BAYER}
-      void main(){
-        vec2 id = position.xy, uv = (id + .5) / grid;
-        vec4 sc = texture2D(tSahne, uv);
-        float l = dot(sc.rgb, vec3(.299, .587, .114));
-        float murekkep = sc.a * clamp(.15 + .88 * pow(1. - l, 1.15), 0., 1.);
-        vec2 mq = (id * hucre - mMer) * vec2(1., .82);
-        float mk = 1. - smoothstep(mYar.x, mYar.y, length(mq) + (h21(floor(id / 4.)) - .5) * mYar.x * .55);
-        murekkep *= mk;
-        float wk = 1. - smoothstep(wYar.x * .75, wYar.x * 1.05, length((id * hucre - wMer) * vec2(1., .75)));
-        float isik = texture2D(tIsik, (id * hucre + hucre * .5) / ekran).r * mk;
-        float hl = texture2D(tHale, (id * hucre + hucre * .5) / ekran).r * mk;   // pencereden yayılan ışık
-        vRenk = renk;
-        float yay = smoothstep(.005, .12, hl) * mix(.4, 1., sc.a);                                    // ışık havuzu: pencereden uzaklaştıkça amber noktalar seyrelir
-        if (yay > h21(id * 1.37) * .92 + .04){ vRenk = mix(sicak, sicak2, yay * .8); murekkep = max(murekkep, .5); }
-        if (isik > .12){ murekkep = 1.; vRenk = mix(sicak, sicak2, clamp((isik - .12) * 1.6, 0., 1.)); }
-        if (murekkep < bayer8(id) * .72 + .04){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
-        float b = hucre; vt = murekkep;
-        vec2 p = id * hucre + b * .5 + texture2D(tSim, uv).xy;
-        gl_Position = vec4(p / ekran * 2. - 1., 0., 1.);
-        gl_PointSize = (murekkep > .78 || vRenk != renk) ? hucre : boy;   // koyu yerde nokta büyür (yarım ton)
-      }`,
-    fragmentShader: `precision highp float; varying float vt; varying vec3 vRenk;
-      void main(){ gl_FragColor = vec4(vRenk, .9); }
-`,
-    depthTest: false, depthWrite: false, transparent: true
-  });
   // ---- pencere ışığı: pencerelerin içi sıcak ışık; noktaları amber, çevresinde yumuşak hale ----
   { let t2 = 9173; const r2 = () => (t2 = (t2 * 16807) % 2147483647) / 2147483647, c = new THREE.Color(), mi2 = new THREE.Matrix4();
     Y.children.filter(o => o.isInstancedMesh && o.material === M.koyu).forEach(m => {
@@ -5831,53 +5765,226 @@ syncDirty = SYNC.kirli || (() => {});
     kopya2.uniforms.t.value = isikRT.texture; kopya2.uniforms.px.value.set(4 / w, 4 / h); gec2(kopya2, haleA);
     for (let i = 0; i < 4; i++){ bul2.uniforms.t.value = haleA.texture; bul2.uniforms.yon.value.set(2.1 / w4, 0); gec2(bul2, haleB); bul2.uniforms.t.value = haleB.texture; bul2.uniforms.yon.value.set(0, 2.1 / h4); gec2(bul2, haleA); }
     haleM.uniforms.tI.value = isikRT.texture; haleM.uniforms.tH.value = haleA.texture;
-    nmat.uniforms.tIsik.value = isikRT.texture; nmat.uniforms.tHale.value = haleA.texture;
+    nmat.uniforms.tHale.value = haleA.texture;
   }
   const haleS = new THREE.Scene(); { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), haleM); q.frustumCulled = false; haleS.add(q); }
+  // ================= nokta dinamiği: yüzeye çekilen 3B parçacıklar + fareyle karışan akışkan =================
+  // parçacıklar yapının yüzeyinden örneklenir; her kare yerlerine çekilir, eğri (curl) gürültüsüyle titrer,
+  // fare akışkanın hızını ve yoğunluğunu bırakır, parçacıklar o akışla sürüklenip 1–2 sn'de yerlerine döner
+  const ortoK = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const MOBIL = innerWidth < 768 || matchMedia('(pointer: coarse)').matches;
+  const NS = MOBIL ? 384 : 768, NP = NS * NS;
+  const YUZER = renderer.capabilities.isWebGL2 && !!renderer.extensions.get('EXT_color_buffer_float');
+  const KTIP = YUZER ? THREE.FloatType : THREE.HalfFloatType;
+
+  // ---- yüzey örnekleme (yapı yerel koordinatında) ----
+  Y.rotation.y = 0; Y.updateMatrixWorld(true);
+  const TON = new Map([[M.mermer, .1], [M.tas, .18], [M.tas2, .06], [M.serit, .62], [M.kiremit, .5], [M.kaya, .22], [M.koyu, .9], [M.agac, .5]]);
+  const AGIR = new Map([[M.kaya, .3], [M.tas2, .5]]);
+  const ucg = [], alan = [];   // her üçgen: 9 köşe + ton + pencere
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), m4b = new THREE.Matrix4(), mi3 = new THREE.Matrix4(), ic = new THREE.Vector3();
+  function topla(o, mat, ton, agir, pk){
+    const g = o.geometry, p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count;
+    for (let i = 0; i < n; i += 3){
+      const a = ix ? ix.getX(i) : i, b = ix ? ix.getX(i + 1) : i + 1, c = ix ? ix.getX(i + 2) : i + 2;
+      A.fromBufferAttribute(p, a).applyMatrix4(mat); B.fromBufferAttribute(p, b).applyMatrix4(mat); C.fromBufferAttribute(p, c).applyMatrix4(mat);
+      const s = ic.subVectors(B, A).cross(C.clone().sub(A)).length() * .5; if (s < 1e-7) continue;
+      ucg.push(A.x, A.y, A.z, B.x, B.y, B.z, C.x, C.y, C.z, ton, pk); alan.push(s * agir);
+    }
+  }
+  Y.traverse(o => {
+    if (!o.isMesh) return;
+    const mat = o.material, ton = TON.has(mat) ? TON.get(mat) : .5, agir = (AGIR.get(mat) || 1) * (mat === M.koyu ? 3 : 1);
+    if (o.isInstancedMesh){
+      for (let i = 0; i < o.count; i++){
+        o.getMatrixAt(i, mi3); m4b.multiplyMatrices(o.matrixWorld, mi3);
+        const pk = mat === M.koyu && o.instanceColor ? o.instanceColor.getX(i) : 0;
+        topla(o, m4b, ton, agir, pk);
+      }
+    } else topla(o, o.matrixWorld, ton, agir, 0);
+  });
+  const birik = new Float64Array(alan.length); { let s = 0; alan.forEach((a, i) => { s += a; birik[i] = s; }); }
+  const TOP = birik[birik.length - 1];
+  const hedefV = new Float32Array(NP * 4), basV = new Float32Array(NP * 4), normV = new Float32Array(NP * 3), bilV = new Float32Array(NP * 4), uvV = new Float32Array(NP * 3);
+  { let t3 = 4242; const r3 = () => (t3 = (t3 * 16807) % 2147483647) / 2147483647; const n = new THREE.Vector3();
+    for (let k = 0; k < NP; k++){
+      let q, x, y, z;
+      for (let dn = 0; dn < 10; dn++){                 // yoğunluk alanı: bazı yerler kümelenir, bazı yerler seyrek kalır
+        const r = r3() * TOP; let lo = 0, hi = birik.length - 1; while (lo < hi){ const md = (lo + hi) >> 1; if (birik[md] < r) lo = md + 1; else hi = md; }
+        q = lo * 11; let u = r3(), w = r3(); if (u + w > 1){ u = 1 - u; w = 1 - w; }
+        A.set(ucg[q], ucg[q + 1], ucg[q + 2]); B.set(ucg[q + 3], ucg[q + 4], ucg[q + 5]); C.set(ucg[q + 6], ucg[q + 7], ucg[q + 8]);
+        n.subVectors(B, A).cross(ic.subVectors(C, A)).normalize();
+        x = A.x + (B.x - A.x) * u + (C.x - A.x) * w + n.x * .004; y = A.y + (B.y - A.y) * u + (C.y - A.y) * w + n.y * .004; z = A.z + (B.z - A.z) * u + (C.z - A.z) * w + n.z * .004;
+        if (ucg[q + 10] > .1 || r3() < yogunluk(x, y, z)) break;
+      }
+      hedefV.set([x, y, z, 1], k * 4);
+      basV.set([(r3() - .5) * 4.2, (r3() - .3) * 3.2, (r3() - .5) * 5], k * 4);   // başlangıç: rastgele bulut, ilk saniyelerde yapıya toplanır
+      normV.set([n.x, n.y, n.z], k * 3);
+      bilV.set([ucg[q + 9], ucg[q + 10], r3(), r3()], k * 4);
+      uvV.set([(k % NS + .5) / NS, (Math.floor(k / NS) + .5) / NS, 0], k * 3);
+    }
+  }
+  function yogunluk(x, y, z){
+    const v = .5 + .5 * (.55 * Math.sin(x * 3.1 + Math.sin(z * 2.3) * 1.7) * Math.cos(z * 2.7 - y * 1.9) + .3 * Math.sin(y * 6.3 + x * 4.1 - z * 5.2) + .15 * Math.sin(x * 11.7 - y * 9.3 + z * 13.1));
+    return .12 + .88 * Math.pow(v, 1.7);
+  }
+  const veriDoku = v => { const t = new THREE.DataTexture(v, NS, NS, THREE.RGBAFormat, THREE.FloatType); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; };
+  const hedefT = veriDoku(hedefV), basT = veriDoku(basV);
+  const konRT = () => new THREE.WebGLRenderTarget(NS, NS, {minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat, type: KTIP, depthBuffer: false, stencilBuffer: false});
+  let konA = konRT(), konB = konRT();
+
+  // ---- ortak tam ekran geçiş ----
+  const VSU = 'varying vec2 vUv; void main(){ vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }';
+  const tamS = new THREE.Scene(), tamQ = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); tamQ.frustumCulled = false; tamS.add(tamQ);
+  const gec = (m, h) => { tamQ.material = m; renderer.setRenderTarget(h); renderer.render(tamS, ortoK); };
+  const gecM = (fs, u) => new THREE.ShaderMaterial({uniforms: u, vertexShader: VSU, fragmentShader: 'precision highp float; varying vec2 vUv;\n' + fs, depthTest: false, depthWrite: false, blending: THREE.NoBlending});
+  const kopyaM = gecM('uniform sampler2D t; void main(){ gl_FragColor = texture2D(t, vUv); }', {t: {value: null}});
+  kopyaM.uniforms.t.value = basT; gec(kopyaM, konA); gec(kopyaM, konB);
+
+  // ---- akışkan (eğrilik → girdap → ıraksama → basınç → eğim çıkarma → taşınım) ----
+  const AN = 256, ADT = 1 / 60, AF = renderer.capabilities.isWebGL2 ? THREE.LinearFilter : THREE.NearestFilter;
+  const aRT = () => new THREE.WebGLRenderTarget(AN, AN, {minFilter: AF, magFilter: AF, format: THREE.RGBAFormat, type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false});
+  const cift = () => ({a: aRT(), b: aRT(), cevir(){ const x = this.a; this.a = this.b; this.b = x; }});
+  const hiz = cift(), yog = cift(), bsn = cift(), irk = aRT(), egr = aRT();
+  renderer.setClearColor(0x000000, 0); [hiz.a, hiz.b, yog.a, yog.b, bsn.a, bsn.b, irk, egr].forEach(t => { renderer.setRenderTarget(t); renderer.clear(); });
+  const TX = 'uniform vec2 tx;\n vec2 vL(){ return vUv - vec2(tx.x, 0.); } vec2 vR(){ return vUv + vec2(tx.x, 0.); } vec2 vT(){ return vUv + vec2(0., tx.y); } vec2 vB(){ return vUv - vec2(0., tx.y); }\n';
+  const txU = () => ({value: new THREE.Vector2(1 / AN, 1 / AN)});
+  const serpM = gecM(`uniform sampler2D t; uniform vec2 p0; uniform vec2 p1; uniform vec3 renk; uniform float r; uniform float oran;
+    void main(){ vec2 a = vUv - p0, b = p1 - p0; float h = clamp(dot(a, b) / max(dot(b, b), 1e-8), 0., 1.); vec2 d = a - b * h; d.x *= oran;
+      gl_FragColor = vec4(texture2D(t, vUv).xyz + renk * exp(-dot(d, d) / (r * r)), 1.); }`,
+    {t: {value: null}, p0: {value: new THREE.Vector2()}, p1: {value: new THREE.Vector2()}, renk: {value: new THREE.Vector3()}, r: {value: .1}, oran: {value: 1}});
+  const egrM = gecM(TX + `uniform sampler2D v; void main(){ float L = texture2D(v, vL()).y, R = texture2D(v, vR()).y, T = texture2D(v, vT()).x, B = texture2D(v, vB()).x;
+      gl_FragColor = vec4(.5 * (R - L - T + B), 0., 0., 1.); }`, {v: {value: null}, tx: txU()});
+  const girM = gecM(TX + `uniform sampler2D v; uniform sampler2D c; uniform float guc; uniform float dt;
+    void main(){ float L = texture2D(c, vL()).x, R = texture2D(c, vR()).x, T = texture2D(c, vT()).x, B = texture2D(c, vB()).x, C = texture2D(c, vUv).x;
+      vec2 f = .5 * vec2(abs(T) - abs(B), abs(R) - abs(L)); f /= length(f) + .0001; f *= guc * C; f.y *= -1.;
+      vec2 w = texture2D(v, vUv).xy + f * dt; gl_FragColor = vec4(clamp(w, -1000., 1000.), 0., 1.); }`, {v: {value: null}, c: {value: null}, guc: {value: 30}, dt: {value: ADT}, tx: txU()});
+  const irkM = gecM(TX + `uniform sampler2D v; void main(){
+      float L = texture2D(v, vL()).x, R = texture2D(v, vR()).x, T = texture2D(v, vT()).y, B = texture2D(v, vB()).y; vec2 C = texture2D(v, vUv).xy;
+      if (vL().x < 0.) L = -C.x; if (vR().x > 1.) R = -C.x; if (vT().y > 1.) T = -C.y; if (vB().y < 0.) B = -C.y;
+      gl_FragColor = vec4(.5 * (R - L + T - B), 0., 0., 1.); }`, {v: {value: null}, tx: txU()});
+  const temizM = gecM('uniform sampler2D t; uniform float k; void main(){ gl_FragColor = k * texture2D(t, vUv); }', {t: {value: null}, k: {value: .95}});
+  const basM = gecM(TX + `uniform sampler2D p; uniform sampler2D d; void main(){
+      float L = texture2D(p, vL()).x, R = texture2D(p, vR()).x, T = texture2D(p, vT()).x, B = texture2D(p, vB()).x, D = texture2D(d, vUv).x;
+      gl_FragColor = vec4((L + R + B + T - D) * .25, 0., 0., 1.); }`, {p: {value: null}, d: {value: null}, tx: txU()});
+  const egimM = gecM(TX + `uniform sampler2D p; uniform sampler2D v; void main(){
+      float L = texture2D(p, vL()).x, R = texture2D(p, vR()).x, T = texture2D(p, vT()).x, B = texture2D(p, vB()).x;
+      gl_FragColor = vec4(texture2D(v, vUv).xy - vec2(R - L, T - B), 0., 1.); }`, {p: {value: null}, v: {value: null}, tx: txU()});
+  const tasM = gecM(TX + `uniform sampler2D v; uniform sampler2D s; uniform float dt; uniform float sond;
+    void main(){ vec2 k = vUv - dt * texture2D(v, vUv).xy * tx; gl_FragColor = sond * texture2D(s, k); }`, {v: {value: null}, s: {value: null}, dt: {value: ADT}, sond: {value: .98}, tx: txU()});
+  function izSerp(hedefC, p0, p1, renk, r){ const u = serpM.uniforms; u.t.value = hedefC.a.texture; u.p0.value.copy(p0); u.p1.value.copy(p1); u.renk.value.copy(renk); u.r.value = r; u.oran.value = CW / Math.max(1, CH); gec(serpM, hedefC.b); hedefC.cevir(); }
+  function akiskan(){
+    egrM.uniforms.v.value = hiz.a.texture; gec(egrM, egr);
+    girM.uniforms.v.value = hiz.a.texture; girM.uniforms.c.value = egr.texture; gec(girM, hiz.b); hiz.cevir();
+    irkM.uniforms.v.value = hiz.a.texture; gec(irkM, irk);
+    temizM.uniforms.t.value = bsn.a.texture; gec(temizM, bsn.b); bsn.cevir();
+    basM.uniforms.d.value = irk.texture; for (let i = 0; i < 5; i++){ basM.uniforms.p.value = bsn.a.texture; gec(basM, bsn.b); bsn.cevir(); }
+    egimM.uniforms.p.value = bsn.a.texture; egimM.uniforms.v.value = hiz.a.texture; gec(egimM, hiz.b); hiz.cevir();
+    tasM.uniforms.v.value = hiz.a.texture; tasM.uniforms.s.value = hiz.a.texture; tasM.uniforms.sond.value = .98; gec(tasM, hiz.b); hiz.cevir();
+    tasM.uniforms.v.value = hiz.a.texture; tasM.uniforms.s.value = yog.a.texture; tasM.uniforms.sond.value = .97; gec(tasM, yog.b); yog.cevir();
+  }
+
+  // ---- parçacık benzetimi ----
+  const simM = gecM(`uniform sampler2D tKon; uniform sampler2D tHedef; uniform sampler2D tHiz; uniform sampler2D tYog; uniform float zaman; uniform float HZ; uniform float cek;
+    uniform mat4 vpm; uniform vec3 sagL; uniform vec3 ustL;
+    vec3 pot(vec3 p){ return vec3(sin(p.y * 1.7 + p.z * .9) + .5 * sin(p.z * 2.3 - p.x * 1.1), sin(p.z * 1.9 + p.x * .7) + .5 * sin(p.x * 2.1 - p.y * 1.3), sin(p.x * 1.5 + p.y * 1.1) + .5 * sin(p.y * 2.7 - p.z * .8)); }
+    vec3 curl(vec3 p){ const float e = .05; vec3 dx = vec3(e, 0., 0.), dy = vec3(0., e, 0.), dz = vec3(0., 0., e);
+      vec3 x0 = pot(p - dx), x1 = pot(p + dx), y0 = pot(p - dy), y1 = pot(p + dy), z0 = pot(p - dz), z1 = pot(p + dz);
+      return vec3((y1.z - y0.z) - (z1.y - z0.y), (z1.x - z0.x) - (x1.z - x0.z), (x1.y - x0.y) - (y1.x - y0.x)) / (2. * e); }
+    void main(){
+      vec3 p = texture2D(tKon, vUv).xyz, h = texture2D(tHedef, vUv).xyz;
+      float sap = length(h - p);
+      p += curl(p * 1.3 + zaman * .05) * (.00012 + .0025 * min(1., sap * 3.)) * HZ;      // eğri gürültüsü: yerinden çıkınca güçlenir
+      p += (h - p) * cek * HZ;                                                          // yüzeye geri çekilme
+      vec4 c = vpm * vec4(p, 1.); vec2 s = c.xy / c.w * .5 + .5;
+      if (c.w > 0. && s.x > 0. && s.x < 1. && s.y > 0. && s.y < 1.){
+        vec2 v = texture2D(tHiz, s).xy; float d = texture2D(tYog, s).r;
+        p += (sagL * v.x + ustL * v.y) * .00011 * HZ * min(d, 1.5);                     // fare akışı
+      }
+      gl_FragColor = vec4(p, 1.);
+    }`, {tKon: {value: null}, tHedef: {value: hedefT}, tHiz: {value: null}, tYog: {value: null}, zaman: {value: 0}, HZ: {value: 1}, cek: {value: .03},
+      vpm: {value: new THREE.Matrix4()}, sagL: {value: new THREE.Vector3()}, ustL: {value: new THREE.Vector3()}});
+
+  // ---- noktaların çizimi: ışığa göre yarım ton, pencereler amber, çevresine ışık yayılır ----
+  const nmat = new THREE.ShaderMaterial({
+    uniforms: {tKon: {value: null}, tHale: {value: null}, ekran: {value: new THREE.Vector2(1, 1)}, dpr: {value: DPR}, isikYon: {value: new THREE.Vector3(-4, 5, 4.5).normalize()},
+      renk: {value: new THREE.Color('#262626')}, sicak: {value: new THREE.Color('#d9822b')}, sicak2: {value: new THREE.Color('#ffc65c')},
+      mMer: {value: new THREE.Vector2()}, mYar: {value: new THREE.Vector2(1e5, 2e5)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}, dYak: {value: 8}, dAra: {value: 4}},
+    vertexShader: `uniform float dYak; uniform float dAra; uniform sampler2D tKon; uniform sampler2D tHale; uniform vec2 ekran; uniform float dpr; uniform vec3 isikYon; uniform vec3 renk; uniform vec3 sicak; uniform vec3 sicak2; uniform vec2 mMer; uniform vec2 mYar;
+      attribute vec3 aNorm; attribute vec4 aBilgi; varying vec3 vRenk; varying float vA;
+      float bolge(vec3 p){ return .5 + .5 * sin(p.x * 2.3 + sin(p.z * 1.7 + p.y)) * cos(p.y * 2.9 - p.z * 1.3 + sin(p.x * 3.1)); }
+      void main(){
+        vec3 p = texture2D(tKon, position.xy).xyz;
+        vec4 dunya = modelMatrix * vec4(p, 1.);
+        vec3 n = normalize(mat3(modelMatrix) * aNorm);
+        float lam = max(dot(n, isikYon), 0.), yuz = dot(n, normalize(cameraPosition - dunya.xyz));
+        gl_Position = projectionMatrix * viewMatrix * dunya;
+        vec2 s = (gl_Position.xy / gl_Position.w * .5 + .5) * ekran;
+        float mk = 1. - smoothstep(mYar.x, mYar.y, length((s - mMer) * vec2(1., .82)) + (aBilgi.w - .5) * mYar.x * .55);
+        float derin = clamp((length(cameraPosition - dunya.xyz) - dYak) / dAra, 0., 1.);     // 0 önde, 1 arkada
+        float murekkep = clamp(aBilgi.x + .08 + (1. - lam) * .72, 0., 1.) * mk;
+        float kabul = murekkep * mix(.75, 1.25, smoothstep(.15, .85, bolge(p * 1.15))) * mix(1.2, .65, derin);
+        float ton = clamp(mix(.04, .58, derin) + (fract(aBilgi.z * 13.7) - .5) * .36 + (1. - murekkep) * .16, 0., .84);   // farklı tonlar: önde koyu, arkada açık
+        vRenk = vec3(ton); vA = mix(.95, .6, derin);
+        float b = mix(3.6, 1.3, derin) * mix(.65, 1.3, fract(aBilgi.z * 7.31)) * (murekkep > .7 ? 1.15 : 1.);   // önde büyük, arkada küçük
+        if (aBilgi.y > .1){ vRenk = mix(sicak, sicak2, aBilgi.y); kabul = mk * 1.5; b = mix(3.8, 1.8, derin); vA = .95; }
+        else { float hl = texture2D(tHale, s / ekran).r * mk, yay = smoothstep(.005, .12, hl);
+          if (yay > aBilgi.w * .92 + .04){ vRenk = mix(sicak, sicak2, yay * .8); kabul = max(kabul, .6); } }
+        if (kabul < aBilgi.z * 1.05 + .08 || yuz < -.1){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
+        gl_PointSize = dpr * b;
+      }`,
+    fragmentShader: `precision highp float; varying vec3 vRenk; varying float vA;
+      void main(){ vec2 q = gl_PointCoord * 2. - 1.; float r = dot(q, q); if (r > 1.) discard;   // yuvarlak; ortası koyu, kenarı açık
+        gl_FragColor = vec4(mix(vRenk * .65, vRenk + (1. - vRenk) * .45, r), vA * mix(1., .2, pow(r, 1.3))); }`,
+    depthTest: true, depthWrite: false, transparent: true
+  });
   const noktaS = new THREE.Scene();
-  const yeniRT = (w, h) => new THREE.WebGLRenderTarget(w, h, {minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat, type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false});
+  const ng = new THREE.BufferGeometry(); ng.setAttribute('position', new THREE.BufferAttribute(uvV, 3)); ng.setAttribute('aNorm', new THREE.BufferAttribute(normV, 3)); ng.setAttribute('aBilgi', new THREE.BufferAttribute(bilV, 4));
+  const noktalar = new THREE.Points(ng, nmat); noktalar.frustumCulled = false; noktalar.matrixAutoUpdate = false; noktaS.add(noktalar);
+
   const MERKEZ_Y = .02, YUK = 5.7;
-  let CW = 0, CH = 0;
+  let CW = 0, CH = 0; const KAMB = new THREE.Vector3(), KAMH = new THREE.Vector3();
   function boyut(){
     const cw = tuval.clientWidth, ch = tuval.clientHeight; if (!cw || !ch) return;
     if (cw === CW && ch === CH) return; CW = cw; CH = ch;
     const bw = Math.round(cw * DPR), bh = Math.round(ch * DPR);
     renderer.setSize(bw, bh, false);
-    GW = Math.ceil(bw / HUCRE); GH = Math.ceil(bh / HUCRE);
-    if (hedef) hedef.dispose();
-    hedef = new THREE.WebGLRenderTarget(GW * 2, GH * 2, {minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat});
-    [simA, simB].forEach(t => t && t.dispose());
-    simA = yeniRT(GW, GH); simB = yeniRT(GW, GH);
-    renderer.setClearColor(0x000000, 0);
-    [simA, simB].forEach(t => { renderer.setRenderTarget(t); renderer.clear(); });
-    renderer.setRenderTarget(null);
-    if (noktalar){ noktaS.remove(noktalar); noktalar.geometry.dispose(); }
-    const poz = new Float32Array(GW * GH * 3);
-    for (let j = 0, k = 0; j < GH; j++) for (let i = 0; i < GW; i++, k += 3){ poz[k] = i; poz[k + 1] = j; }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(poz, 3));
-    noktalar = new THREE.Points(g, nmat); noktalar.frustumCulled = false; noktaS.add(noktalar);
-    simM.uniforms.grid.value.set(GW, GH); nmat.uniforms.grid.value.set(GW, GH); nmat.uniforms.ekran.value.set(bw, bh);
-    simM.uniforms.R.value = (innerWidth < 768 ? 100 : 170) * DPR;
-    // yapı arkadaki dairenin içine otursun: yüksekliği dairenin çapı kadar
+    nmat.uniforms.ekran.value.set(bw, bh);
     const D = parseFloat(getComputedStyle(h7, '::before').width) || Math.min(600, cw * .86);
     kamera.aspect = cw / ch;
     const tf = Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)), uz = YUK * ch / (D * 1.14 * 2 * tf);
-    kamera.position.set(0, MERKEZ_Y + uz * .3, uz); kamera.lookAt(0, MERKEZ_Y, 0); kamera.updateProjectionMatrix();
+    KAMB.set(0, MERKEZ_Y + uz * .3, uz); if (!KAMH.lengthSq()) KAMH.copy(KAMB);
+    kamera.position.copy(KAMB); kamera.lookAt(0, MERKEZ_Y, 0); kamera.updateProjectionMatrix();
   }
 
-  // fare: tuvale göre cihaz pikseli, y yukarı; yalnız noktaları dağıtır
-  let mx = -1e5, my = -1e5, vmx = 0, vmy = 0, sonM = 0;
+  // fare: akışkana iz bırakır ve kamerayı hafifçe kaydırır (bakış)
+  let fx = -1, fy = -1, ofx = -1, ofy = -1, sonSerp = 0, gx = 0, gy = 0;
   function konum(e){
-    const r = tuval.getBoundingClientRect(), nx = (e.clientX - r.left) * DPR, ny = (r.bottom - e.clientY) * DPR, t = performance.now();
-    if (mx > -1e4 && t - sonM < 120){ const s = 16.67 / Math.max(8, t - sonM); vmx = vmx * .5 + (nx - mx) * s * .5; vmy = vmy * .5 + (ny - my) * s * .5; }
-    mx = nx; my = ny; sonM = t; uyan();
+    const r = tuval.getBoundingClientRect(); fx = e.clientX - r.left; fy = r.bottom - e.clientY;
+    gx = Math.max(-1, Math.min(1, fx / r.width * 2 - 1)); gy = Math.max(-1, Math.min(1, fy / r.height * 2 - 1)); uyan();
   }
-  const birak = () => { mx = my = -1e5; };
+  const birak = () => { fx = fy = ofx = ofy = -1; gx = gy = 0; };
   h7.addEventListener('pointermove', konum, {passive: true});
-  h7.addEventListener('pointerdown', konum, {passive: true});
+  h7.addEventListener('pointerdown', e => { konum(e); ofx = fx; ofy = fy; }, {passive: true});
   h7.addEventListener('pointerleave', birak);
   h7.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') birak(); });
   h7.addEventListener('pointercancel', birak);
+  const harita = (x, a, b, c, d) => c + (d - c) * Math.max(0, Math.min(1, (x - a) / (b - a)));
+  const p0 = new THREE.Vector2(), p1 = new THREE.Vector2(), rk = new THREE.Vector3();
+  function fareIzi(simdi){
+    if (fx < 0){ ofx = ofy = -1; return; }
+    if (ofx >= 0){
+      const dx = fx - ofx, dy = fy - ofy, len = Math.hypot(dx, dy);
+      if (len > .01){
+        p1.set(fx / CW, fy / CH);
+        if (simdi - sonSerp > 50) p0.copy(p1); else p0.set(ofx / CW, ofy / CH);
+        const r = harita(len, 0, 5, 0, 60) * .6 * (MOBIL ? .8 : 1) / 300, k = harita(len, 0, 15, 0, 10);
+        izSerp(hiz, p0, p1, rk.set(dx * k, dy * k, 0), r); izSerp(yog, p0, p1, rk.set(1, 1, 1), r);
+        sonSerp = simdi;
+      }
+    }
+    ofx = fx; ofy = fy;
+  }
 
   // yalnız görünürken çiz
   let gorunur = true, calisiyor = false, donus = .78, onceki = 0;
@@ -5886,23 +5993,30 @@ syncDirty = SYNC.kirli || (() => {});
   document.addEventListener('visibilitychange', uyan);
   new ResizeObserver(() => { boyut(); uyan(); }).observe(tuval);
 
+  const kamS = new THREE.Vector3(), kamU = new THREE.Vector3(), mInv = new THREE.Matrix4(), vpm = new THREE.Matrix4();
   function kare(simdi){
     if (!gorunur || document.hidden){ calisiyor = false; return; }
     boyut(); if (!CW){ calisiyor = false; return; }
     const dt = Math.min(.05, (simdi - onceki) / 1000), f = Math.min(2.5, dt * 60); onceki = simdi;
     if (!RM) donus += dt * .11;
-    Y.rotation.y = donus;
-    if (!RM) salla(simdi / 1000);
-    vmx *= Math.pow(.86, f); vmy *= Math.pow(.86, f);
-    renderer.setClearColor(0x000000, 0);
-    renderer.setRenderTarget(hedef); renderer.clear(); renderer.render(sahne, kamera);
-    const u = simM.uniforms; u.tOnce.value = simA.texture; u.fare.value.set(mx, my); u.vf.value.set(vmx, vmy); u.f.value = f; u.zaman.value = (simdi / 1000) % 100;
-    renderer.setRenderTarget(simB); renderer.render(simS, ortoK);
-    [simA, simB] = [simB, simA];
-    nmat.uniforms.tSim.value = simA.texture; nmat.uniforms.tSahne.value = hedef.texture;
+    Y.rotation.y = donus; if (!RM) salla(simdi / 1000);
+    // bakış: kamera fareye doğru hafifçe kayar
+    const uz = KAMB.z;
+    KAMH.set(KAMB.x - gx * uz * .04, KAMB.y + gy * uz * .05, KAMB.z);
+    kamera.position.lerp(KAMH, 1 - Math.pow(.95, f)); kamera.lookAt(0, MERKEZ_Y, 0); kamera.updateMatrixWorld();
+    Y.updateMatrixWorld(true); noktalar.matrix.copy(Y.matrixWorld); noktalar.matrixWorld.copy(Y.matrixWorld);
+    // akışkan ve parçacıklar
+    fareIzi(simdi); akiskan();
+    mInv.copy(Y.matrixWorld).invert();
+    kamS.setFromMatrixColumn(kamera.matrixWorld, 0).transformDirection(mInv); kamU.setFromMatrixColumn(kamera.matrixWorld, 1).transformDirection(mInv);
+    vpm.multiplyMatrices(kamera.projectionMatrix, kamera.matrixWorldInverse).multiply(Y.matrixWorld);
+    const u = simM.uniforms; u.tKon.value = konA.texture; u.tHiz.value = hiz.a.texture; u.tYog.value = yog.a.texture; u.zaman.value = (simdi / 1000) % 1000; u.HZ.value = f;
+    u.vpm.value.copy(vpm); u.sagL.value.copy(kamS); u.ustL.value.copy(kamU);
+    gec(simM, konB); const t = konA; konA = konB; konB = t;
+    nmat.uniforms.tKon.value = konA.texture; { const dc = kamera.position.distanceTo(mp.set(0, MERKEZ_Y, 0)); nmat.uniforms.dYak.value = dc - 1.9; nmat.uniforms.dAra.value = 3.8; }
     maske(); isikGecis();
-    renderer.setRenderTarget(null); renderer.clear();
-    renderer.autoClear = false; renderer.render(haleS, ortoK); renderer.render(noktaS, ortoK); renderer.autoClear = true;
+    renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 0); renderer.clear();
+    renderer.autoClear = false; renderer.render(haleS, ortoK); renderer.autoClear = true;
     cizimCiz();
     h7.classList.add('yapi-hazir');
     requestAnimationFrame(kare);

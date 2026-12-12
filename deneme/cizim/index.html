@@ -5505,6 +5505,8 @@ syncDirty = SYNC.kirli || (() => {});
   function isle(arr, mat, uzat){
     for (let i = 0; i < arr.length; i += 6){
       a3.set(arr[i], arr[i + 1], arr[i + 2]).applyMatrix4(mat); b3.set(arr[i + 3], arr[i + 4], arr[i + 5]).applyMatrix4(mat);
+      d3.subVectors(b3, a3); const LL = d3.length();
+      if (LL > .08){ d3.divideScalar(LL); a3.addScaledVector(d3, -(.012 + rr() * .03)); b3.addScaledVector(d3, .012 + rr() * .03); }
       kP.push(a3.x, a3.y, a3.z, b3.x, b3.y, b3.z); kA.push(1, 1);
       const j = () => (rr() - .5) * .009;                                   // ikinci, titrek el çizgisi
       jP.push(a3.x + j(), a3.y + j(), a3.z + j(), b3.x + j(), b3.y + j(), b3.z + j()); jA.push(1, 1);
@@ -5574,12 +5576,52 @@ syncDirty = SYNC.kirli || (() => {});
     const hr = h7.getBoundingClientRect(), tr = tuval.getBoundingClientRect(), ox = tr.left - hr.left, oy = tr.top - hr.top;
     OLC.forEach(o => { mp.copy(o.p).applyMatrix4(Y.matrixWorld).project(kamera); o.el.style.left = (ox + (mp.x + 1) / 2 * CW).toFixed(1) + 'px'; o.el.style.top = (oy + (1 - mp.y) / 2 * CH).toFixed(1) + 'px'; });
   }
+  // ---- suluboya: malzemelerin renkli hâli (yalnız bu geçişte), lekenin içinde gösterilir ----
+  const RENKLI = [
+    [M.mermer, 0xf4eee2], [M.serit, 0x5d8a73], [M.kiremit, 0xc2623d], [M.tas, 0xece6da], [M.tas2, 0xefe9de],
+    [M.kaya, 0xe6dfd2], [M.koyu, 0x4a2410, 0xf2a23c, .95], [tacM, 0x6f8a45], [yaprakM, 0xb7bd5c], [kabukM, 0x6b5a48], [M.agac, 0x6f8a45]
+  ].map(([m, c, e, ei]) => ({m, c: new THREE.Color(c), e: new THREE.Color(e || 0), ei: ei || 0, c0: m.color.clone(), e0: m.emissive.clone(), ei0: m.emissiveIntensity}));
+  function renkli(on){ RENKLI.forEach(r => { r.m.color.copy(on ? r.c : r.c0); r.m.emissive.copy(on ? r.e : r.e0); r.m.emissiveIntensity = on ? r.ei : r.ei0; }); }
+  let renkRT = null;
+  const boyaM = new THREE.ShaderMaterial({
+    uniforms: {tRenk: {value: null}, ekran: {value: new THREE.Vector2(1, 1)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}},
+    vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: `precision highp float; uniform sampler2D tRenk; uniform vec2 ekran; uniform vec2 wMer; uniform vec2 wYar;
+      float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float gn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+        return mix(mix(hs(i), hs(i + vec2(1, 0)), f.x), mix(hs(i + vec2(0, 1)), hs(i + vec2(1, 1)), f.x), f.y); }
+      float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++){ s += a * gn(p); p *= 2.03; a *= .5; } return s; }
+      void main(){
+        vec2 px = gl_FragCoord.xy; vec4 c = texture2D(tRenk, px / ekran);
+        if (c.a < .02) discard;
+        float r = length((px - wMer) * vec2(1., .75)) + (fbm(px * .0045) - .5) * wYar.x * 1.1 + (fbm(px * .035) - .5) * wYar.x * .18;
+        float m = 1. - smoothstep(wYar.x * .86, wYar.x * .94, r);                  // suluboyanın sert, düzensiz kenarı
+        if (m < .01) discard;
+        float kenar = smoothstep(wYar.x * .62, wYar.x * .9, r);                  // kenarda biriken boya
+        vec3 col = mix(vec3(1.), c.rgb, .82) * (1. - kenar * .13) * (.92 + .08 * fbm(px * .09));
+        gl_FragColor = vec4(col, m * .93);
+      }`,
+    transparent: true, depthTest: false, depthWrite: false
+  });
+  const boyaS = new THREE.Scene(); { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), boyaM); q.frustumCulled = false; boyaS.add(q); }
+  function boya(){
+    const bw = Math.round(CW * DPR), bh = Math.round(CH * DPR);
+    if (!renkRT || renkRT.width !== bw || renkRT.height !== bh){ if (renkRT) renkRT.dispose(); renkRT = new THREE.WebGLRenderTarget(bw, bh, {minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat}); }
+    renkli(true); renderer.shadowMap.autoUpdate = false;
+    renderer.setRenderTarget(renkRT); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(sahne, kamera);
+    renderer.shadowMap.autoUpdate = true; renkli(false);
+    boyaM.uniforms.tRenk.value = renkRT.texture; boyaM.uniforms.ekran.value.set(bw, bh);
+  }
   // noktaların kaplandığı bölge: merkezde tam ton, kenarlara doğru yalnız çizgi kalır
   function maske(){
     mp.set(-.15, G + .95, OZ + .25).applyMatrix4(Y.matrixWorld).project(kamera);
     const D = parseFloat(getComputedStyle(h7, '::before').width) || Math.min(600, CW * .86);
     nmat.uniforms.mMer.value.set((mp.x + 1) / 2 * CW * DPR, (mp.y + 1) / 2 * CH * DPR);
     nmat.uniforms.mYar.value.set(D * .2 * DPR, D * .5 * DPR);
+    mp.set(0, G + .62, OZ + .55).applyMatrix4(Y.matrixWorld).project(kamera);              // renk lekesi: kubbe altı ve cephe ortası
+    const wx = (mp.x + 1) / 2 * CW * DPR, wy = (mp.y + 1) / 2 * CH * DPR;
+    nmat.uniforms.wMer.value.set(wx, wy); nmat.uniforms.wYar.value.set(D * .19 * DPR, 1);
+    boyaM.uniforms.wMer.value.set(wx, wy); boyaM.uniforms.wYar.value.set(D * .19 * DPR, 1);
   }
 
   // ---- sahne → nokta tozu (konum sapması ve hız GPU'da; sitedeki başlık tozunun fiziği) ----
@@ -5619,9 +5661,9 @@ syncDirty = SYNC.kirli || (() => {});
   });
   const simS = new THREE.Scene(); simS.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), simM));
   const nmat = new THREE.ShaderMaterial({
-    uniforms: {tSim: {value: null}, tSahne: {value: null}, grid: {value: new THREE.Vector2()}, ekran: {value: new THREE.Vector2()}, hucre: {value: HUCRE}, boy: {value: BOY}, renk: {value: new THREE.Color('#111111')}, mMer: {value: new THREE.Vector2()}, mYar: {value: new THREE.Vector2(1e5, 2e5)}},
+    uniforms: {tSim: {value: null}, tSahne: {value: null}, grid: {value: new THREE.Vector2()}, ekran: {value: new THREE.Vector2()}, hucre: {value: HUCRE}, boy: {value: BOY}, renk: {value: new THREE.Color('#262626')}, mMer: {value: new THREE.Vector2()}, mYar: {value: new THREE.Vector2(1e5, 2e5)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}},
     vertexShader: `
-      uniform sampler2D tSim; uniform sampler2D tSahne; uniform vec2 grid; uniform vec2 ekran; uniform float hucre; uniform float boy; uniform vec2 mMer; uniform vec2 mYar;
+      uniform sampler2D tSim; uniform sampler2D tSahne; uniform vec2 grid; uniform vec2 ekran; uniform float hucre; uniform float boy; uniform vec2 mMer; uniform vec2 mYar; uniform vec2 wMer; uniform vec2 wYar; varying float vt;
       ${BAYER}
       void main(){
         vec2 id = position.xy, uv = (id + .5) / grid;
@@ -5631,13 +5673,22 @@ syncDirty = SYNC.kirli || (() => {});
         vec2 mq = (id * hucre - mMer) * vec2(1., .82);
         float mk = 1. - smoothstep(mYar.x, mYar.y, length(mq) + (h21(floor(id / 4.)) - .5) * mYar.x * .55);
         murekkep *= mk;
-        if (murekkep < bayer8(id) * .7 + .01){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
-        float b = murekkep > .84 ? hucre : murekkep > .5 ? boy : max(1., boy - 1.);
+        float wk = 1. - smoothstep(wYar.x * .75, wYar.x * 1.05, length((id * hucre - wMer) * vec2(1., .75)));
+        murekkep *= 1. - .5 * wk;
+        if (murekkep < bayer8(id) * .8 + .07){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
+        float b = hucre; vt = murekkep;
         vec2 p = id * hucre + b * .5 + texture2D(tSim, uv).xy;
         gl_Position = vec4(p / ekran * 2. - 1., 0., 1.);
         gl_PointSize = b;
       }`,
-    fragmentShader: 'precision highp float; uniform vec3 renk; void main(){ gl_FragColor = vec4(renk, 1.); }',
+    fragmentShader: `precision highp float; uniform vec3 renk; varying float vt;
+      void main(){
+        vec2 pc = gl_PointCoord; float w = .16 + vt * .14;
+        float a = step(abs(pc.x - pc.y), w);                      // tek yön tarama
+        if (vt > .66) a = max(a, step(abs(pc.x + pc.y - 1.), w * .9));   // koyu yerde çapraz tarama
+        if (a < .5) discard;
+        gl_FragColor = vec4(renk, .82);
+      }`,
     depthTest: false, depthWrite: false, transparent: true
   });
   const noktaS = new THREE.Scene();
@@ -5706,8 +5757,9 @@ syncDirty = SYNC.kirli || (() => {});
     renderer.setRenderTarget(simB); renderer.render(simS, ortoK);
     [simA, simB] = [simB, simA];
     nmat.uniforms.tSim.value = simA.texture; nmat.uniforms.tSahne.value = hedef.texture;
-    maske();
-    renderer.setRenderTarget(null); renderer.clear(); renderer.render(noktaS, ortoK);
+    maske(); boya();
+    renderer.setRenderTarget(null); renderer.clear();
+    renderer.autoClear = false; renderer.render(boyaS, ortoK); renderer.render(noktaS, ortoK); renderer.autoClear = true;
     cizimCiz();
     h7.classList.add('yapi-hazir');
     requestAnimationFrame(kare);

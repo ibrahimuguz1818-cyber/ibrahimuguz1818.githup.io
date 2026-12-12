@@ -5769,7 +5769,7 @@ syncDirty = SYNC.kirli || (() => {});
 
   // ---- sahne → nokta tozu (konum sapması ve hız GPU'da; sitedeki başlık tozunun fiziği) ----
   const ortoK = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const HUCRE = DPR >= 1.5 ? 3 : 2, BOY = HUCRE - 1;   // cihaz pikseli
+  const HUCRE = 2, BOY = 1;   // cihaz pikseli
   let GW = 1, GH = 1, hedef, simA, simB, noktalar;
   const BAYER = `
     float bayer2(vec2 a){ a = floor(a); return fract(a.x / 2. + a.y * a.y * .75); }
@@ -5804,27 +5804,30 @@ syncDirty = SYNC.kirli || (() => {});
   });
   const simS = new THREE.Scene(); simS.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), simM));
   const nmat = new THREE.ShaderMaterial({
-    uniforms: {tSim: {value: null}, tSahne: {value: null}, grid: {value: new THREE.Vector2()}, ekran: {value: new THREE.Vector2()}, hucre: {value: HUCRE}, boy: {value: BOY}, renk: {value: new THREE.Color('#262626')}, tIsik: {value: null}, sicak: {value: new THREE.Color('#d9822b')}, sicak2: {value: new THREE.Color('#ffc65c')}, mMer: {value: new THREE.Vector2()}, mYar: {value: new THREE.Vector2(1e5, 2e5)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}},
+    uniforms: {tSim: {value: null}, tSahne: {value: null}, grid: {value: new THREE.Vector2()}, ekran: {value: new THREE.Vector2()}, hucre: {value: HUCRE}, boy: {value: BOY}, renk: {value: new THREE.Color('#262626')}, tIsik: {value: null}, tHale: {value: null}, sicak: {value: new THREE.Color('#d9822b')}, sicak2: {value: new THREE.Color('#ffc65c')}, mMer: {value: new THREE.Vector2()}, mYar: {value: new THREE.Vector2(1e5, 2e5)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}},
     vertexShader: `
-      uniform sampler2D tSim; uniform sampler2D tSahne; uniform vec2 grid; uniform vec2 ekran; uniform float hucre; uniform float boy; uniform vec2 mMer; uniform vec2 mYar; uniform vec2 wMer; uniform vec2 wYar; uniform sampler2D tIsik; uniform vec3 renk; uniform vec3 sicak; uniform vec3 sicak2; varying float vt; varying vec3 vRenk;
+      uniform sampler2D tSim; uniform sampler2D tSahne; uniform vec2 grid; uniform vec2 ekran; uniform float hucre; uniform float boy; uniform vec2 mMer; uniform vec2 mYar; uniform vec2 wMer; uniform vec2 wYar; uniform sampler2D tIsik; uniform sampler2D tHale; uniform vec3 renk; uniform vec3 sicak; uniform vec3 sicak2; varying float vt; varying vec3 vRenk;
       ${BAYER}
       void main(){
         vec2 id = position.xy, uv = (id + .5) / grid;
         vec4 sc = texture2D(tSahne, uv);
         float l = dot(sc.rgb, vec3(.299, .587, .114));
-        float murekkep = sc.a * clamp(.12 + .9 * pow(1. - l, 1.2), 0., 1.);
+        float murekkep = sc.a * clamp(.15 + .88 * pow(1. - l, 1.15), 0., 1.);
         vec2 mq = (id * hucre - mMer) * vec2(1., .82);
         float mk = 1. - smoothstep(mYar.x, mYar.y, length(mq) + (h21(floor(id / 4.)) - .5) * mYar.x * .55);
         murekkep *= mk;
         float wk = 1. - smoothstep(wYar.x * .75, wYar.x * 1.05, length((id * hucre - wMer) * vec2(1., .75)));
         float isik = texture2D(tIsik, (id * hucre + hucre * .5) / ekran).r * mk;
+        float hl = texture2D(tHale, (id * hucre + hucre * .5) / ekran).r * mk;   // pencereden yayılan ışık
         vRenk = renk;
+        float yay = smoothstep(.005, .12, hl) * mix(.4, 1., sc.a);                                    // ışık havuzu: pencereden uzaklaştıkça amber noktalar seyrelir
+        if (yay > h21(id * 1.37) * .92 + .04){ vRenk = mix(sicak, sicak2, yay * .8); murekkep = max(murekkep, .5); }
         if (isik > .12){ murekkep = 1.; vRenk = mix(sicak, sicak2, clamp((isik - .12) * 1.6, 0., 1.)); }
-        if (murekkep < bayer8(id) * .8 + .07){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
+        if (murekkep < bayer8(id) * .72 + .04){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
         float b = hucre; vt = murekkep;
         vec2 p = id * hucre + b * .5 + texture2D(tSim, uv).xy;
         gl_Position = vec4(p / ekran * 2. - 1., 0., 1.);
-        gl_PointSize = murekkep > .6 ? hucre : boy;   // koyu yerde nokta büyür (yarım ton)
+        gl_PointSize = (murekkep > .78 || vRenk != renk) ? hucre : boy;   // koyu yerde nokta büyür (yarım ton)
       }`,
     fragmentShader: `precision highp float; varying float vt; varying vec3 vRenk;
       void main(){ gl_FragColor = vec4(vRenk, .9); }
@@ -5858,9 +5861,10 @@ syncDirty = SYNC.kirli || (() => {});
     fragmentShader: `precision highp float; varying vec2 vUv; uniform sampler2D t; uniform vec2 yon;
       void main(){ vec4 s = texture2D(t, vUv) * .227027 + (texture2D(t, vUv + yon * 1.384615) + texture2D(t, vUv - yon * 1.384615)) * .316216 + (texture2D(t, vUv + yon * 3.230769) + texture2D(t, vUv - yon * 3.230769)) * .07027; gl_FragColor = s; }`});
   const haleM = new THREE.ShaderMaterial({uniforms: {tI: {value: null}, tH: {value: null}, sicak: {value: new THREE.Color('#f2a33a')}}, vertexShader: VS2, depthTest: false, depthWrite: false, transparent: true,
+    blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,   // tuval saydam ve önçarpımsız: renk koyulaşmasın
     fragmentShader: `precision highp float; varying vec2 vUv; uniform sampler2D tI; uniform sampler2D tH; uniform vec3 sicak;
       void main(){ float i = texture2D(tI, vUv).r, h = texture2D(tH, vUv).r;
-        float a = clamp(i * .5 + h * 1.5, 0., .7); if (a < .01) discard;
+        float a = clamp(i * .45 + h * 6.5, 0., .8); if (a < .01) discard;
         gl_FragColor = vec4(mix(sicak, vec3(1., .86, .55), i * .6), a); }`});
   const tamS2 = new THREE.Scene(), tamQ2 = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), kopya2); tamQ2.frustumCulled = false; tamS2.add(tamQ2);
   const gec2 = (m, h) => { tamQ2.material = m; renderer.setRenderTarget(h); renderer.render(tamS2, ortoK2); };
@@ -5882,9 +5886,9 @@ syncDirty = SYNC.kirli || (() => {});
     Y.children.forEach((o, i) => o.visible = gor[i]);
     renderer.autoClear = true; renderer.shadowMap.autoUpdate = true;
     kopya2.uniforms.t.value = isikRT.texture; kopya2.uniforms.px.value.set(4 / w, 4 / h); gec2(kopya2, haleA);
-    for (let i = 0; i < 2; i++){ bul2.uniforms.t.value = haleA.texture; bul2.uniforms.yon.value.set(1.6 / w4, 0); gec2(bul2, haleB); bul2.uniforms.t.value = haleB.texture; bul2.uniforms.yon.value.set(0, 1.6 / h4); gec2(bul2, haleA); }
+    for (let i = 0; i < 4; i++){ bul2.uniforms.t.value = haleA.texture; bul2.uniforms.yon.value.set(2.1 / w4, 0); gec2(bul2, haleB); bul2.uniforms.t.value = haleB.texture; bul2.uniforms.yon.value.set(0, 2.1 / h4); gec2(bul2, haleA); }
     haleM.uniforms.tI.value = isikRT.texture; haleM.uniforms.tH.value = haleA.texture;
-    nmat.uniforms.tIsik.value = isikRT.texture;
+    nmat.uniforms.tIsik.value = isikRT.texture; nmat.uniforms.tHale.value = haleA.texture;
   }
   const haleS = new THREE.Scene(); { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), haleM); q.frustumCulled = false; haleS.add(q); }
   const noktaS = new THREE.Scene();

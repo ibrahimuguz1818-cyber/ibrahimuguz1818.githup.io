@@ -5699,62 +5699,6 @@ syncDirty = SYNC.kirli || (() => {});
     const sira = OLC.slice().sort((a, b) => b.z - a.z), acik = [];
     sira.forEach(o => { const carp = acik.some(q => Math.abs(q.x - o.x) < 62 && Math.abs(q.y - o.y) < 20); o.el.style.visibility = carp ? 'hidden' : ''; if (!carp) acik.push(o); });
   }
-  // ---- suluboya: malzemelerin renkli hâli (yalnız bu geçişte), lekenin içinde gösterilir ----
-  // renkli geçiş: malzemenin rengi, pürüzlülüğü ve gökyüzü yansıması; ışıyan pencereler HDR (1'in üstü) → hale
-  const RENKLI = [
-    [M.mermer, 0xe9dfcc, .3, .6], [M.serit, 0x2f6b55, .28, .55], [M.kiremit, 0xa8461f, .55, .25],
-    [M.tas, 0xcfc4b2, .45, .35], [M.tas2, 0xb9ae9c, .18, 1.0], [M.kaya, 0xbcae98, .92, .15],
-    [M.koyu, 0x17110c, .08, 1.2, 0xffa443, 2.4], [tacM, 0x56763a, .9, .1], [yaprakM, 0x9aab45, .85, .1], [kabukM, 0x564536, .9, .1], [M.agac, 0x56763a, .9, .1]
-  ].map(([m, c, r, en, e, ei]) => ({m, c: new THREE.Color(c), r, en, e: new THREE.Color(e || 0), ei: ei || 0,
-    c0: m.color.clone(), r0: m.roughness, en0: m.envMapIntensity, e0: m.emissive.clone(), ei0: m.emissiveIntensity}));
-  function renkli(on){ RENKLI.forEach(x => { const m = x.m; m.color.copy(on ? x.c : x.c0); m.roughness = on ? x.r : x.r0; m.envMapIntensity = on ? x.en : x.en0; m.emissive.copy(on ? x.e : x.e0); m.emissiveIntensity = on ? x.ei : x.ei0; }); }
-  // ışık düzeni: alçak sıcak akşam güneşi (gölgeli), mavimsi gök dolgusu, karşıdan soğuk kenar ışığı; kapılardan sızan sıcak ışık
-  const NOKTA_ISIK = sahne.children.filter(o => o.isLight);
-  const ISIK = new THREE.Group(); ISIK.visible = false; sahne.add(ISIK);
-  const gunes = new THREE.DirectionalLight(0xffc690, 2.1); gunes.position.set(-5.5, 2.6, 2.5);
-  gunes.castShadow = true; gunes.shadow.mapSize.set(2048, 2048); Object.assign(gunes.shadow.camera, {left: -3.6, right: 3.6, top: 3.6, bottom: -3.6, near: 1, far: 18});
-  gunes.shadow.bias = -.0004; gunes.shadow.normalBias = .015; gunes.shadow.radius = 3; ISIK.add(gunes);
-  ISIK.add(new THREE.HemisphereLight(0x9cb9e2, 0x6e5a46, .5));
-  const parla = new THREE.DirectionalLight(0xfff0dc, .9); parla.position.set(-1.5, 1.2, 6); ISIK.add(parla);   // kameraya yakın açıdan: mermer ve camda parlama
-  const soguk = new THREE.DirectionalLight(0x8aa6dc, .55); soguk.position.set(4.5, 2.2, -3.5); ISIK.add(soguk);
-  const KAPI = [[0, .17, 1.6], [-.37, .12, 1.0], [.37, .12, 1.0]].map(([x, y, g]) => { const l = new THREE.PointLight(0xff9e45, g, 1.1, 2); l.position.set(x, G + y, FZ + .16); l.visible = false; Y.add(l); return l; });
-  let renkRT = null;
-  const boyaM = new THREE.ShaderMaterial({
-    uniforms: {tRenk: {value: null}, ekran: {value: new THREE.Vector2(1, 1)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}},
-    vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0., 1.); }',
-    fragmentShader: `precision highp float; uniform sampler2D tRenk; uniform vec2 ekran; uniform vec2 wMer; uniform vec2 wYar;
-      float hs(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-      float gn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-        return mix(mix(hs(i), hs(i + vec2(1, 0)), f.x), mix(hs(i + vec2(0, 1)), hs(i + vec2(1, 1)), f.x), f.y); }
-      float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++){ s += a * gn(p); p *= 2.03; a *= .5; } return s; }
-      void main(){
-        vec2 px = gl_FragCoord.xy; vec4 c = texture2D(tRenk, px / ekran);
-        vec3 hale = vec3(0.);
-        for (int i = 0; i < 16; i++){ float a = float(i) * 2.399, rr = 2. + float(i) * .9;
-          vec4 s = texture2D(tRenk, (px + vec2(cos(a), sin(a)) * rr * (ekran.y / 900.)) / ekran); hale += max(s.rgb - .95, 0.) * s.a; }
-        hale *= .07;
-        if (c.a < .02 && dot(hale, vec3(1.)) < .01) discard;
-        float r = length((px - wMer) * vec2(1., .75)) + (fbm(px * .0045) - .5) * wYar.x * 1.1 + (fbm(px * .035) - .5) * wYar.x * .18;
-        float m = 1. - smoothstep(wYar.x * .86, wYar.x * .94, r);                  // suluboyanın sert, düzensiz kenarı
-        if (m < .01) discard;
-        float kenar = smoothstep(wYar.x * .62, wYar.x * .9, r);                  // kenarda biriken boya
-        vec3 x = c.rgb + hale;
-        x = 1. - exp(-x * 1.45);                                                   // yumuşak pozlama: parlak yerler patlamaz
-        x = mix(vec3(dot(x, vec3(.3, .59, .11))), x, 1.18);                          // biraz daha doygun
-        vec3 col = mix(vec3(1.), clamp(x, 0., 1.), .95) * (1. - kenar * .12) * (.93 + .07 * fbm(px * .09));
-        gl_FragColor = vec4(col, m * max(c.a, min(1., dot(hale, vec3(.6)))) * .95);
-      }`,
-    transparent: true, depthTest: false, depthWrite: false
-  });
-  const boyaS = new THREE.Scene(); { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), boyaM); q.frustumCulled = false; boyaS.add(q); }
-  function boya(){
-    const bw = Math.round(CW * DPR), bh = Math.round(CH * DPR);
-    if (!renkRT || renkRT.width !== bw || renkRT.height !== bh){ if (renkRT) renkRT.dispose(); renkRT = new THREE.WebGLRenderTarget(bw, bh, {minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat, type: THREE.HalfFloatType}); }
-    renkli(true); NOKTA_ISIK.forEach(l => l.visible = false); ISIK.visible = true; KAPI.forEach(l => l.visible = true);
-    renderer.setRenderTarget(renkRT); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(sahne, kamera);
-    KAPI.forEach(l => l.visible = false); ISIK.visible = false; NOKTA_ISIK.forEach(l => l.visible = true); renkli(false);
-    boyaM.uniforms.tRenk.value = renkRT.texture; boyaM.uniforms.ekran.value.set(bw, bh);
-  }
   // noktaların kaplandığı bölge: merkezde tam ton, kenarlara doğru yalnız çizgi kalır
   function maske(){
     mp.set(0, G + .85, OZ + .85).applyMatrix4(Y.matrixWorld).project(kamera);
@@ -5764,7 +5708,6 @@ syncDirty = SYNC.kirli || (() => {});
     mp.set(0, G + .62, OZ + .55).applyMatrix4(Y.matrixWorld).project(kamera);              // renk lekesi: kubbe altı ve cephe ortası
     const wx = (mp.x + 1) / 2 * CW * DPR, wy = (mp.y + 1) / 2 * CH * DPR;
     nmat.uniforms.wMer.value.set(wx, wy); nmat.uniforms.wYar.value.set(D * .19 * DPR, 1);
-    boyaM.uniforms.wMer.value.set(wx, wy); boyaM.uniforms.wYar.value.set(D * .19 * DPR, 1);
   }
 
   // ---- sahne → nokta tozu (konum sapması ve hız GPU'da; sitedeki başlık tozunun fiziği) ----

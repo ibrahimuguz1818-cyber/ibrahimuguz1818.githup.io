@@ -5773,7 +5773,7 @@ syncDirty = SYNC.kirli || (() => {});
   // fare akışkanın hızını ve yoğunluğunu bırakır, parçacıklar o akışla sürüklenip 1–2 sn'de yerlerine döner
   const ortoK = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const MOBIL = innerWidth < 768 || matchMedia('(pointer: coarse)').matches;
-  const NS = MOBIL ? 256 : 512, NP = NS * NS;
+  const NS = MOBIL ? 384 : 768, NP = NS * NS;
   const YUZER = renderer.capabilities.isWebGL2 && !!renderer.extensions.get('EXT_color_buffer_float');
   const KTIP = YUZER ? THREE.FloatType : THREE.HalfFloatType;
 
@@ -5808,17 +5808,25 @@ syncDirty = SYNC.kirli || (() => {});
   const hedefV = new Float32Array(NP * 4), basV = new Float32Array(NP * 4), normV = new Float32Array(NP * 3), bilV = new Float32Array(NP * 4), uvV = new Float32Array(NP * 3);
   { let t3 = 4242; const r3 = () => (t3 = (t3 * 16807) % 2147483647) / 2147483647; const n = new THREE.Vector3();
     for (let k = 0; k < NP; k++){
-      const r = r3() * TOP; let lo = 0, hi = birik.length - 1; while (lo < hi){ const md = (lo + hi) >> 1; if (birik[md] < r) lo = md + 1; else hi = md; }
-      const q = lo * 11; let u = r3(), w = r3(); if (u + w > 1){ u = 1 - u; w = 1 - w; }
-      A.set(ucg[q], ucg[q + 1], ucg[q + 2]); B.set(ucg[q + 3], ucg[q + 4], ucg[q + 5]); C.set(ucg[q + 6], ucg[q + 7], ucg[q + 8]);
-      n.subVectors(B, A).cross(ic.subVectors(C, A)).normalize();
-      const x = A.x + (B.x - A.x) * u + (C.x - A.x) * w + n.x * .004, y = A.y + (B.y - A.y) * u + (C.y - A.y) * w + n.y * .004, z = A.z + (B.z - A.z) * u + (C.z - A.z) * w + n.z * .004;
+      let q, x, y, z;
+      for (let dn = 0; dn < 10; dn++){                 // yoğunluk alanı: bazı yerler kümelenir, bazı yerler seyrek kalır
+        const r = r3() * TOP; let lo = 0, hi = birik.length - 1; while (lo < hi){ const md = (lo + hi) >> 1; if (birik[md] < r) lo = md + 1; else hi = md; }
+        q = lo * 11; let u = r3(), w = r3(); if (u + w > 1){ u = 1 - u; w = 1 - w; }
+        A.set(ucg[q], ucg[q + 1], ucg[q + 2]); B.set(ucg[q + 3], ucg[q + 4], ucg[q + 5]); C.set(ucg[q + 6], ucg[q + 7], ucg[q + 8]);
+        n.subVectors(B, A).cross(ic.subVectors(C, A)).normalize();
+        x = A.x + (B.x - A.x) * u + (C.x - A.x) * w + n.x * .004; y = A.y + (B.y - A.y) * u + (C.y - A.y) * w + n.y * .004; z = A.z + (B.z - A.z) * u + (C.z - A.z) * w + n.z * .004;
+        if (ucg[q + 10] > .1 || r3() < yogunluk(x, y, z)) break;
+      }
       hedefV.set([x, y, z, 1], k * 4);
       basV.set([(r3() - .5) * 4.2, (r3() - .3) * 3.2, (r3() - .5) * 5], k * 4);   // başlangıç: rastgele bulut, ilk saniyelerde yapıya toplanır
       normV.set([n.x, n.y, n.z], k * 3);
       bilV.set([ucg[q + 9], ucg[q + 10], r3(), r3()], k * 4);
       uvV.set([(k % NS + .5) / NS, (Math.floor(k / NS) + .5) / NS, 0], k * 3);
     }
+  }
+  function yogunluk(x, y, z){
+    const v = .5 + .5 * (.55 * Math.sin(x * 3.1 + Math.sin(z * 2.3) * 1.7) * Math.cos(z * 2.7 - y * 1.9) + .3 * Math.sin(y * 6.3 + x * 4.1 - z * 5.2) + .15 * Math.sin(x * 11.7 - y * 9.3 + z * 13.1));
+    return .12 + .88 * Math.pow(v, 1.7);
   }
   const veriDoku = v => { const t = new THREE.DataTexture(v, NS, NS, THREE.RGBAFormat, THREE.FloatType); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; };
   const hedefT = veriDoku(hedefV), basT = veriDoku(basV);
@@ -5901,9 +5909,10 @@ syncDirty = SYNC.kirli || (() => {});
   const nmat = new THREE.ShaderMaterial({
     uniforms: {tKon: {value: null}, tHale: {value: null}, ekran: {value: new THREE.Vector2(1, 1)}, dpr: {value: DPR}, isikYon: {value: new THREE.Vector3(-4, 5, 4.5).normalize()},
       renk: {value: new THREE.Color('#262626')}, sicak: {value: new THREE.Color('#d9822b')}, sicak2: {value: new THREE.Color('#ffc65c')},
-      mMer: {value: new THREE.Vector2()}, mYar: {value: new THREE.Vector2(1e5, 2e5)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}},
-    vertexShader: `uniform sampler2D tKon; uniform sampler2D tHale; uniform vec2 ekran; uniform float dpr; uniform vec3 isikYon; uniform vec3 renk; uniform vec3 sicak; uniform vec3 sicak2; uniform vec2 mMer; uniform vec2 mYar;
-      attribute vec3 aNorm; attribute vec4 aBilgi; varying vec3 vRenk;
+      mMer: {value: new THREE.Vector2()}, mYar: {value: new THREE.Vector2(1e5, 2e5)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}, dYak: {value: 8}, dAra: {value: 4}},
+    vertexShader: `uniform float dYak; uniform float dAra; uniform sampler2D tKon; uniform sampler2D tHale; uniform vec2 ekran; uniform float dpr; uniform vec3 isikYon; uniform vec3 renk; uniform vec3 sicak; uniform vec3 sicak2; uniform vec2 mMer; uniform vec2 mYar;
+      attribute vec3 aNorm; attribute vec4 aBilgi; varying vec3 vRenk; varying float vA;
+      float bolge(vec3 p){ return .5 + .5 * sin(p.x * 2.3 + sin(p.z * 1.7 + p.y)) * cos(p.y * 2.9 - p.z * 1.3 + sin(p.x * 3.1)); }
       void main(){
         vec3 p = texture2D(tKon, position.xy).xyz;
         vec4 dunya = modelMatrix * vec4(p, 1.);
@@ -5912,15 +5921,21 @@ syncDirty = SYNC.kirli || (() => {});
         gl_Position = projectionMatrix * viewMatrix * dunya;
         vec2 s = (gl_Position.xy / gl_Position.w * .5 + .5) * ekran;
         float mk = 1. - smoothstep(mYar.x, mYar.y, length((s - mMer) * vec2(1., .82)) + (aBilgi.w - .5) * mYar.x * .55);
+        float derin = clamp((length(cameraPosition - dunya.xyz) - dYak) / dAra, 0., 1.);     // 0 önde, 1 arkada
         float murekkep = clamp(aBilgi.x + .08 + (1. - lam) * .72, 0., 1.) * mk;
-        vRenk = renk; float b = murekkep > .7 ? 1.9 : 1.35;
-        if (aBilgi.y > .1){ vRenk = mix(sicak, sicak2, aBilgi.y); murekkep = mk; b = 2.1; }
+        float kabul = murekkep * mix(.75, 1.25, smoothstep(.15, .85, bolge(p * 1.15))) * mix(1.2, .65, derin);
+        float ton = clamp(mix(.04, .58, derin) + (fract(aBilgi.z * 13.7) - .5) * .36 + (1. - murekkep) * .16, 0., .84);   // farklı tonlar: önde koyu, arkada açık
+        vRenk = vec3(ton); vA = mix(.95, .6, derin);
+        float b = mix(3.6, 1.3, derin) * mix(.65, 1.3, fract(aBilgi.z * 7.31)) * (murekkep > .7 ? 1.15 : 1.);   // önde büyük, arkada küçük
+        if (aBilgi.y > .1){ vRenk = mix(sicak, sicak2, aBilgi.y); kabul = mk * 1.5; b = mix(3.8, 1.8, derin); vA = .95; }
         else { float hl = texture2D(tHale, s / ekran).r * mk, yay = smoothstep(.005, .12, hl);
-          if (yay > aBilgi.w * .92 + .04){ vRenk = mix(sicak, sicak2, yay * .8); murekkep = max(murekkep, .5); } }
-        if (murekkep < aBilgi.z * .85 + .05 || yuz < -.1){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
+          if (yay > aBilgi.w * .92 + .04){ vRenk = mix(sicak, sicak2, yay * .8); kabul = max(kabul, .6); } }
+        if (kabul < aBilgi.z * 1.05 + .08 || yuz < -.1){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
         gl_PointSize = dpr * b;
       }`,
-    fragmentShader: 'precision highp float; varying vec3 vRenk; void main(){ gl_FragColor = vec4(vRenk, .9); }',
+    fragmentShader: `precision highp float; varying vec3 vRenk; varying float vA;
+      void main(){ vec2 q = gl_PointCoord * 2. - 1.; float r = dot(q, q); if (r > 1.) discard;   // yuvarlak; ortası koyu, kenarı açık
+        gl_FragColor = vec4(mix(vRenk * .65, vRenk + (1. - vRenk) * .45, r), vA * mix(1., .2, pow(r, 1.3))); }`,
     depthTest: true, depthWrite: false, transparent: true
   });
   const noktaS = new THREE.Scene();
@@ -5998,7 +6013,7 @@ syncDirty = SYNC.kirli || (() => {});
     const u = simM.uniforms; u.tKon.value = konA.texture; u.tHiz.value = hiz.a.texture; u.tYog.value = yog.a.texture; u.zaman.value = (simdi / 1000) % 1000; u.HZ.value = f;
     u.vpm.value.copy(vpm); u.sagL.value.copy(kamS); u.ustL.value.copy(kamU);
     gec(simM, konB); const t = konA; konA = konB; konB = t;
-    nmat.uniforms.tKon.value = konA.texture;
+    nmat.uniforms.tKon.value = konA.texture; { const dc = kamera.position.distanceTo(mp.set(0, MERKEZ_Y, 0)); nmat.uniforms.dYak.value = dc - 1.9; nmat.uniforms.dAra.value = 3.8; }
     maske(); isikGecis();
     renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 0); renderer.clear();
     renderer.autoClear = false; renderer.render(haleS, ortoK); renderer.autoClear = true;

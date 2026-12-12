@@ -5211,14 +5211,14 @@ syncDirty = SYNC.kirli || (() => {});
   M.mermer = new THREE.MeshStandardMaterial({color: 0xdcd7cb, roughness: .85});      // beyaz Carrara mermeri
   M.serit = new THREE.MeshStandardMaterial({color: 0x3b4540, roughness: .9});        // yeşil Prato mermeri şeritleri
   M.kiremit = new THREE.MeshStandardMaterial({color: 0x5b392c, roughness: .95, flatShading: true});
-  const ZEMIN = -.7, OZ = -.08;
-  kaya(1.7, .72, 1.6, 0, -1.25, 0, ZEMIN, 5, .3);
-  kaya(.8, .5, .7, -1.1, -1.45, .5, null, 4, .35);
-  kaya(.7, .45, .62, 1.15, -1.5, -.4, null, 4, .35);
-  kaya(.5, .32, .45, .75, -1.55, .95, null, 3, .4);
-  const SET = kutu(2.7, .14, 2.8, M.tas2, 0, ZEMIN + .01, 0);       // meydan (Piazza del Duomo)
+  const ZEMIN = -.7, OZ = -.72;
+  kaya(1.75, .72, 2.45, 0, -1.25, 0, ZEMIN, 5, .3);
+  kaya(.8, .5, .8, -1.1, -1.45, .9, null, 4, .35); kaya(.75, .45, .7, -.85, -1.5, -1.45, null, 4, .35);
+  kaya(.7, .45, .7, 1.15, -1.5, -.75, null, 4, .35);
+  kaya(.5, .32, .5, .8, -1.55, 1.65, null, 3, .4);
+  const SET = kutu(2.7, .14, 4.4, M.tas2, 0, ZEMIN + .01, 0);       // meydan (Piazza del Duomo)
   const G = ZEMIN + .08;
-  kutu(1.12, .03, 1.75, M.tas, 0, G + .015, OZ + .45);     // katedralin taban basamağı
+  kutu(1.12, .03, 2.95, M.tas, 0, G + .015, OZ + 1.0);     // katedralin taban basamağı
 
   // şerit (mermer kakma) ve yuvarlak pencere (oculus)
   const SER = cogul(new THREE.BoxGeometry(1, 1, 1), M.serit);
@@ -5233,13 +5233,13 @@ syncDirty = SYNC.kirli || (() => {});
   function serit(cx, cz, W, D, f, x, y, w, h){ yuze(cx, cz, W, D, f, put => put(x, y, .006, (px, py, pz, a) => bas(SER, px, py, pz, a, w, h, .012))); }
   function okulus(cx, cz, W, D, f, x, y, r){ yuze(cx, cz, W, D, f, put => put(x, y, .01, (px, py, pz, a) => { bas(OKUL, px, py, pz, a, r, r, 1); bas(HALKA, px, py, pz, a, r, r, r * 4); })); }
   // mermer pano düzeni: dikey pilastrlar, yatay kuşaklar, her bölmede çerçeve
-  function mermerYuz(cx, cz, W, D, f, y0, H, bolme, kusak){
+  function mermerYuz(cx, cz, W, D, f, y0, H, bolme, kusak, pano = [.12, .3]){
     const L = f % 2 ? D : W;
     for (let i = 0; i <= bolme; i++) serit(cx, cz, W, D, f, -L / 2 + i * L / bolme, y0 + H / 2, .03, H);
     kusak.forEach(k => serit(cx, cz, W, D, f, 0, y0 + k * H, L, .018));
     for (let i = 0; i < bolme; i++){
       const x = -L / 2 + (i + .5) * L / bolme, w = L / bolme * .62, h = H * .16;
-      [.12, .3].forEach(k => { const y = y0 + H * k; serit(cx, cz, W, D, f, x, y + h / 2, w, .01); serit(cx, cz, W, D, f, x, y - h / 2, w, .01); serit(cx, cz, W, D, f, x - w / 2, y, .01, h); serit(cx, cz, W, D, f, x + w / 2, y, .01, h); });
+      pano.forEach(k => { const y = y0 + H * k; serit(cx, cz, W, D, f, x, y + h / 2, w, .01); serit(cx, cz, W, D, f, x, y - h / 2, w, .01); serit(cx, cz, W, D, f, x - w / 2, y, .01, h); serit(cx, cz, W, D, f, x + w / 2, y, .01, h); });
     }
   }
   function cati(w, h, L, x, y, z, ry, egik){   // beşik (ya da tek yöne eğik) kiremit çatı
@@ -5271,19 +5271,42 @@ syncDirty = SYNC.kirli || (() => {});
     say.kubbe++; return H;
   }
 
-  // ---- nef (üç sahınlı gövde) ----
-  const ZF = OZ + 1.2, ZC = OZ + .5, LN = ZF - ZC, ZN = (ZF + ZC) / 2, WA = .92, WC = .46, HA = .55, HN = 1.0;
+  // ---- nef: dört bölmeli üç sahınlı gövde (gerçek oranlar; toplam boy 153 m) ----
+  const ZF = OZ + 2.35, ZC = OZ + .5, LN = ZF - ZC, ZN = (ZF + ZC) / 2, WA = .92, WC = .46, HA = .55, HN = 1.0, BAY = 4;
   kutu(WA, HA, LN, M.mermer, 0, G + HA / 2, ZN);
   kutu(WC, HN, LN, M.mermer, 0, G + HN / 2, ZN);
   kutu(WA + .03, .025, LN, M.mermer, 0, G + HA, ZN); kutu(WC + .03, .025, LN, M.mermer, 0, G + HN, ZN);
+  kutu(WA + .045, .028, LN, M.tas2, 0, G + .014, ZN);                                   // kaide
+  kutu(WA + .02, .012, LN, M.mermer, 0, G + HA - .07, ZN);                              // frizin alt silmesi
+  kutu(WC + .02, .012, LN, M.mermer, 0, G + HN - .065, ZN);
   cati(WC + .04, .2, LN, 0, G + HN + .012, ZN);
   [-1, 1].forEach(s => { const m = cati((WA - WC) / 2 + .02, .16, LN, s * WC / 2, G + HA + .012, ZN, 0, true); if (s < 0) m.scale.x = -1; });
   [1, 3].forEach(f => {
-    mermerYuz(0, ZN, WA, LN, f, G, HA, 2, [.5, .97]);
-    mermerYuz(0, ZN, WC, LN, f, G + HA, HN - HA, 2, [.95]);
-    yuze(0, ZN, WA, LN, f, (put, L) => { for (let i = 0; i < 2; i++){ const x = -L / 2 + (i + .5) * L / 2; put(x, G + .2, -.025, (px, py, pz, a) => kemer(px, py, pz, a, .07, .26)); } });
-    for (let i = 0; i < 2; i++) okulus(0, ZN, WC, LN, f, -LN / 2 + (i + .5) * LN / 2, G + HA + (HN - HA) * .55, .045);
+    mermerYuz(0, ZN, WA, LN, f, G, HA, BAY, [.08, .5, .97], [.1]);
+    mermerYuz(0, ZN, WC, LN, f, G + HA, HN - HA, BAY, [.95], [.14, .32]);
+    yuze(0, ZN, WA, LN, f, (put, L) => {
+      for (let i = 0; i < BAY; i++){
+        const x = -L / 2 + (i + .5) * L / BAY;
+        if (i === 2 - (f === 1 ? 1 : 0)) put(x, G + .028, -.025, (px, py, pz, a) => kemer(px, py, pz, a, .1, .25));   // yan kapı (Porta della Mandorla)
+        else put(x, G + .16, -.025, (px, py, pz, a) => kemer(px, py, pz, a, .072, .3));                           // uzun gotik pencere
+        for (let k = 0; k < 3; k++) put(x + (k - 1) * .03, G + .085, .006, (px, py, pz, a) => bas(SER, px, py, pz, a, .018, .045, .01));   // kaide panoları
+      }
+      for (let i = 1; i < BAY; i++){                                                    // payandalar ve tepelerinde fiyonlar
+        const x = -L / 2 + i * L / BAY;
+        put(x, G + HA / 2, .012, (px, py, pz, a) => bas(SER, px, py, pz, a, .04, HA, .03));
+      }
+      const n = Math.floor(L / .04);
+      for (let k = 0; k < n; k++) put(-L / 2 + (k + .5) * L / n, G + HA - .062, -.025, (px, py, pz, a) => kemer(px, py, pz, a, .024, .03, false));   // saçak altı kemer frizi
+    });
+    yuze(0, ZN, WC, LN, f, (put, L) => {
+      const n = Math.floor(L / .04);
+      for (let k = 0; k < n; k++) put(-L / 2 + (k + .5) * L / n, G + HN - .058, -.025, (px, py, pz, a) => kemer(px, py, pz, a, .024, .03, false));
+      for (let i = 1; i < BAY; i++) put(-L / 2 + i * L / BAY, G + HA + (HN - HA) / 2, .008, (px, py, pz, a) => bas(SER, px, py, pz, a, .03, HN - HA, .02));
+    });
+    for (let i = 0; i < BAY; i++) okulus(0, ZN, WC, LN, f, -LN / 2 + (i + .5) * LN / BAY, G + HA + (HN - HA) * .55, .05);
   });
+  [-1, 1].forEach(s => { for (let i = 1; i < BAY; i++){ const z = ZC + i * LN / BAY;      // payanda fiyonları (sivri tepelikler)
+    silindir(.003, .02, .09, 6, M.mermer, s * (WA / 2 + .015), G + HA + .045, z); } });
 
   // ---- cephe (1887, Emilio De Fabris) ----
   const FW = WA + .06, FT = .09, FZ = ZF + FT / 2;
@@ -5308,6 +5331,16 @@ syncDirty = SYNC.kirli || (() => {});
   okulus(0, FZ, FW, FT, 0, 0, G + 1.12, .1);                              // gül pencere
   okulus(0, FZ, FW, FT, 0, -.37, G + .72, .045); okulus(0, FZ, FW, FT, 0, .37, G + .72, .045);
   okulus(0, FZ, FW, FT, 0, 0, G + 1.42, .03);
+  // cephe ayrıntıları: kapı alınlıkları, heykel nişleri, ara pilastrlar ve kuşaklar
+  function alinlik(x, y, w, h){ const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); s.lineTo(-w / 2, 0);
+    const g = new THREE.ExtrudeGeometry(s, {depth: .025, bevelEnabled: false}); koy(new THREE.Mesh(g, M.mermer), x, y, FZ + FT / 2 - .005);
+    silindir(.002, .014, .05, 6, M.mermer, x, y + h + .02, FZ + FT / 2 + .008); }
+  alinlik(0, G + .37, .27, .13); alinlik(-.37, G + .275, .18, .09); alinlik(.37, G + .275, .18, .09);
+  [-.135, .135].forEach(x => kutu(.028, .44, FT + .02, M.mermer, x, G + .22, FZ));
+  for (let i = 0; i < 13; i++){ const x = -.45 + i * .075; if (Math.abs(Math.abs(x) - .37) < .07 || Math.abs(x) < .04) continue; kemer(x, G + .77, FZ + FT / 2 - .025, 0, .032, .1); }   // heykel nişleri
+  [-.205, -.155, .155, .205].forEach(x => kemer(x, G + .99, FZ + FT / 2 - .025, 0, .032, .1));
+  serit(0, FZ, FW, FT, 0, 0, G + .63, FW, .012); serit(0, FZ, FW, FT, 0, 0, G + .74, FW, .012); serit(0, FZ, FW, FT, 0, 0, G + .9, FW, .012);
+  serit(0, FZ, FW, FT, 0, 0, G + .05, FW, .03);
 
   // ---- kesişim: sekizgen kaide, kasnak (tamburo) ve Brunelleschi'nin kubbesi ----
   const RK = .6, HK = 1.08, HT = .3;
@@ -5453,9 +5486,9 @@ syncDirty = SYNC.kirli || (() => {});
   }
   // avlu: setin üstünde, duvar diplerinde; taç kapının iki yanında serviler
   const PLAN = [   // Toskana servileri meydanın köşelerinde, çalılar kenarlarda
-    ['servi', -1.2, 1.25], ['servi', -1.02, 1.3], ['servi', 1.22, -1.22], ['servi', -1.22, -1.2], ['servi', 1.25, .55],
-    ['servi', -1.22, -.35], ['servi', -1.2, -.12],
-    ['cali', -.75, 1.3], ['cali', 1.22, .15], ['cali', -1.25, .55], ['cali', -.8, -1.28], ['cali', .8, -1.3], ['cali', 1.25, -.65],
+    ['servi', -1.2, 2.0], ['servi', -1.02, 2.05], ['servi', 1.22, -1.95], ['servi', -1.22, -1.9], ['servi', 1.25, .7],
+    ['servi', -1.22, -.6], ['servi', -1.2, -.35], ['servi', 1.24, -.4],
+    ['cali', -.72, 2.05], ['cali', 1.22, .25], ['cali', -1.25, .9], ['cali', -1.25, 1.45], ['cali', -.8, -2.0], ['cali', .8, -2.02], ['cali', 1.25, -1.0],
   ];
   const yedek = (x, z, k) => [[0, 0], [.05, 0], [-.05, 0], [0, .04], [0, -.04], [.08, .04], [-.08, -.04]].map(([a, b]) => [x + a * k, z + b * k]);
   PLAN.forEach(([tur, x, z]) => {
@@ -5577,8 +5610,8 @@ syncDirty = SYNC.kirli || (() => {});
     [-1, 1].forEach(s => hat(tP, tA, s * WC / 2, G + HA + .012 + .16 + .002, z, s * (WC / 2 + (WA - WC) / 2 + .02), G + HA + .012 + .002, z, .5));
   }
   // meydan döşemesi
-  for (let x = -1.3; x <= 1.31; x += .1) hat(tP, tA, x, G + .002, -1.38, x, G + .002, 1.38, .35);
-  for (let z = -1.35; z <= 1.36; z += .1) hat(tP, tA, -1.33, G + .002, z, 1.33, G + .002, z, .35);
+  for (let x = -1.3; x <= 1.31; x += .1) hat(tP, tA, x, G + .002, -2.18, x, G + .002, 2.18, .35);
+  for (let z = -2.15; z <= 2.16; z += .1) hat(tP, tA, -1.33, G + .002, z, 1.33, G + .002, z, .35);
   hatlar(dP, dA, hatMat('#151515', .3)); hatlar(tP, tA, hatMat('#151515', .4));
   const vurguM = hatMat(vurguRenk, .55);
   hatlar(eP, eA, vurguM);
@@ -5600,7 +5633,7 @@ syncDirty = SYNC.kirli || (() => {});
   // plan eksenleri (noktalı-kesik): nef ekseni ve kesişim ekseni
   function kesik(x1, z1, x2, z2, y){ const L = Math.hypot(x2 - x1, z2 - z1), n = Math.floor(L / .07);
     for (let i = 0; i < n; i++){ const t1 = i / n, t2 = (i + (i % 2 ? .12 : .6)) / n; cizgi(x1 + (x2 - x1) * t1, y, z1 + (z2 - z1) * t1, x1 + (x2 - x1) * t2, y, z1 + (z2 - z1) * t2, .55, .55); } }
-  kesik(0, -1.6, 0, 1.7, G + .003); kesik(-1.55, OZ, 1.55, OZ, G + .003);
+  kesik(0, -2.35, 0, 2.5, G + .003); kesik(-1.55, OZ, 1.55, OZ, G + .003);
   // 3) ölçü çizgileri: kule yüksekliği, kubbe çapı, toplam yükseklik
   const OLC = [];
   function olcu(p1, p2, yaz, tik){
@@ -5611,6 +5644,7 @@ syncDirty = SYNC.kirli || (() => {});
   }
   olcu(new THREE.Vector3(KX + KS / 2 + .2, G, KZ + KS / 2), new THREE.Vector3(KX + KS / 2 + .2, ky + .05, KZ + KS / 2), '84,7 m', new THREE.Vector3(.05, 0, 0));
   olcu(new THREE.Vector3(-Rk, ZK - .14, OZ), new THREE.Vector3(Rk, ZK - .14, OZ), 'Ø 45,5 m', new THREE.Vector3(0, .04, 0));
+  olcu(new THREE.Vector3(-1.26, G + .005, OZ - 1.14), new THREE.Vector3(-1.26, G + .005, FZ + FT / 2), '153 m', new THREE.Vector3(.04, 0, 0));
   olcu(new THREE.Vector3(-RK - .4, G, OZ), new THREE.Vector3(-RK - .4, ZK + HKUB + .32, OZ), '114,5 m', new THREE.Vector3(.05, 0, 0));
   hatlar(cP, cA, hatMat(vurguRenk, .6));
   const olcuCss = document.createElement('style');
@@ -5692,7 +5726,7 @@ syncDirty = SYNC.kirli || (() => {});
   }
   // noktaların kaplandığı bölge: merkezde tam ton, kenarlara doğru yalnız çizgi kalır
   function maske(){
-    mp.set(-.15, G + .95, OZ + .25).applyMatrix4(Y.matrixWorld).project(kamera);
+    mp.set(0, G + .85, OZ + .85).applyMatrix4(Y.matrixWorld).project(kamera);
     const D = parseFloat(getComputedStyle(h7, '::before').width) || Math.min(600, CW * .86);
     nmat.uniforms.mMer.value.set((mp.x + 1) / 2 * CW * DPR, (mp.y + 1) / 2 * CH * DPR);
     nmat.uniforms.mYar.value.set(D * .2 * DPR, D * .5 * DPR);
@@ -5765,7 +5799,7 @@ syncDirty = SYNC.kirli || (() => {});
   });
   const noktaS = new THREE.Scene();
   const yeniRT = (w, h) => new THREE.WebGLRenderTarget(w, h, {minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat, type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false});
-  const MERKEZ_Y = .02, YUK = 4.7;
+  const MERKEZ_Y = .02, YUK = 5.7;
   let CW = 0, CH = 0;
   function boyut(){
     const cw = tuval.clientWidth, ch = tuval.clientHeight; if (!cw || !ch) return;
@@ -5791,7 +5825,7 @@ syncDirty = SYNC.kirli || (() => {});
     const D = parseFloat(getComputedStyle(h7, '::before').width) || Math.min(600, cw * .86);
     kamera.aspect = cw / ch;
     const tf = Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)), uz = YUK * ch / (D * 1.14 * 2 * tf);
-    kamera.position.set(0, MERKEZ_Y + uz * .12, uz); kamera.lookAt(0, MERKEZ_Y, 0); kamera.updateProjectionMatrix();
+    kamera.position.set(0, MERKEZ_Y + uz * .3, uz); kamera.lookAt(0, MERKEZ_Y, 0); kamera.updateProjectionMatrix();
   }
 
   // fare: tuvale göre cihaz pikseli, y yukarı; yalnız noktaları dağıtır
@@ -5809,7 +5843,7 @@ syncDirty = SYNC.kirli || (() => {});
   h7.addEventListener('pointercancel', birak);
 
   // yalnız görünürken çiz
-  let gorunur = true, calisiyor = false, donus = -.55, onceki = 0;
+  let gorunur = true, calisiyor = false, donus = .78, onceki = 0;
   function uyan(){ if (calisiyor || !gorunur || document.hidden) return; calisiyor = true; onceki = performance.now(); requestAnimationFrame(kare); }
   new IntersectionObserver(es => { gorunur = es.some(e => e.isIntersecting); uyan(); }).observe(h7);
   document.addEventListener('visibilitychange', uyan);

@@ -5528,6 +5528,58 @@ syncDirty = SYNC.kirli || (() => {});
   });
   hatlar(yP, yA, hatMat('#151515', .72)); hatlar(yjP, yjA, hatMat('#151515', .28));
   hatlar(bP, bA, hatMat('#151515', .32)); hatlar(bjP, bjA, hatMat('#151515', .14));   // kayalık daha silik
+  // 1b) ayrıntı hatları: taş sıraları, kubbe kiremit sıraları ve dilim çizgileri, çatı kiremitleri, meydan döşemesi
+  const dP = [], dA = [], tP = [], tA = [];
+  const hat = (A, B, x1, y1, z1, x2, y2, z2, a = 1) => { A.push(x1, y1, z1, x2, y2, z2); B.push(a, a); };
+  // çokgen gövdenin yüzlerine yatay taş sıraları: kose = [[x, z], ...] (merkeze göre)
+  function kurs(cx, cz, kose, y0, y1, ara, kapali = true){
+    for (let y = y0 + ara; y < y1 - ara * .4; y += ara){
+      const n = kapali ? kose.length : kose.length - 1;
+      for (let i = 0; i < n; i++){ const a = kose[i], b = kose[(i + 1) % kose.length]; hat(dP, dA, cx + a[0], y, cz + a[1], cx + b[0], y, cz + b[1], .8 + rr() * .2); }
+    }
+  }
+  const kutuKose = (W, D, e = .003) => [[-W / 2 - e, -D / 2 - e], [W / 2 + e, -D / 2 - e], [W / 2 + e, D / 2 + e], [-W / 2 - e, D / 2 + e]];
+  const cokKose = (r, n, t0, yay = Math.PI * 2) => { const k = []; const m = yay < 6 ? n : n - 1; for (let i = 0; i <= m; i++){ const t = t0 + i * yay / n; k.push([Math.sin(t) * r, Math.cos(t) * r]); } return k; };
+  kurs(0, ZN, kutuKose(WA, LN), G + .02, G + HA, .042);
+  kurs(0, ZN, kutuKose(WC, LN), G + HA, G + HN, .042);
+  kurs(0, FZ, kutuKose(FW, FT), G + .02, G + .95, .042);
+  kurs(0, FZ, kutuKose(.5, FT), G + .95, G + 1.33, .042);
+  kurs(KX, KZ, kutuKose(KS, KS), G + .02, ky, .042);
+  kurs(0, OZ, cokKose(RK * 1.004, 8, Math.PI / 8), G + .02, G + HK, .042);
+  kurs(0, OZ, cokKose((RK - .04) * 1.006, 8, Math.PI / 8), G + HK + .02, G + HK + HT, .038);
+  [Math.PI / 2, -Math.PI / 2, Math.PI].forEach(fi => {
+    const cx = Math.sin(fi) * .8, cz = OZ + Math.cos(fi) * .8;
+    kurs(cx, cz, cokKose(.34 * 1.008, 4, fi - Math.PI / 2, Math.PI), G + .02, G + .66, .042, false);
+  });
+  // kubbe: kiremit sıraları (sekizgen halkalar) ve her dilimde iki dikey çizgi
+  function kubbeHat(x, y, z, R, halka, dilim){
+    const rho = 1.6 * R, xc = R - rho, tmax = Math.acos(-xc / rho), pr = t => [Math.max(.0001, xc + rho * Math.cos(t)) * 1.008, rho * Math.sin(t)];
+    const nok = (r, h, fi) => [x + Math.sin(fi) * r, y + h, z + Math.cos(fi) * r];
+    for (let i = 1; i <= halka; i++){
+      const [r, h] = pr(i / (halka + 1) * tmax * .93);
+      for (let k = 0; k < 8; k++){ const p = nok(r, h, Math.PI / 8 + k * Math.PI / 4), q = nok(r, h, Math.PI / 8 + (k + 1) * Math.PI / 4); hat(tP, tA, ...p, ...q, .7 + rr() * .3); }
+    }
+    for (let k = 0; k < 8; k++) for (let j = 1; j <= dilim; j++){
+      const u = j / (dilim + 1), f1 = Math.PI / 8 + k * Math.PI / 4, f2 = f1 + Math.PI / 4;
+      for (let i = 0; i < 18; i++){
+        const [r1, h1] = pr(i / 18 * tmax * .9), [r2, h2] = pr((i + 1) / 18 * tmax * .9);
+        const A = nok(r1, h1, f1), B = nok(r1, h1, f2), C = nok(r2, h2, f1), D = nok(r2, h2, f2);
+        hat(tP, tA, A[0] + (B[0] - A[0]) * u, h1 + y, A[2] + (B[2] - A[2]) * u, C[0] + (D[0] - C[0]) * u, h2 + y, C[2] + (D[2] - C[2]) * u, .6);
+      }
+    }
+  }
+  kubbeHat(0, ZK, OZ, RK - .05, 16, 2);
+  [Math.PI / 2, -Math.PI / 2, Math.PI].forEach(fi => { const cx = Math.sin(fi) * .8, cz = OZ + Math.cos(fi) * .8; kubbeHat(cx * .93, G + .66 + .1, cz - (cz - OZ) * .07, .19, 6, 1); });
+  // çatı kiremitleri: mahyadan saçağa
+  for (let z = ZC + .03; z < ZF - .01; z += .028){
+    const yt = G + HN + .012, w = (WC + .04) / 2;
+    hat(tP, tA, 0, yt + .2 + .002, z, -w - .002, yt + .002, z, .6); hat(tP, tA, 0, yt + .2 + .002, z, w + .002, yt + .002, z, .6);
+    [-1, 1].forEach(s => hat(tP, tA, s * WC / 2, G + HA + .012 + .16 + .002, z, s * (WC / 2 + (WA - WC) / 2 + .02), G + HA + .012 + .002, z, .5));
+  }
+  // meydan döşemesi
+  for (let x = -1.3; x <= 1.31; x += .1) hat(tP, tA, x, G + .002, -1.38, x, G + .002, 1.38, .35);
+  for (let z = -1.35; z <= 1.36; z += .1) hat(tP, tA, -1.33, G + .002, z, 1.33, G + .002, z, .35);
+  hatlar(dP, dA, hatMat('#151515', .3)); hatlar(tP, tA, hatMat('#151515', .4));
   const vurguM = hatMat(vurguRenk, .55);
   hatlar(eP, eA, vurguM);
   // 2) kurgu çizgileri: kubbe ekseni, kule köşeleri, kubbenin iki merkezli sivri yayı (quinto acuto)
@@ -5545,6 +5597,10 @@ syncDirty = SYNC.kirli || (() => {});
   });
   cizgi(-RK - .55, ZK, OZ, RK + .55, ZK, OZ, 0, 0); cP.splice(-6); cA.splice(-2);
   cizgi(-RK - .55, ZK, OZ, 0, ZK, OZ, 0, .7); cizgi(0, ZK, OZ, RK + .55, ZK, OZ, .7, 0);
+  // plan eksenleri (noktalı-kesik): nef ekseni ve kesişim ekseni
+  function kesik(x1, z1, x2, z2, y){ const L = Math.hypot(x2 - x1, z2 - z1), n = Math.floor(L / .07);
+    for (let i = 0; i < n; i++){ const t1 = i / n, t2 = (i + (i % 2 ? .12 : .6)) / n; cizgi(x1 + (x2 - x1) * t1, y, z1 + (z2 - z1) * t1, x1 + (x2 - x1) * t2, y, z1 + (z2 - z1) * t2, .55, .55); } }
+  kesik(0, -1.6, 0, 1.7, G + .003); kesik(-1.55, OZ, 1.55, OZ, G + .003);
   // 3) ölçü çizgileri: kule yüksekliği, kubbe çapı, toplam yükseklik
   const OLC = [];
   function olcu(p1, p2, yaz, tik){
@@ -5574,7 +5630,9 @@ syncDirty = SYNC.kirli || (() => {});
   function olculer(){
     if (innerWidth < 900) return;
     const hr = h7.getBoundingClientRect(), tr = tuval.getBoundingClientRect(), ox = tr.left - hr.left, oy = tr.top - hr.top;
-    OLC.forEach(o => { mp.copy(o.p).applyMatrix4(Y.matrixWorld).project(kamera); o.el.style.left = (ox + (mp.x + 1) / 2 * CW).toFixed(1) + 'px'; o.el.style.top = (oy + (1 - mp.y) / 2 * CH).toFixed(1) + 'px'; });
+    OLC.forEach(o => { mp.copy(o.p).applyMatrix4(Y.matrixWorld); o.z = mp.z; mp.project(kamera); o.x = ox + (mp.x + 1) / 2 * CW; o.y = oy + (1 - mp.y) / 2 * CH; o.el.style.left = o.x.toFixed(1) + 'px'; o.el.style.top = o.y.toFixed(1) + 'px'; });
+    const sira = OLC.slice().sort((a, b) => b.z - a.z), acik = [];
+    sira.forEach(o => { const carp = acik.some(q => Math.abs(q.x - o.x) < 62 && Math.abs(q.y - o.y) < 20); o.el.style.visibility = carp ? 'hidden' : ''; if (!carp) acik.push(o); });
   }
   // ---- suluboya: malzemelerin renkli hâli (yalnız bu geçişte), lekenin içinde gösterilir ----
   // renkli geçiş: malzemenin rengi, pürüzlülüğü ve gökyüzü yansıması; ışıyan pencereler HDR (1'in üstü) → hale
@@ -5646,7 +5704,7 @@ syncDirty = SYNC.kirli || (() => {});
 
   // ---- sahne → nokta tozu (konum sapması ve hız GPU'da; sitedeki başlık tozunun fiziği) ----
   const ortoK = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const HUCRE = DPR >= 1.5 ? 4 : 3, BOY = HUCRE - 1;   // cihaz pikseli
+  const HUCRE = DPR >= 1.5 ? 3 : 2, BOY = HUCRE - 1;   // cihaz pikseli
   let GW = 1, GH = 1, hedef, simA, simB, noktalar;
   const BAYER = `
     float bayer2(vec2 a){ a = floor(a); return fract(a.x / 2. + a.y * a.y * .75); }
@@ -5694,21 +5752,15 @@ syncDirty = SYNC.kirli || (() => {});
         float mk = 1. - smoothstep(mYar.x, mYar.y, length(mq) + (h21(floor(id / 4.)) - .5) * mYar.x * .55);
         murekkep *= mk;
         float wk = 1. - smoothstep(wYar.x * .75, wYar.x * 1.05, length((id * hucre - wMer) * vec2(1., .75)));
-        murekkep *= 1. - .72 * wk;
         if (murekkep < bayer8(id) * .8 + .07){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
         float b = hucre; vt = murekkep;
         vec2 p = id * hucre + b * .5 + texture2D(tSim, uv).xy;
         gl_Position = vec4(p / ekran * 2. - 1., 0., 1.);
-        gl_PointSize = b;
+        gl_PointSize = murekkep > .6 ? hucre : boy;   // koyu yerde nokta büyür (yarım ton)
       }`,
     fragmentShader: `precision highp float; uniform vec3 renk; varying float vt;
-      void main(){
-        vec2 pc = gl_PointCoord; float w = .16 + vt * .14;
-        float a = step(abs(pc.x - pc.y), w);                      // tek yön tarama
-        if (vt > .66) a = max(a, step(abs(pc.x + pc.y - 1.), w * .9));   // koyu yerde çapraz tarama
-        if (a < .5) discard;
-        gl_FragColor = vec4(renk, .82);
-      }`,
+      void main(){ gl_FragColor = vec4(renk, .88); }
+`,
     depthTest: false, depthWrite: false, transparent: true
   });
   const noktaS = new THREE.Scene();
@@ -5777,9 +5829,9 @@ syncDirty = SYNC.kirli || (() => {});
     renderer.setRenderTarget(simB); renderer.render(simS, ortoK);
     [simA, simB] = [simB, simA];
     nmat.uniforms.tSim.value = simA.texture; nmat.uniforms.tSahne.value = hedef.texture;
-    maske(); boya();
+    maske();
     renderer.setRenderTarget(null); renderer.clear();
-    renderer.autoClear = false; renderer.render(boyaS, ortoK); renderer.render(noktaS, ortoK); renderer.autoClear = true;
+    renderer.autoClear = false; renderer.render(noktaS, ortoK); renderer.autoClear = true;
     cizimCiz();
     h7.classList.add('yapi-hazir');
     requestAnimationFrame(kare);

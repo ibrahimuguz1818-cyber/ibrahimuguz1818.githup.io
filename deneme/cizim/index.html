@@ -5397,6 +5397,37 @@ syncDirty = SYNC.kirli || (() => {});
   kutu(KS + .1, .05, KS + .1, M.mermer, KX, ky + .025, KZ);                     // taşan saçak
   mazgal(KX, ky + .05, KZ, KS + .08, KS + .08, .045);
 
+  // ---- ek ayrıntılar: pencere dikmeleri ve gülleri, kubbe pencereleri, kubbe galerisi, tribün frizleri, kule pencere taşları ----
+  const DIK = cogul(new THREE.BoxGeometry(1, 1, 1), M.mermer), KPEN = cogul(OKG, M.koyu);
+  [1, 3].forEach(f => yuze(0, ZN, WA, LN, f, (put, L) => { for (let i = 0; i < BAY; i++){ if (i === 2 - (f === 1 ? 1 : 0)) continue; const x = -L / 2 + (i + .5) * L / BAY;
+    put(x, G + .16 + .1, .018, (px, py, pz, a) => bas(DIK, px, py, pz, a, .006, .2, .006));
+    put(x, G + .16 + .095, .018, (px, py, pz, a) => bas(DIK, px, py, pz, a, .07, .005, .006));
+    put(x, G + .16 + .235, .016, (px, py, pz, a) => bas(HALKA, px, py, pz, a, .012, .012, .05)); } }));
+  { let y0 = G; kat5.forEach((h, i) => {                                                  // kule pencerelerinde dikme ve gül
+    [0, 1, 2, 3].forEach(f => yuze(KX, KZ, KS, KS, f, put => {
+      if (i === 2 || i === 3) [-1, 1].forEach(j => { put(j * KS * .14, y0 + h * .2 + h * .23, .018, (px, py, pz, a) => bas(DIK, px, py, pz, a, .005, h * .42, .005)); put(j * KS * .14, y0 + h * .2 + h * .53, .016, (px, py, pz, a) => bas(HALKA, px, py, pz, a, .01, .01, .04)); });
+      if (i === 4){ [-.025, .025].forEach(x => put(x, y0 + h * .12 + h * .26, .018, (px, py, pz, a) => bas(DIK, px, py, pz, a, .005, h * .5, .005))); put(0, y0 + h * .12 + h * .6, .016, (px, py, pz, a) => bas(HALKA, px, py, pz, a, .02, .02, .06)); }
+      if (i === 0) for (let j = -2; j <= 2; j++) put(j * KS * .16, y0 + h * .22, .004, (px, py, pz, a) => bas(SER, px, py, pz, a, .03, .03, .01));   // altıgen kabartmalar
+      for (let j = -3; j <= 3; j++) put(j * KS * .13, y0 + h - .04, -.025, (px, py, pz, a) => kemer(px, py, pz, a, .022, .026, false));        // kat frizi
+    }));
+    y0 += h; }); }
+  { const R = RK - .05, rho = 1.6 * R, xc = R - rho, tmax = Math.acos(-xc / rho);         // kubbe yüzlerinde küçük pencereler
+    [.22, .45, .66].forEach(u => { const t = u * tmax, r = (xc + rho * Math.cos(t)) * Math.cos(Math.PI / 8) + .006, h = rho * Math.sin(t);
+      for (let k = 0; k < 8; k++){ const a = k * Math.PI / 4; [-.32, .32].forEach(s => { const aa = a + s * Math.PI / 8 * .5; bas(KPEN, Math.sin(aa) * r, ZK + h, OZ + Math.cos(aa) * r, aa, .013, .018, 1); }); } }); }
+  { const ap = (RK - .02) * Math.cos(Math.PI / 8) + .012, s = 2 * (RK - .02) * Math.sin(Math.PI / 8);   // kubbe eteğinde galeri (ballatoio)
+    for (let k = 0; k < 8; k++){ const a = k * Math.PI / 4, cx = Math.sin(a) * ap, cz = OZ + Math.cos(a) * ap, tx = Math.cos(a), tz = -Math.sin(a);
+      for (let j = 0; j <= 9; j++){ const o = -s / 2 + j * s / 9; bas(DIK, cx + tx * o, ZK + .016, cz + tz * o, a, .006, .03, .006); }
+      bas(DIK, cx, ZK + .033, cz, a, s, .005, .01); } }
+  [Math.PI / 2, -Math.PI / 2, Math.PI].forEach(fi => {                                     // tribünlerde friz ve yuvarlak pencere
+    const cx = Math.sin(fi) * .8, cz = OZ + Math.cos(fi) * .8, r = .34, h = .66, ap = r * Math.cos(Math.PI / 8) + .004;
+    for (let k = 0; k < 4; k++){
+      const a = fi - Math.PI / 2 + (k + .5) * Math.PI / 4, px = cx + Math.sin(a) * ap, pz = cz + Math.cos(a) * ap, tx = Math.cos(a), tz = -Math.sin(a);
+      for (let j = -2; j <= 2; j++) kemer(px + tx * j * .045, G + h - .06, pz + tz * j * .045, a, .024, .03, false);
+      bas(OKUL, px, G + .53, pz, a, .028, .028, 1); bas(HALKA, px, G + .53, pz, a, .028, .028, .12);
+    }
+  });
+  { const n = 15; for (let i = 0; i < n; i++) kemer(-FW / 2 + (i + .5) * FW / n, G + .905, FZ + FT / 2 - .025, 0, .026, .03, false); }   // cephe saçak frizi
+  [-.25, -.12, 0, .12, .25].forEach(x => silindir(.002, .012, .05, 6, M.mermer, x, G + 1.36, FZ));
   kume.forEach(o => {
     const m = new THREE.InstancedMesh(o.geo, o.mat, o.l.length);
     o.l.forEach((mx, i) => m.setMatrixAt(i, mx));
@@ -5773,9 +5804,9 @@ syncDirty = SYNC.kirli || (() => {});
   });
   const simS = new THREE.Scene(); simS.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), simM));
   const nmat = new THREE.ShaderMaterial({
-    uniforms: {tSim: {value: null}, tSahne: {value: null}, grid: {value: new THREE.Vector2()}, ekran: {value: new THREE.Vector2()}, hucre: {value: HUCRE}, boy: {value: BOY}, renk: {value: new THREE.Color('#262626')}, mMer: {value: new THREE.Vector2()}, mYar: {value: new THREE.Vector2(1e5, 2e5)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}},
+    uniforms: {tSim: {value: null}, tSahne: {value: null}, grid: {value: new THREE.Vector2()}, ekran: {value: new THREE.Vector2()}, hucre: {value: HUCRE}, boy: {value: BOY}, renk: {value: new THREE.Color('#262626')}, tIsik: {value: null}, sicak: {value: new THREE.Color('#d9822b')}, sicak2: {value: new THREE.Color('#ffc65c')}, mMer: {value: new THREE.Vector2()}, mYar: {value: new THREE.Vector2(1e5, 2e5)}, wMer: {value: new THREE.Vector2()}, wYar: {value: new THREE.Vector2(1, 2)}},
     vertexShader: `
-      uniform sampler2D tSim; uniform sampler2D tSahne; uniform vec2 grid; uniform vec2 ekran; uniform float hucre; uniform float boy; uniform vec2 mMer; uniform vec2 mYar; uniform vec2 wMer; uniform vec2 wYar; varying float vt;
+      uniform sampler2D tSim; uniform sampler2D tSahne; uniform vec2 grid; uniform vec2 ekran; uniform float hucre; uniform float boy; uniform vec2 mMer; uniform vec2 mYar; uniform vec2 wMer; uniform vec2 wYar; uniform sampler2D tIsik; uniform vec3 renk; uniform vec3 sicak; uniform vec3 sicak2; varying float vt; varying vec3 vRenk;
       ${BAYER}
       void main(){
         vec2 id = position.xy, uv = (id + .5) / grid;
@@ -5786,17 +5817,76 @@ syncDirty = SYNC.kirli || (() => {});
         float mk = 1. - smoothstep(mYar.x, mYar.y, length(mq) + (h21(floor(id / 4.)) - .5) * mYar.x * .55);
         murekkep *= mk;
         float wk = 1. - smoothstep(wYar.x * .75, wYar.x * 1.05, length((id * hucre - wMer) * vec2(1., .75)));
+        float isik = texture2D(tIsik, (id * hucre + hucre * .5) / ekran).r * mk;
+        vRenk = renk;
+        if (isik > .12){ murekkep = 1.; vRenk = mix(sicak, sicak2, clamp((isik - .12) * 1.6, 0., 1.)); }
         if (murekkep < bayer8(id) * .8 + .07){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 0.; return; }
         float b = hucre; vt = murekkep;
         vec2 p = id * hucre + b * .5 + texture2D(tSim, uv).xy;
         gl_Position = vec4(p / ekran * 2. - 1., 0., 1.);
         gl_PointSize = murekkep > .6 ? hucre : boy;   // koyu yerde nokta büyür (yarım ton)
       }`,
-    fragmentShader: `precision highp float; uniform vec3 renk; varying float vt;
-      void main(){ gl_FragColor = vec4(renk, .88); }
+    fragmentShader: `precision highp float; varying float vt; varying vec3 vRenk;
+      void main(){ gl_FragColor = vec4(vRenk, .9); }
 `,
     depthTest: false, depthWrite: false, transparent: true
   });
+  // ---- pencere ışığı: pencerelerin içi sıcak ışık; noktaları amber, çevresinde yumuşak hale ----
+  { let t2 = 9173; const r2 = () => (t2 = (t2 * 16807) % 2147483647) / 2147483647, c = new THREE.Color(), mi2 = new THREE.Matrix4();
+    Y.children.filter(o => o.isInstancedMesh && o.material === M.koyu).forEach(m => {
+      if (!m.instanceColor) m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(m.count * 3), 3);
+      const kubbe = m.geometry === OKG && m.count === 48, okul = m.geometry === OKG;
+      for (let i = 0; i < m.count; i++){
+        m.getMatrixAt(i, mi2); const e = mi2.elements, sx = Math.hypot(e[0], e[1], e[2]);
+        let k;
+        if (kubbe) k = r2() < .7 ? .55 + r2() * .45 : .05;
+        else if (okul) k = sx < .025 ? 0 : (r2() < .85 ? .6 + r2() * .4 : .05);
+        else k = sx < .04 ? 0 : sx >= .1 ? 1 : (r2() < .78 ? .5 + r2() * .5 : .06);
+        c.setRGB(k, k, k); m.setColorAt(i, c);
+      }
+      m.instanceColor.needsUpdate = true;
+    });
+  }
+  const PENM = Y.children.filter(o => o.isInstancedMesh && o.material === M.koyu);
+  const isikM = new THREE.MeshBasicMaterial({color: 0xffffff}), derinM2 = new THREE.MeshBasicMaterial({colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2});
+  let isikRT = null, haleA = null, haleB = null;
+  const FILT2 = renderer.capabilities.isWebGL2 ? THREE.LinearFilter : THREE.NearestFilter;
+  const VS2 = 'varying vec2 vUv; void main(){ vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }';
+  const kopya2 = new THREE.ShaderMaterial({uniforms: {t: {value: null}, px: {value: new THREE.Vector2()}}, vertexShader: VS2, depthTest: false, depthWrite: false, blending: THREE.NoBlending,
+    fragmentShader: 'precision highp float; varying vec2 vUv; uniform sampler2D t; uniform vec2 px; void main(){ gl_FragColor = (texture2D(t, vUv + px * vec2(-.5, -.5)) + texture2D(t, vUv + px * vec2(.5, -.5)) + texture2D(t, vUv + px * vec2(-.5, .5)) + texture2D(t, vUv + px * vec2(.5, .5))) * .25; }'});
+  const bul2 = new THREE.ShaderMaterial({uniforms: {t: {value: null}, yon: {value: new THREE.Vector2()}}, vertexShader: VS2, depthTest: false, depthWrite: false, blending: THREE.NoBlending,
+    fragmentShader: `precision highp float; varying vec2 vUv; uniform sampler2D t; uniform vec2 yon;
+      void main(){ vec4 s = texture2D(t, vUv) * .227027 + (texture2D(t, vUv + yon * 1.384615) + texture2D(t, vUv - yon * 1.384615)) * .316216 + (texture2D(t, vUv + yon * 3.230769) + texture2D(t, vUv - yon * 3.230769)) * .07027; gl_FragColor = s; }`});
+  const haleM = new THREE.ShaderMaterial({uniforms: {tI: {value: null}, tH: {value: null}, sicak: {value: new THREE.Color('#f2a33a')}}, vertexShader: VS2, depthTest: false, depthWrite: false, transparent: true,
+    fragmentShader: `precision highp float; varying vec2 vUv; uniform sampler2D tI; uniform sampler2D tH; uniform vec3 sicak;
+      void main(){ float i = texture2D(tI, vUv).r, h = texture2D(tH, vUv).r;
+        float a = clamp(i * .5 + h * 1.5, 0., .7); if (a < .01) discard;
+        gl_FragColor = vec4(mix(sicak, vec3(1., .86, .55), i * .6), a); }`});
+  const tamS2 = new THREE.Scene(), tamQ2 = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), kopya2); tamQ2.frustumCulled = false; tamS2.add(tamQ2);
+  const gec2 = (m, h) => { tamQ2.material = m; renderer.setRenderTarget(h); renderer.render(tamS2, ortoK2); };
+  const ortoK2 = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  function isikGecis(){
+    const w = Math.max(1, Math.round(CW * DPR / 2)), h = Math.max(1, Math.round(CH * DPR / 2)), w4 = Math.max(1, w >> 2), h4 = Math.max(1, h >> 2);
+    if (!isikRT || isikRT.width !== w || isikRT.height !== h){
+      [isikRT, haleA, haleB].forEach(t => t && t.dispose());
+      isikRT = new THREE.WebGLRenderTarget(w, h, {minFilter: FILT2, magFilter: FILT2, format: THREE.RGBAFormat});
+      haleA = new THREE.WebGLRenderTarget(w4, h4, {minFilter: FILT2, magFilter: FILT2, format: THREE.RGBAFormat, depthBuffer: false});
+      haleB = new THREE.WebGLRenderTarget(w4, h4, {minFilter: FILT2, magFilter: FILT2, format: THREE.RGBAFormat, depthBuffer: false});
+    }
+    renderer.shadowMap.autoUpdate = false;
+    renderer.setRenderTarget(isikRT); renderer.setClearColor(0x000000, 0); renderer.clear();
+    renderer.autoClear = false;
+    sahne.overrideMaterial = derinM2; renderer.render(sahne, kamera);
+    const gor = Y.children.map(o => o.visible); Y.children.forEach(o => o.visible = PENM.includes(o));
+    sahne.overrideMaterial = isikM; renderer.render(sahne, kamera); sahne.overrideMaterial = null;
+    Y.children.forEach((o, i) => o.visible = gor[i]);
+    renderer.autoClear = true; renderer.shadowMap.autoUpdate = true;
+    kopya2.uniforms.t.value = isikRT.texture; kopya2.uniforms.px.value.set(4 / w, 4 / h); gec2(kopya2, haleA);
+    for (let i = 0; i < 2; i++){ bul2.uniforms.t.value = haleA.texture; bul2.uniforms.yon.value.set(1.6 / w4, 0); gec2(bul2, haleB); bul2.uniforms.t.value = haleB.texture; bul2.uniforms.yon.value.set(0, 1.6 / h4); gec2(bul2, haleA); }
+    haleM.uniforms.tI.value = isikRT.texture; haleM.uniforms.tH.value = haleA.texture;
+    nmat.uniforms.tIsik.value = isikRT.texture;
+  }
+  const haleS = new THREE.Scene(); { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), haleM); q.frustumCulled = false; haleS.add(q); }
   const noktaS = new THREE.Scene();
   const yeniRT = (w, h) => new THREE.WebGLRenderTarget(w, h, {minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat, type: THREE.HalfFloatType, depthBuffer: false, stencilBuffer: false});
   const MERKEZ_Y = .02, YUK = 5.7;
@@ -5863,9 +5953,9 @@ syncDirty = SYNC.kirli || (() => {});
     renderer.setRenderTarget(simB); renderer.render(simS, ortoK);
     [simA, simB] = [simB, simA];
     nmat.uniforms.tSim.value = simA.texture; nmat.uniforms.tSahne.value = hedef.texture;
-    maske();
+    maske(); isikGecis();
     renderer.setRenderTarget(null); renderer.clear();
-    renderer.autoClear = false; renderer.render(noktaS, ortoK); renderer.autoClear = true;
+    renderer.autoClear = false; renderer.render(haleS, ortoK); renderer.render(noktaS, ortoK); renderer.autoClear = true;
     cizimCiz();
     h7.classList.add('yapi-hazir');
     requestAnimationFrame(kare);

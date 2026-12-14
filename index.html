@@ -314,9 +314,10 @@ footer{color:var(--faint);font-size:12px;padding-block:0 30px}
 .bozet{margin:0 0 20px;padding:14px 14px 10px;border-radius:10px;background:color-mix(in srgb,var(--rust) 6%,transparent);border:1px solid color-mix(in srgb,var(--rust) 20%,transparent)}
 .bozet>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .bozet>summary::-webkit-details-marker{display:none}
+.bozet.kisa{padding:9px 12px;margin-bottom:14px}.bozet.kisa:not([open])>summary .eyebrow-s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .bozet>summary::after{content:'▾';color:var(--muted);font-size:12px;transition:transform .2s}
 .bozet:not([open])>summary::after{transform:rotate(-90deg)}
-.bozet .bz-sp{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.bozet .bz-sp{margin-left:auto;white-space:nowrap;flex:none;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 .bozet .bz-b{font-size:17px;line-height:1.3;margin:8px 0 8px;text-wrap:balance}
 .bozet p{font-size:13.5px;line-height:1.6;margin:0 0 9px}
 .bozet h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;font-weight:600}
@@ -2222,6 +2223,7 @@ function renderPages(){
   const box = $('#pageBox');
   let html = '', n = 0;
   const notes = sayfaNotlari();
+  html += ozetHtml(visible);
   visible.forEach(p => {
     const d = PAGES[p], c = chapterOf(p);
     html += `<section class="pgsec"><div class="pg-head"><span class="eyebrow-s">${esc(c[1])}</span><span class="no">s. ${p}</span></div>`;
@@ -2242,6 +2244,7 @@ function renderPages(){
   });
   html += `<div class="notes"><div class="row"><span id="noteState">Sayfa notların halkayla eşitlenir.</span><button class="btn" id="copyNotes" style="padding:3px 10px;font-size:12px">Tüm notları kopyala</button></div></div>`;
   box.innerHTML = html;
+  ozetBagla(box);
   $('#cntPage').textContent = n || '';
   box.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openDetail(b.dataset.id));
   bindHlList(box);
@@ -2856,7 +2859,6 @@ function onFlip(i, quiet){
   hidePop();
   renderPages();
   if (tab === 'sema') drawGraph(); if (tab === 'harita') drawMap();
-  if (tab === 'notlar' && ozetKey(visible.at(-1)) !== sonOzetK) renderNotes();
   if (selected) markWords(selected);
   if (window.__kenarCiz){ window.__kenarCiz(); setTimeout(window.__kenarCiz, 900); }
   if (window.__tts) window.__tts.flipped();
@@ -3211,13 +3213,16 @@ let nFilter = null;
 // Bölüm özeti: paketteki d.ozetler'den, okunan sayfanın bölümüne ait özet Hâşiye'nin başında
 const ozetKey = p => { const O = D.ozetler; if (!O) return null; let k = null;
   Object.keys(O).map(Number).sort((a, b) => a - b).forEach(x => { if (x <= p && (!O[x].son || p <= O[x].son)) k = x; }); return k; };
-let sonOzetK = null;
-function ozetHtml(p){
-  const k = ozetKey(p); sonOzetK = k; if (k == null) return '';
-  const o = D.ozetler[k], kapali = store.get('ozetKapali', []);
+// Bölümün başladığı sayfada açık kart; bölümün öteki sayfalarında tek satırlık kapalı şerit
+function ozetHtml(vis){
+  const O = D.ozetler; if (!O) return '';
+  let k = vis.find(p => O[p]), bas = k != null;
+  if (!bas) k = ozetKey(vis.at(-1));
+  if (k == null) return '';
+  const o = O[k], acik = bas && !store.get('ozetKapali', []).includes(k);
   const ad = id => E[id] ? `<button class="bz-ad" data-oid="${id}" style="--c:${col(E[id].t)}">${esc(E[id].ad)}</button>` : '';
   const sy = s => `<button class="bz-sy" data-op="${s}">s. ${s}</button>`;
-  return `<details class="bozet" data-k="${k}"${kapali.includes(k) ? '' : ' open'}><summary><span class="eyebrow-s">Bölüm özeti</span><span class="bz-sp">s. ${k}${o.son ? '–' + o.son : ''}</span></summary>
+  return `<details class="bozet${bas ? '' : ' kisa'}" data-k="${k}"${bas ? ' data-bas="1"' : ''}${acik ? ' open' : ''}><summary><span class="eyebrow-s">Bölüm özeti${bas ? '' : ' · ' + esc((o.baslik || chapterOf(k)[1]).replace(/:.*/, ''))}</span><span class="bz-sp">s. ${k}${o.son ? '–' + o.son : ''}</span></summary>
     <h3 class="bz-b">${esc(o.baslik || chapterOf(k)[1])}</h3>${(o.genel || []).map(x => `<p>${esc(x)}</p>`).join('')}
     ${o.roller && o.roller.length ? `<h4>Başroller</h4><ul class="bz-rol">${o.roller.map(([id, r]) => `<li>${ad(id)}<span>${esc(r)}</span></li>`).join('')}</ul>` : ''}
     ${o.olaylar && o.olaylar.length ? `<h4>Anlatılan olaylar</h4><ol class="bz-ol">${o.olaylar.map(([x, s]) => `<li>${sy(s)}<span>${esc(x)}</span></li>`).join('')}</ol>` : ''}
@@ -3226,7 +3231,7 @@ function ozetHtml(p){
 }
 function ozetBagla(box){
   const d = box.querySelector('.bozet'); if (!d) return;
-  d.addEventListener('toggle', () => { const k = +d.dataset.k; let a = store.get('ozetKapali', []).filter(x => x !== k); if (!d.open) a.push(k); store.set('ozetKapali', a); });
+  if (d.dataset.bas) d.addEventListener('toggle', () => { const k = +d.dataset.k; let a = store.get('ozetKapali', []).filter(x => x !== k); if (!d.open) a.push(k); store.set('ozetKapali', a); });
   d.querySelectorAll('[data-oid]').forEach(b => b.onclick = () => openDetail(b.dataset.oid));
   d.querySelectorAll('[data-op]').forEach(b => b.onclick = () => go(b.dataset.op));
 }
@@ -3236,7 +3241,7 @@ function renderNotes(){
   const base = HL.filter(h => uy(h, kim));
   const list = base.filter(h => !nFilter || h.c === nFilter).sort((a, b) => a.p - b.p || kOf(a.b0, a.i0) - kOf(b.b0, b.i0));
   const curP = visible.find(p => PAGES[p]) || visible[0];
-  let html = ozetHtml(visible.at(-1) || curP) + `<span class="eyebrow-s">Vurgular ve notlar</span>
+  let html = `<span class="eyebrow-s">Vurgular ve notlar</span>
     <div class="nfil nkim">${[['ben', 'Benim'], ['grup', 'Grubun'], ['hepsi', 'Hepsi']].map(([k, a]) => `<button data-k="${k}" aria-pressed="${kim === k}">${a} · ${HL.filter(h => uy(h, k)).length}</button>`).join('')}</div>
     <div class="nfil"><button data-f="" aria-pressed="${!nFilter}">Tüm renkler</button>${COLORS.filter(c => base.some(h => h.c === c)).map(c => `<button data-f="${c}" aria-pressed="${nFilter === c}"><i style="background:${CHEX[c]}"></i>${CNAME[c]}</button>`).join('')}</div>
     <div class="newnote"><label class="eyebrow-s" for="freeNote" style="color:var(--muted)">s. ${curP} için yeni not</label><textarea id="freeNote" placeholder="Aklına geleni yaz; bir yeri seçmeden de not ekleyebilirsin."></textarea><div style="display:flex;justify-content:space-between;gap:8px"><button class="btn" id="copyAll" style="font-size:12px">Tümünü kopyala</button><button class="btn" id="addFree" style="background:var(--rust);border-color:var(--rust);color:#fff">Notu ekle</button></div><span id="nState" class="meta" style="font-size:12px;color:var(--muted)"></span></div>`;
@@ -3245,7 +3250,6 @@ function renderNotes(){
   list.forEach(h => { if (h.p !== lastP){ html += `<div class="hlhead"><span class="eyebrow-s" style="color:var(--muted)">${esc(chapterOf(h.p)[1].replace(/:.*/, ''))} · s. ${h.p}</span></div>`; lastP = h.p; } html += hlListHtml([h], false); });
   html += (window.__kenarListe ? window.__kenarListe() : '') + EK.notesHtml();
   box.innerHTML = html;
-  ozetBagla(box);
   bindHlList(box);
   EK.bindNotes(box);
   box.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { nFilter = b.dataset.f || null; renderNotes(); });

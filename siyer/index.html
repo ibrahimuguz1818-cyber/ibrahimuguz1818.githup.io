@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Siyer Kartları · Zâdü'l-Meâd</title>
+<meta name="claude:search" content="Telefon için siyer ezber kartları: Hz. Peygamber'in hayatı, İbn Kayyim'in Zâdü'l-Meâd kitabından kronolojik olaylar. Kart çevrilir, Bilmedim/Zor/Bildim ile aralıklı tekrar yapılır; her dönem ayrı renkte. Kişiler şecereleriyle, yerler ve hadis dereceleriyle. Flashcard, Leitner, spaced repetition.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-disp:"Anton","Impact","Arial Narrow",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace; --f-serif:"Source Serif 4",Georgia,serif;
+  --line:#ECECEC; --soft:#F4F4F4; --muted:#7A7A7A; --kisi:#5B6F9E; --yer:#5E8C78;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;color:#111;font:400 16px/1.5 var(--f-ui)}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(84px + var(--safe-b))}
+/* üst */
+.ust{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+.logo{font:600 13px/1 var(--f-ui);letter-spacing:.16em}
+.logo span{font:400 18px/1 serif;letter-spacing:0;margin-left:8px;color:#555}
+.ust .say{font:500 11px var(--f-mono);color:var(--muted);letter-spacing:.04em}
+h1{font:400 34px/1 var(--f-disp);text-transform:uppercase;margin:20px 0 4px;letter-spacing:.01em}
+.alt-b{color:var(--muted);font-size:14px;margin:0 0 16px}
+/* alt menü */
+.menu{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + var(--safe-b))}
+.menu div{display:flex;width:100%;max-width:560px}
+.menu button{flex:1;border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 11.5px var(--f-ui);color:#8A8A8A}
+.menu button svg{width:22px;height:22px}
+.menu button[aria-current="true"]{color:#111}
+/* özet kutuları */
+.ozet{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}
+.ozet div{background:var(--soft);border-radius:16px;padding:12px 12px 10px}
+.ozet b{display:block;font:400 30px/1 var(--f-disp)}
+.ozet small{font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.basla{width:100%;border:0;border-radius:999px;background:#111;color:#fff;padding:16px 20px;font:600 16px var(--f-ui);display:flex;justify-content:space-between;align-items:center}
+.basla:disabled{background:#CFCFCF}
+.basla i{font-style:normal;font:500 13px var(--f-mono);opacity:.8}
+.not{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+/* dönem kutuları */
+.et{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#8A8A8A;margin:26px 0 10px}
+.donemler{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dk{border:0;text-align:left;border-radius:20px;padding:14px 14px 12px;background:var(--c);color:#fff;min-height:128px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.dk .no{font:400 28px/1 var(--f-disp);opacity:.55}
+.dk b{font:400 17px/1.08 var(--f-disp);text-transform:uppercase;letter-spacing:.02em;display:block;margin-top:6px}
+.dk small{font:500 10px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.cubuk{height:5px;border-radius:9px;background:rgba(255,255,255,.28);margin-top:10px;overflow:hidden;display:flex}
+.cubuk i{display:block;height:100%;background:#fff}
+.cubuk i.y{background:rgba(255,255,255,.55)}
+.dk .rak{position:absolute;right:12px;top:12px;font:500 11px var(--f-mono);background:rgba(0,0,0,.18);border-radius:99px;padding:3px 8px}
+/* liste */
+.ara{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:999px;padding:11px 16px;margin:6px 0 10px}
+.ara input{border:0;outline:0;background:none;flex:1;min-width:0;font:400 16px var(--f-ui)}
+.dbas{display:flex;align-items:center;gap:10px;margin:22px 0 6px;padding:10px 14px;border-radius:14px;background:var(--c);color:#fff}
+.dbas span{font:400 22px/1 var(--f-disp);opacity:.6}
+.dbas b{font:400 16px/1.1 var(--f-disp);text-transform:uppercase;letter-spacing:.02em;flex:1}
+.dbas small{font:500 10px var(--f-mono);text-transform:uppercase;opacity:.85}
+.sat{width:100%;display:grid;grid-template-columns:12px 1fr auto;gap:2px 12px;align-items:center;text-align:left;border:0;background:none;border-bottom:1px solid var(--line);padding:13px 4px}
+.sat .d{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.sat b{font:500 15px/1.3 var(--f-ui)}
+.sat small{grid-column:2;color:#8A8A8A;font-size:12.5px}
+.sat .kut{grid-row:1/span 2;grid-column:3;font:500 10px var(--f-mono);color:#8A8A8A;display:flex;gap:2px}
+.kut i{width:6px;height:14px;border-radius:2px;background:#E6E6E6;display:block}
+.kut i.on{background:var(--c)}
+.bos{padding:30px 4px;color:var(--muted)}
+/* çalışma ekranı */
+.calis{position:fixed;inset:0;z-index:30;background:#fff;display:none;flex-direction:column;height:100dvh}
+.calis.on{display:flex}
+.c-ust{display:flex;align-items:center;gap:12px;padding:12px 16px 8px;max-width:560px;width:100%;margin:0 auto}
+.c-ust .x{border:0;background:var(--soft);border-radius:50%;width:38px;height:38px;font-size:18px;flex:none}
+.ilerle{flex:1;height:6px;border-radius:9px;background:#EEE;overflow:hidden}
+.ilerle i{display:block;height:100%;background:var(--c);transition:width .3s}
+.c-ust .sy{font:500 12px var(--f-mono);color:var(--muted);flex:none}
+.sahne{flex:1;min-height:0;padding:6px 16px 10px;max-width:560px;width:100%;margin:0 auto}
+.kart{height:100%;position:relative}
+.yuz{position:absolute;inset:0;border-radius:26px;overflow:hidden}
+.kart .arka{display:none}.kart.dondu .on-y{display:none}.kart.dondu .arka{display:flex}
+.kart.anim .yuz{animation:cev .28s ease}
+@keyframes cev{from{transform:perspective(1200px) rotateY(80deg);opacity:.4}to{transform:none;opacity:1}}
+.on-y{background:var(--c);color:#fff;display:flex;flex-direction:column;padding:22px 22px 20px}
+.on-y .ust2{display:flex;justify-content:space-between;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.on-y .orta{flex:1;display:flex;flex-direction:column;justify-content:center}
+.on-y h2{font:400 clamp(38px,11vw,62px)/.98 var(--f-disp);text-transform:uppercase;margin:0;letter-spacing:.005em;overflow-wrap:anywhere}
+.on-y .soru{font:500 13px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:14px}
+.tagler{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tagler span{background:rgba(255,255,255,.18);border-radius:99px;padding:6px 11px;font:500 13px var(--f-ui)}
+.tagler em{font-style:normal;opacity:.7;font:500 10px var(--f-mono);text-transform:uppercase;margin-right:5px;letter-spacing:.05em}
+.on-y .ipucu{text-align:center;font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.on-y .konu{display:inline-block;background:#fff;color:var(--c);border-radius:99px;padding:3px 9px;font:500 10px var(--f-mono);margin-bottom:10px;letter-spacing:.06em}
+.arka{background:#fff;border:2px solid var(--c);display:flex;flex-direction:column}
+.arka .bant{background:var(--c);color:#fff;padding:14px 18px 12px;flex:none}
+.arka .bant small{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.arka .bant h3{margin:4px 0 0;font:400 24px/1.02 var(--f-disp);text-transform:uppercase;letter-spacing:.01em}
+.arka .ic{overflow:auto;padding:14px 18px 20px;-webkit-overflow-scrolling:touch;flex:1}
+.ic p{margin:0 0 12px;font:400 16.5px/1.6 var(--f-serif);color:#222}
+.ic .k,.ic .y,.sheet .k,.sheet .y{border-bottom:1.5px solid;cursor:pointer;font-weight:600}
+.ic .k,.sheet .k{color:var(--kisi);border-color:rgba(91,111,158,.4)}
+.ic .y,.sheet .y{color:var(--yer);border-color:rgba(94,140,120,.4)}
+.kron{border:1.5px dashed #BDBDBD;border-radius:14px;padding:10px 12px;margin:0 0 14px;font:400 14.5px/1.5 var(--f-serif);color:#444}
+.kod{display:inline-block;font:500 10px var(--f-mono);letter-spacing:.05em;border-radius:5px;padding:2px 6px;background:#EFEFEF;color:#555;margin-right:6px;vertical-align:1px}
+.kod.sahih{background:#E6F0EA;color:#2F6B4A}.kod.hasen{background:#EEF0F8;color:#4B5C8A}.kod.zayif{background:#fff;color:#A8665A;box-shadow:inset 0 0 0 1px #A8665A}.kod.kitap{background:#111;color:#fff}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{list-style:none;font:600 14px var(--f-ui);display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 20px/1 var(--f-ui);color:#999}
+details[open] summary::after{content:"–"}
+summary small{font:500 11px var(--f-mono);color:var(--muted);margin-left:6px}
+.ek{margin-top:10px;font:400 15px/1.55 var(--f-serif);color:#222}
+.ek small{display:block;font:400 12px/1.4 var(--f-ui);color:#8A8A8A;margin-top:3px}
+.ek.cik{border:1.5px dashed #C9C9C9;border-radius:12px;padding:8px 10px}
+.kaynak{font:400 12.5px/1.45 var(--f-ui);color:#8A8A8A;margin-top:12px}
+.cipler{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.cipler button{border:0;background:var(--soft);border-radius:99px;padding:6px 11px;font:500 13px var(--f-ui);display:flex;align-items:center;gap:6px}
+.cipler button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc)}
+/* alt düğmeler */
+.c-alt{padding:8px 16px calc(12px + var(--safe-b));max-width:560px;width:100%;margin:0 auto;display:flex;gap:8px}
+.c-alt button{flex:1;border:0;border-radius:18px;padding:12px 6px 10px;font:600 15px var(--f-ui);display:flex;flex-direction:column;align-items:center;gap:2px}
+.c-alt button small{font:500 10.5px var(--f-mono);opacity:.75}
+.b-cevir{background:#111;color:#fff}
+.b-bil{background:#E9EFEA;color:#2F6B4A}.b-zor{background:#F6EFE2;color:#8A6D3B}.b-yok{background:#F7E9E6;color:#A8463A}
+.b-gez{background:var(--soft)}
+.bitti{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.bitti b{font:400 44px/1 var(--f-disp);text-transform:uppercase}
+.bitti p{color:var(--muted)}
+/* alt panel (kişi/yer) */
+.perde{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.perde.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:24px 24px 0 0;max-height:82dvh;overflow:auto;transform:translateY(102%);transition:transform .25s ease;padding:8px 18px calc(20px + var(--safe-b));max-width:560px;margin:0 auto}
+.sheet.on{transform:none}
+.sheet .tut{width:44px;height:5px;border-radius:9px;background:#DDD;margin:4px auto 10px}
+.sheet .ustp{display:flex;justify-content:space-between;align-items:center}
+.sheet .ustp button{border:0;background:var(--soft);border-radius:99px;padding:6px 12px;font-size:13px}
+.sheet h3{font:400 30px/1 var(--f-disp);text-transform:uppercase;margin:10px 0 4px}
+.sheet .ref{font:500 12px var(--f-mono);color:var(--muted)}
+.sheet p{font:400 16px/1.6 var(--f-serif)}
+.secere{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:8px 0 6px}
+.secere button{border:0;background:var(--soft);border-radius:99px;padding:5px 10px;font-size:13px}
+.secere .ok{color:#BBB;font-size:12px}
+.secere .ort{background:#111;color:#fff}
+.sheet .kl button{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;border-bottom:1px solid var(--line);padding:11px 2px;font-size:14.5px}
+.sheet .kl i{font-style:normal;font:500 11px var(--f-mono);color:#999;padding-top:3px}
+.ayar{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ayar button{border:1px solid #E4E4E4;background:#fff;border-radius:99px;padding:8px 14px;font-size:13.5px}
+.ayar button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+@media (min-width:700px){ .donemler{grid-template-columns:1fr 1fr 1fr} }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="menu"><div>
+ <button data-v="tekrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Tekrar</button>
+ <button data-v="kartlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="14" height="16" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v12"/></svg>Kartlar</button>
+ <button data-v="kisiler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Kişiler</button>
+ <button data-v="yerler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Yerler</button>
+</div></nav>
+
+<section class="calis" id="calis" aria-modal="true" role="dialog">
+ <div class="c-ust"><button class="x" data-kapat="1" aria-label="Kapat">✕</button><div class="ilerle"><i id="ilerle"></i></div><span class="sy" id="sy"></span></div>
+ <div class="sahne" id="sahne"></div>
+ <div class="c-alt" id="calt"></div>
+</section>
+<div class="perde" id="perde"></div>
+<aside class="sheet" id="sheet" aria-hidden="true"></aside>
+
+<script>
+
+/* ============ KAYNAK KISALTMALARI ============
+   C1 = Zâdü'l-Meâd, İklim Yay., çev. Şükrü Özen, Cilt 1 (1988)
+   C3 = aynı eser, Cilt 3 (1989)
+   Sayfa numaraları kitabın basılı sayfalarıdır.  */
+const ESER = "İbn Kayyim el-Cevziyye, Zâdü'l-Meâd (Türkçe: İklim Yayınları, çev. Şükrü Özen)";
+
+/* ============ KİŞİLER ============
+   baba/anne: kitapta geçen nesep bağları. ozet: kitaptan. disi: kitap dışı genel bilgi (işaretli). */
+const K = {
+ adnan:{ad:"Adnân",ozet:"Hz. Peygamber'in soy kütüğünde ittifakla bilinen en üst halka. Adnân'dan yukarısında ihtilaf edilmiştir; ancak Adnân'ın Hz. İsmail soyundan geldiğinde neseb uzmanları arasında ihtilaf yoktur.",ref:"C1 s. 69"},
+ mead:{ad:"Mead",baba:"adnan",ref:"C1 s. 69"},
+ nizar:{ad:"Nizâr",baba:"mead",ref:"C1 s. 69"},
+ mudar:{ad:"Mudar",baba:"nizar",ref:"C1 s. 69"},
+ ilyas:{ad:"İlyâs",baba:"mudar",ref:"C1 s. 69"},
+ mudrike:{ad:"Müdrike",baba:"ilyas",ref:"C1 s. 69"},
+ huzeyme:{ad:"Huzeyme",baba:"mudrike",ref:"C1 s. 69"},
+ kinane:{ad:"Kinâne",baba:"huzeyme",ref:"C1 s. 69"},
+ nadr:{ad:"en-Nadr",baba:"kinane",ref:"C1 s. 69"},
+ malik:{ad:"Mâlik",baba:"nadr",ref:"C1 s. 69"},
+ fihr:{ad:"Fihr",baba:"malik",ref:"C1 s. 69"},
+ galib:{ad:"Gâlib",baba:"fihr",ref:"C1 s. 69"},
+ luey:{ad:"Lüey",baba:"galib",ref:"C1 s. 69"},
+ kab:{ad:"Kâ'b",baba:"luey",ref:"C1 s. 69"},
+ murre:{ad:"Mürre",baba:"kab",ref:"C1 s. 69"},
+ kilab:{ad:"Kilâb",baba:"murre",ozet:"Hz. Peygamber'in baba tarafı ile annesi Âmine'nin soyu Kilâb'da birleşir (kitapta verilen iki nesep zincirinin karşılaştırılmasından).",ref:"C1 s. 69, 80"},
+ kusay:{ad:"Kusay",baba:"kilab",ref:"C1 s. 69"},
+ abdumenaf:{ad:"Abdümenâf",baba:"kusay",ozet:"Boykot anlaşmasında Kureyş, Hâşimoğulları ve Abdülmuttaliboğulları ile birlikte Abdimenâfoğullarına da ambargo koydu.",ref:"C1 s. 69; C3 s. 49"},
+ hasim:{ad:"Hâşim",baba:"abdumenaf",ref:"C1 s. 69"},
+ abdulmuttalib:{ad:"Abdülmuttalib",baba:"hasim",ozet:"Hz. Peygamber'in dedesi. Annesinin vefatından sonra bakımını üstlendi. Vefat ettiğinde Hz. Peygamber sekiz yaşlarındaydı (altı veya on diyenler de var). Bir rivayete göre doğumunun yedinci günü onu sünnet ettirip ziyafet vermiş ve adını Muhammed koymuştur; ancak bu rivayet sahih değildir.",ref:"C1 s. 74, 79"},
+ abdullah:{ad:"Abdullah b. Abdülmuttalib",baba:"abdulmuttalib",ozet:"Hz. Peygamber'in babası. Hz. Peygamber ana rahminde iken vefat ettiği görüşü iki görüşün en doğru olanıdır; diğer görüşe göre doğumundan yedi ay sonra vefat etmiştir.",ref:"C1 s. 74"},
+ muhammed:{ad:"Hz. Muhammed (s.a.)",baba:"abdullah",anne:"amine",ozet:"Nesep bakımından yeryüzü halkının en hayırlısıdır; buna düşmanları bile şahitlik etmiştir. İsimlerinin hepsi övgü isimleridir. Cübeyr b. Mut'im'in rivayetiyle kendisi şöyle saymıştır: “Ben Muhammed'im. Ben Ahmed'im. Ben Mâhî'yim: Allah küfrü benimle mahvedecektir. Ben Hâşir'im: İnsanlar benim önümde haşrolunacaklardır. Ben Âkıb'ım.” (Buhârî, Müslim)",ref:"C1 s. 69, 82–84"},
+ zuhre:{ad:"Zühre b. Kilâb",baba:"kilab",ref:"C1 s. 80"},
+ abdimenafz:{ad:"Abdimenâf b. Zühre",baba:"zuhre",ref:"C1 s. 80"},
+ vehb:{ad:"Vehb b. Abdimenâf",baba:"abdimenafz",ref:"C1 s. 80"},
+ amine:{ad:"Âmine bint Vehb",baba:"vehb",ozet:"Hz. Peygamber'in annesi; aynı zamanda dadıları arasında sayılır. Oğlunun dayılarını ziyaret edip Medine'den dönerken Mekke ile Medine arasındaki Ebvâ'da vefat etti; Hz. Peygamber o vakit yedi yaşına basmamıştı.",ref:"C1 s. 74, 80"},
+ hamza:{ad:"Hz. Hamza b. Abdülmuttalib",baba:"abdulmuttalib",ozet:"“Allah'ın ve Rasûlünün aslanı, şehidlerin efendisi.” Amcalardan müslüman olan ikiden biri. Hem Süveybe hem de Halîme tarafından olmak üzere iki yönden Hz. Peygamber'in süt kardeşidir. Onun müslüman olmasından sonra İslâm yayıldı ve Kureyş boykot kararı aldı.",ref:"C1 s. 79–80, 99; C3 s. 49"},
+ abbas:{ad:"Hz. Abbas b. Abdülmuttalib",baba:"abdulmuttalib",ozet:"Amcaların en küçüğü; müslüman olan iki amcadan biri. İkinci Akabe biatında, henüz kavminin dini üzereyken yeğeninin biatını sağlamlaştırmak için hazır bulundu. Nesli çoğaldı.",ref:"C1 s. 99; C3 s. 70, 72"},
+ ebutalib:{ad:"Ebû Tâlib (Abdümenâf)",baba:"abdulmuttalib",ozet:"Dedesinin vefatından sonra Hz. Peygamber'in bakımını üstlendi ve bakımı sürekli oldu. On iki yaşındayken onu Şam yolculuğuna çıkardı. Kureyş arasında saygı gören biri olduğundan Allah peygamberini onun sayesinde himaye etti; müellife göre onun kavminin dini üzere kalmasında da hikmet vardır. Boykotun bitiminden birkaç ay (C3: altı ay) sonra 87 yaşında vefat etti.",ref:"C1 s. 74, 93, 99; C3 s. 41, 50"},
+ ebuleheb:{ad:"Ebû Leheb (Abdüluzzâ)",baba:"abdulmuttalib",ozet:"Amca. Boykotta Hâşimoğullarına karşı Kureyş'i destekledi. Panayırlarda Hz. Peygamber'in peşinden “Ona kulak asmayın, o yalancıdır” derdi (hasen senedli rivayet). Cariyesi Süveybe'yi azat etmişti.",ref:"C1 s. 79, 99; C3 s. 49, 67"},
+ haris:{ad:"Hâris b. Abdülmuttalib",baba:"abdulmuttalib",ozet:"Amcaların en yaşlısı. Nesli devam etti.",ref:"C1 s. 99"},
+ safiyye:{ad:"Safiyye bint Abdülmuttalib",baba:"abdulmuttalib",ozet:"Hala; Zübeyr b. Avvâm'ın annesi. Halalardan müslüman olduğu kesin olan odur.",ref:"C1 s. 99"},
+ atike:{ad:"Âtike bint Abdülmuttalib",baba:"abdulmuttalib",ozet:"Hala. Müslüman olup olmadığında ihtilaf edilmiştir.",ref:"C1 s. 99"},
+ erva:{ad:"Ervâ bint Abdülmuttalib",baba:"abdulmuttalib",ozet:"Hala. Müslüman olup olmadığında ihtilaf edilmiş; bazıları müslüman olduğunu doğrulamıştır.",ref:"C1 s. 99"},
+ ali:{ad:"Hz. Ali b. Ebû Tâlib",baba:"ebutalib",ozet:"Müslüman olduğunda sekiz yaşındaydı (daha büyük olduğu da söylenmiştir). Bir kuraklık yılında Hz. Peygamber onu amcasından alıp yanında büyütmüştü. Hicret gecesi Hz. Peygamber'in yatağında yattı; sabah sorulduğunda “Bir bilgim yok” dedi.",ref:"C3 s. 38, 76–77"},
+ cafer:{ad:"Ca'fer b. Ebû Tâlib",baba:"ebutalib",ozet:"Habeşistan muhacirlerinin lideri. Necâşî'nin huzurunda Meryem sûresinin baş taraflarını okudu. Hayber yılında gemiyle dönen muhacirlerle geldi.",ref:"C1 s. 97; C3 s. 48"},
+ ibnabbas:{ad:"Abdullah b. Abbas",baba:"abbas",ozet:"Boykot yıllarında, kuşatılan vadide dünyaya geldi.",ref:"C1 s. 93"},
+ ebusufyanh:{ad:"Ebû Süfyân b. Hâris b. Abdülmuttalib",baba:"haris",ozet:"Amca oğlu. Halîme onu da emzirdi; önce Hz. Peygamber'in azılı düşmanıydı, Fetih senesi müslüman oldu ve iyi bir müslüman oldu.",ref:"C1 s. 80"},
+ zubeyr:{ad:"Zübeyr b. Avvâm",anne:"safiyye",ozet:"Halası Safiyye'nin oğlu. Habeşistan'a ilk hicret edenlerdendir.",ref:"C1 s. 99; C3 s. 42"},
+ huveylid:{ad:"Huveylid",ozet:"Hz. Hatice'nin babası; Kureyş'in Esed kabilesinden.",ref:"C1 s. 101"},
+ hatice:{ad:"Hz. Hatice bint Huveylid",baba:"huveylid",ozet:"Kureyş'in Esed kabilesinden. Hz. Peygamber onunla peygamberlikten önce evlendi; Hatice kırk yaşındaydı. Hayatta olduğu sürece üzerine evlenmedi; İbrahim dışındaki bütün çocukları ondandır. “Kadınların sıddîkı”: ilk vahiyde “Müjde sana, Allah seni asla utandırmaz” dedi. Allah ona Cebrail ile selam gönderdi (Buhârî, Müslim). Hicretten üç yıl önce, Ebû Tâlib'den kısa süre sonra vefat etti.",ref:"C1 s. 75, 98, 101; C3 s. 37–38, 50"},
+ kasim:{ad:"Kâsım",baba:"muhammed",anne:"hatice",ozet:"İlk çocuğu; Hz. Peygamber “Ebu'l-Kâsım” diye onunla künyelendi. Küçükken vefat etti.",ref:"C1 s. 97"},
+ zeyneb:{ad:"Zeyneb",baba:"muhammed",anne:"hatice",ozet:"Kâsım'dan sonra doğdu (ondan büyük olduğu da söylenir). Kocası Ebu'l-Âs b. Rebî' ona hicret izni vermedi.",ref:"C1 s. 97; C3 s. 92"},
+ rukiyye:{ad:"Rukiyye",baba:"muhammed",anne:"hatice",ozet:"Hz. Osman'ın hanımı; onunla birlikte Habeşistan'a ilk hicret edenlerdendir.",ref:"C1 s. 92, 98; C3 s. 42"},
+ ummugulsum:{ad:"Ümmü Gülsüm",baba:"muhammed",anne:"hatice",ozet:"İbn Abbas'tan gelen rivayete göre kızların en küçüğü. Hicretten sonra Zeyd b. Hârise ve Ebû Râfi' tarafından Medine'ye getirildi.",ref:"C1 s. 98; C3 s. 92"},
+ fatima:{ad:"Hz. Fâtıma",baba:"muhammed",anne:"hatice",ozet:"Kızlarının kayıtsız şartsız en faziletlisi. Babasından altı ay sonra vefat etti; çocuklarından ondan sonra yaşayan tek kişidir (Buhârî, Müslim).",ref:"C1 s. 98"},
+ abdullahn:{ad:"Abdullah (Tayyib, Tâhir)",baba:"muhammed",anne:"hatice",ozet:"Peygamberlikten önce mi sonra mı doğduğunda ihtilaf vardır. Müellife göre Tayyib ve Tâhir ayrı çocuklar değil, onun lakaplarıdır.",ref:"C1 s. 98"},
+ ibrahim:{ad:"İbrahim",baba:"muhammed",anne:"mariye",ozet:"Hicretin 8. yılında Medine'de doğdu; sütten kesilmeden vefat etti. Cenaze namazının kılınıp kılınmadığında iki görüş vardır.",ref:"C1 s. 98"},
+ mariye:{ad:"Mâriye",ozet:"Mısırlı cariye; oğlu İbrahim'in annesi.",ref:"C1 s. 98"},
+ suveybe:{ad:"Süveybe",ozet:"Ebû Leheb'in cariyesi; Hz. Peygamber'i günlerce emzirdi. Oğlu Mesrûh'un sütüyle Hz. Peygamber'i, Abdullah b. Abdülesed el-Mahzûmî'yi ve Hamza'yı emzirdi. Müslüman olup olmadığı tartışmalıdır.",ref:"C1 s. 79"},
+ halime:{ad:"Halîme es-Sa'diyye",ozet:"Süt annesi; oğlu Abdullah'ın sütünden emzirdi. Kocası Hâris b. Abdüluzzâ b. Rifâa es-Sa'dî'dir; çocukları Abdullah, Üneyse ve Cüdâme (Şeymâ). Kendisinin ve kocasının müslümanlığı tartışmalıdır. Bir görüşe göre Hz. Peygamber onun yanındayken melekler göğsünü yarmıştır.",ref:"C1 s. 79–80"},
+ seyma:{ad:"Şeymâ (Cüdâme)",ozet:"Halîme'nin kızı, Hz. Peygamber'in süt kardeşi; annesiyle birlikte ona dadılık yapardı. Hevâzin heyeti içinde huzura çıkarıldığında Hz. Peygamber onun hakkına riayet için ridâsını yere serip onu üzerine oturttu.",ref:"C1 s. 80"},
+ ummueymen:{ad:"Ümmü Eymen Bereke",ozet:"Habeşli, saygın ve faziletli dadısı; babasından miras kalmıştı. Hz. Peygamber onu Zeyd b. Hârise ile evlendirdi, Üsâme doğdu. Vefattan sonra Ebû Bekir ve Ömer ziyaret ettiklerinde “Vahiy kesildiği için ağlıyorum” dedi (Müslim).",ref:"C1 s. 80"},
+ zeyd:{ad:"Zeyd b. Hârise",ozet:"Hz. Hatice'nin kölesiydi; evlilikte Hz. Peygamber'e bağışladı. Babası ve amcası fidye ile almaya geldiğinde Hz. Peygamber'i ailesine tercih etti; Hz. Peygamber de onu Hicr'de evlatlık ilan etti. Ahzâb 33/5 inince yeniden “Zeyd b. Hârise” diye çağrıldı. Zühri: Ondan önce müslüman olanı bilmiyoruz. Tâif'te Hz. Peygamber'i taşlara karşı vücuduyla korudu.",ref:"C3 s. 38–39, 50"},
+ usame:{ad:"Üsâme b. Zeyd",baba:"zeyd",anne:"ummueymen",ref:"C1 s. 80"},
+ ebubekir:{ad:"Hz. Ebû Bekir es-Sıddîk",ozet:"Davete ilk icabet eden; onun daveti ile Osman, Talha ve Sa'd b. Ebî Vakkâs müslüman oldu. İşkence edilen köleleri satın alıp azat ederdi. Hicrette yol arkadaşı oldu.",ref:"C3 s. 37, 42, 76–82"},
+ aise:{ad:"Hz. Âişe",baba:"ebubekir",ozet:"Ümmetin kadınlarının en fakihi ve en âlimi; sahabenin ileri gelenleri ona fetva sorardı. Hicret azığını hazırlayanlardan. Medine'de mescidin doğusunda yapılan odasında zifaf oldu; o oda bugün kabr-i şerifin bulunduğu odadır.",ref:"C1 s. 101–102; C3 s. 79, 94"},
+ esma:{ad:"Esmâ bint Ebû Bekir",baba:"ebubekir",ozet:"Hicret azığının dağarcığını ve kırbasını kuşağından kestiği parçalarla bağladı; bu yüzden “Zâtü'n-Nitâkayn (iki kuşaklı)” lakabını aldı.",ref:"C3 s. 79, 85"},
+ abdullaheb:{ad:"Abdullah b. Ebû Bekir",baba:"ebubekir",ozet:"Mağara günlerinde geceyi onların yanında geçirir, seherde Mekke'ye dönüp Kureyş'in konuştuklarını akşam haber verirdi (Buhârî).",ref:"C3 s. 78"},
+ amirfuheyre:{ad:"Âmir b. Füheyre",ozet:"Hz. Ebû Bekir'in azat ettiği köle. Mağara günlerinde koyunları otlatıp onlara süt getirir, izleri örterdi. Hicrette onlarla yola çıktı.",ref:"C1 s. 96; C3 s. 42, 78, 82"},
+ uraykit:{ad:"Abdullah b. Uraykıt el-Leysî",ozet:"Hicrette ücretle tutulan kılavuz. Yolu çok iyi bilirdi; kavmi Kureyş'in dini üzereydi, ondan güvence alıp develeri ona teslim ettiler.",ref:"C1 s. 96; C3 s. 78"},
+ mutim:{ad:"Mut'im b. Adiy",ozet:"Tâif dönüşü Hz. Peygamber'i himayesine aldı; oğulları silahlı olarak onu evine kadar korudu. Boykot sahifesinin yırtılmasına da destek verdi. İkinci Akabe'den sonra Sa'd b. Ubâde'yi Kureyş'in elinden kurtaranlardandır.",ref:"C1 s. 94; C3 s. 50, 54, 73"},
+ addas:{ad:"Addâs",ozet:"Tâif dönüşü yolda karşılaşılan Hristiyan; Hz. Peygamber'e inanıp tasdik etti.",ref:"C1 s. 93"},
+ necasi:{ad:"Necâşî Ashame",ozet:"Habeş hükümdarı. Hz. Peygamber “Onun yanında kimseye zulmedilmez” dedi. Kureyş elçilerinin isteğini reddetti. Müslüman olduğu kesindir; vefatında Hz. Peygamber gıyabında cenaze namazı kıldı (Buhârî, Müslim). Ümmü Habîbe ile Hz. Peygamber'in nikâhını kıydı.",ref:"C1 s. 92; C3 s. 46, 48"},
+ amras:{ad:"Amr b. Âs",ozet:"Kureyş'in, muhacirleri geri istemek için Necâşî'ye gönderdiği elçilerden.",ref:"C1 s. 92; C3 s. 48"},
+ abdullahrabia:{ad:"Abdullah b. Ebû Rebîa",ozet:"Kureyş'in Necâşî'ye gönderdiği elçilerden.",ref:"C1 s. 93; C3 s. 48"},
+ osman:{ad:"Hz. Osman b. Affân",ozet:"Ebû Bekir'in davetiyle müslüman oldu. Habeşistan'a ilk hicret eden odur; yanında hanımı Rukiyye vardı.",ref:"C1 s. 92; C3 s. 37, 42"},
+ ebusufyan:{ad:"Ebû Süfyân (Sahr b. Harb)",ozet:"O zamanlar düşmanken Bizans hükümdarı Herakleios'un huzurunda Hz. Peygamber'in “aramızda soylu biri” olduğuna tanıklık etti (Buhârî). Kızı Ümmü Habîbe sonradan Hz. Peygamber'in hanımı oldu.",ref:"C1 s. 69; C3 s. 46"},
+ bahira:{ad:"Rahip Bahîrâ",ozet:"Şam yolculuğunda Hz. Peygamber'i gördü; Yahudilerden ona zarar gelir korkusuyla amcasına onu Şam'a götürmemesini söyledi.",ref:"C1 s. 74"},
+ varaka:{ad:"Varaka b. Nevfel",ozet:"Keşiş; müslüman oldu ve kavminin Hz. Peygamber'i memleketinden çıkaracağı günde genç olmayı temenni etti (Buhârî). Bilâl işkence görürken “Evet vallahi birdir” dedi (senedi zayıf, mürsel).",ref:"C3 s. 40, 42"},
+ bilal:{ad:"Bilâl b. Rebâh",ozet:"Himayesiz müslümanlardan; en çetin işkencelere uğradı ve “Ahad, ahad” derdi. Ebû Bekir'in satın alıp azat ettiklerindendir. Medine'ye erken hicret edenlerdendir.",ref:"C3 s. 42; C1 s. 95"},
+ ammar:{ad:"Ammâr b. Yâsir",baba:"yasir",anne:"sumeyye",ozet:"Ailesiyle birlikte işkenceye uğradı. Hz. Peygamber yanlarından geçerken “Sabır ey Yâsir ailesi! Buluşacağınız yer cennettir” derdi. İkinci Habeşistan hicretinde bulunup bulunmadığı şüphelidir.",ref:"C3 s. 41–42, 45"},
+ yasir:{ad:"Yâsir",ozet:"Ammâr'ın babası; ailesiyle birlikte işkence gördü.",ref:"C3 s. 42"},
+ sumeyye:{ad:"Sümeyye",ozet:"Ammâr'ın annesi. Müslümanlıkta ısrar ettiği için Ebû Cehil tarafından mızrakla öldürüldü.",ref:"C3 s. 42"},
+ ebucehil:{ad:"Ebû Cehil",ozet:"Sümeyye'yi öldürdü. Dâru'n-Nedve'de her kabileden bir genç ile Hz. Peygamber'i öldürme fikrini ortaya atan odur; hicret gecesi kapıda bekleşenlerdendi.",ref:"C3 s. 42, 76–77"},
+ ibnmesud:{ad:"Abdullah b. Mes'ûd",ozet:"Habeşistan'a ilk hicret edenlerden. Döndüğünde namazdaki Hz. Peygamber'e selam verdi, selamı alınmadı; namazdan sonra “Allah namazda konuşmayın diye yeni bir emir gönderdi” buyuruldu.",ref:"C1 s. 92; C3 s. 42–47"},
+ esmaumeys:{ad:"Esmâ bint Umeys",ozet:"Habeşistan muhaciri. Hz. Ömer'in “Biz sizden önce hicret ettik” sözüne karşı çıktı; Hz. Peygamber “Siz gemi halkı iki hicret yaptınız” buyurdu (Buhârî).",ref:"C1 s. 97"},
+ ummuhabibe:{ad:"Ümmü Habîbe bint Ebû Süfyân",baba:"ebusufyan",ozet:"Kocası Ubeydullah b. Cahş ile Habeşistan'a hicret etti; kocası orada Hristiyan olup öldü. Necâşî onu Hz. Peygamber ile nikâhladı.",ref:"C3 s. 46"},
+ ebuseleme:{ad:"Ebû Seleme b. Abdülesed el-Mahzûmî",ozet:"Medine'ye ilk hicret eden (bir görüşe göre ilk olan Mus'ab'dır). Hanımı Ümmü Seleme onunla gitmekten bir yıl alıkonuldu.",ref:"C1 s. 95; C3 s. 75",disi:"Süveybe'nin emzirdiği “Abdullah b. Abdülesed el-Mahzûmî” ile aynı kişi olduğu genel siyer bilgisidir; kitabın bu bölümünde açıkça birleştirilmez."},
+ ummuseleme:{ad:"Ümmü Seleme Hind bint Ebû Ümeyye",ozet:"Habeşistan'a ilk hicret edenlerden. Medine hicretinde kocasından bir yıl ayrı bırakıldı, sonra oğluyla hicret etti; Osman b. Ebû Talha ona eşlik etti.",ref:"C3 s. 42, 75"},
+ musab:{ad:"Mus'ab b. Umeyr",ozet:"Birinci Akabe'den sonra Medine'ye Kur'an öğretmek için gönderildi; Es'ad b. Zürâre'ye konuk oldu. Üseyd b. Hudayr ve Sa'd b. Muâz onun aracılığıyla müslüman oldu.",ref:"C3 s. 71; C1 s. 95"},
+ esad:{ad:"Ebû Ümâme Es'ad b. Zürâre",ozet:"Akabe'de ilk müslüman olan altı Hazrecliden. İkinci Akabe'de “Bu biat bütün Araplardan ayrılma demektir” diye uyardı. Medine'de ilk cumayı kıldırdığı rivayet edilir. Mescid arsası onun vesayetindeki iki yetimindi.",ref:"C3 s. 69–72, 89, 93"},
+ bera:{ad:"Berâ b. Ma'rûr",ozet:"İkinci Akabe'deki Medine kafilesinin başkanı; o gece ilk biat eden odur. On iki nakibten biri.",ref:"C3 s. 72"},
+ sadubade:{ad:"Sa'd b. Ubâde",ozet:"Nakiblerden. Akabe'den sonra Kureyş onu yakalayıp döve döve Mekke'ye götürdü; Mut'im b. Adiy ve Hâris b. Harb kurtardı.",ref:"C3 s. 72–73"},
+ ebueyyub:{ad:"Ebû Eyyûb el-Ensârî",ozet:"Hz. Peygamber'in yükünü evine taşıdı; Hz. Peygamber odaları ve mescidi yapılana kadar (yedi ay) onun evinde kaldı.",ref:"C1 s. 96–97; C3 s. 89–92"},
+ suraka:{ad:"Sürâka b. Mâlik",ozet:"Hicrette 100 deve ödülü için peşlerine düştü; atının ayakları yere gömüldü. Dua istedi, emannâme aldı ve takipçileri başka yöne çevirdi. Emannâmeyi Fetih günü getirdiğinde “Bugün vefa ve iyilik günüdür” buyuruldu.",ref:"C3 s. 82–83"},
+ ummumabed:{ad:"Ümmü Ma'bed el-Huzâiyye",ozet:"Hicret yolundaki çadırında Hz. Peygamber sütsüz koyunu sağdı. Kocasına Hz. Peygamber'i tarif edişi meşhurdur (hasen).",ref:"C3 s. 83–85"},
+ omer:{ad:"Hz. Ömer b. Hattâb",ozet:"Müslüman olmadan önce Adiyoğullarının bir cariyesine müslümanlığından dolayı işkence ederdi. Medine'ye yirmi süvariyle hicret etti.",ref:"C3 s. 42, 92"},
+ sevde:{ad:"Sevde bint Zem'a",ozet:"Hz. Hatice'nin vefatından günler sonra evlendi. Geceleme hakkını Hz. Âişe'ye bağışlayan odur. Hicretten sonra Medine'ye getirildi.",ref:"C1 s. 101; C3 s. 92"},
+ kulsum:{ad:"Külsûm b. el-Hidm",ozet:"Kubâ'da Hz. Peygamber'in konuk olduğu kişi (Sa'd b. Hayseme olduğu da söylenir; birincisi daha sağlamdır).",ref:"C1 s. 96; C3 s. 89"},
+ hisam:{ad:"Hişâm b. Amr",ozet:"Boykot sahifesini yırtmaya çalışanların başı; Mut'im b. Adiy ve bir grup Kureyşliyle görüştü.",ref:"C3 s. 50"},
+ herakl:{ad:"Herakleios (Hirakl)",ozet:"Bizans hükümdarı. Ebû Süfyân'a Hz. Peygamber'in nesebini sordu (Buhârî).",ref:"C1 s. 69"},
+ hacer:{ad:"Hz. Hâcer",ozet:"Hz. İsmail'in annesi. Allah, İbrahim'e onu ve oğlunu Mekke arazisine yerleştirmesini emretti; ayak bastıkları yerler kıyamete kadar hac ve ibadet yerleri kılındı.",ref:"C1 s. 72–73"},
+ ismail:{ad:"Hz. İsmail",ozet:"Adnân'ın soyu ona ulaşır. Sahabe ve tabiînin doğru kabul ettiği görüşe göre kurban edilmek istenen odur; İshak olduğu görüşü yirmiyi aşkın sebepten asılsızdır.",ref:"C1 s. 69–73"}
+};
+
+/* ============ YERLER ============ */
+const Y = {
+ mekke:{ad:"Mekke",ozet:"Hz. Peygamber'in doğduğu yer. Kurban edilmek istenen çocuk Mekke'deydi; bu yüzden sa'y, şeytan taşlama ve kurban kesimi Mekke'de ibadet kılınmıştır.",ref:"C1 s. 72, 74"},
+ harem:{ad:"Mescid-i Harâm ve Kâbe",ozet:"Boykot sahifesi Kâbe'nin içine asıldı. Tâif dönüşü Hz. Peygamber Rükn'ü (Hacer-i Esved) selamlayıp iki rekât kıldı. İsrâ buradan başladı.",ref:"C3 s. 49, 54–55"},
+ hicr:{ad:"Hicr (Kâbe'nin yanı)",ozet:"Hz. Peygamber Zeyd'i burada “oğlum” diye ilan etti.",ref:"C3 s. 39"},
+ ebva:{ad:"Ebvâ",ozet:"Mekke ile Medine arasında bir yer. Hz. Âmine Medine dönüşü burada vefat etti.",ref:"C1 s. 74"},
+ sam:{ad:"Şam",ozet:"Hz. Peygamber on iki yaşında amcasıyla Şam yolculuğuna çıktı; yirmi beş yaşında ticaret kervanıyla Busrâ'ya kadar gitti.",ref:"C1 s. 74–75"},
+ busra:{ad:"Busrâ",ozet:"Yirmi beş yaşındaki ticaret yolculuğunda varılan yer.",ref:"C1 s. 75",disi:"Bugünkü Suriye'nin güneyinde, Havran bölgesindedir."},
+ hira:{ad:"Hirâ Mağarası",ozet:"Peygamberlikten önce halvete çekilip geceler boyu ibadet ettiği yer; ilk vahiy burada geldi.",ref:"C1 s. 75, 81"},
+ habesistan:{ad:"Habeşistan",ozet:"İki hicretin yapıldığı ülke. Hz. Peygamber: “Orada bir hükümdar vardır, yanında insanlara zulmedilmez.” Necâşî muhacirlere “Sizler ülkemde güvendesiniz (seyûm)” dedi.",ref:"C1 s. 92; C3 s. 42–48"},
+ sib:{ad:"Şi'b-i Ebî Tâlib",ozet:"Boykot yıllarında Hâşimoğulları ve Muttaliboğullarının üç yıl (bir görüşe göre iki) kuşatıldığı vadi/mahalle. İbn Abbas burada doğdu.",ref:"C1 s. 93; C3 s. 49–50"},
+ taif:{ad:"Tâif",ozet:"Ebû Tâlib ve Hatice'nin vefatından sonra Hz. Peygamber himaye umuduyla buraya gitti; on gün kaldı, kimse davetini kabul etmedi ve taşlanarak çıkarıldı.",ref:"C1 s. 93; C3 s. 51"},
+ nahle:{ad:"Nahle",ozet:"Tâif dönüş yolunda konaklanan yer; cinlerin Kur'an dinlediği yer olarak geçer.",ref:"C1 s. 93; C3 s. 53"},
+ karn:{ad:"Karnü's-Seâlib",ozet:"Tâif'ten dalgın ayrılan Hz. Peygamber'in kendine geldiği ve dağlar meleğiyle karşılaştığı yer (Buhârî, Müslim).",ref:"C1 s. 93; C3 s. 52"},
+ iki_dag:{ad:"Ebû Kubeys ve Ahmer dağları",ozet:"Mekke'yi ortalarına alan iki dağ. Dağlar meleği, istenirse bunları Mekke halkının üzerine kapatmayı teklif etti.",ref:"C1 s. 93; C3 s. 52"},
+ aksa:{ad:"Mescid-i Aksâ (Beyt-i Makdis)",ozet:"İsrâ'nın vardığı yer. Hz. Peygamber burada peygamberlere imam oldu; Burak'ı mescid kapısının halkasına bağladı. Ertesi gün müşriklere orayı perdesi kaldırılarak görür halde tarif etti.",ref:"C3 s. 55, 59"},
+ sidre:{ad:"Sidretü'l-Müntehâ",ozet:"Mi'rac'da yedinci semadan sonra varılan yer. Hz. Peygamber Cebrail'i asıl suretinde burada (ikinci kez) gördü.",ref:"C3 s. 56, 59"},
+ panayir:{ad:"Ukâz, Mecenne ve Zülmecâz panayırları",ozet:"Hz. Peygamber hac mevsimlerinde buralarda kabilelere kendisini arz ederdi.",ref:"C3 s. 67, 70"},
+ akabe:{ad:"Akabe (Mina)",ozet:"Mina'da, Medinelilerle buluşulan ve iki biatın yapıldığı yer.",ref:"C1 s. 95; C3 s. 69–72"},
+ medine:{ad:"Medine (Yesrib, Taybe)",ozet:"Hz. Peygamber'e rüyada “iki karataşlık arasında hurmalıklı çorak bir yer” olarak gösterilen hicret yurdu. Evs ve Hazrec'in yurdu.",ref:"C3 s. 68, 91–92"},
+ nedve:{ad:"Dâru'n-Nedve",ozet:"Kureyş ileri gelenlerinin toplanıp Hz. Peygamber'i öldürme kararı aldığı yer; İblis Necidli bir ihtiyar suretinde katıldı (İbn İshak, üstadı meçhul).",ref:"C3 s. 76"},
+ sevr:{ad:"Sevr Mağarası",ozet:"Hz. Peygamber ve Ebû Bekir'in üç gece saklandığı mağara.",ref:"C1 s. 96; C3 s. 78"},
+ kudeyd:{ad:"Kudeyd",ozet:"Hicret yolunda, Müdlicoğulları yakınında; Sürâka burada fark etti.",ref:"C3 s. 82"},
+ harre:{ad:"Harre",ozet:"Ensâr'ın her sabah Hz. Peygamber'i beklemek için çıktığı yer.",ref:"C3 s. 89"},
+ kuba:{ad:"Kubâ",ozet:"Medine'nin üst tarafı, Amr b. Avf oğullarının yurdu. Hz. Peygamber burada 14 gece kalıp Kubâ Mescidi'ni yaptı: peygamberlikten sonra yapılan ilk mescid.",ref:"C1 s. 96; C3 s. 89"},
+ salim:{ad:"Sâlim b. Avf oğulları yurdu",ozet:"Kubâ'dan çıkışta cuma vaktinin girdiği yer; Hz. Peygamber burada vadideki mescidde ilk cumayı kıldırdı.",ref:"C1 s. 96; C3 s. 89"},
+ mescidnebevi:{ad:"Mescid-i Nebevî",ozet:"Devenin çöktüğü, Neccâroğulları mahallesindeki hurma kurutma yeri. Arsa iki yetimden 10 dinara satın alındı; kerpiç ve hurma dallarıyla yapıldı, kıblesi önce Beyt-i Makdis'e idi.",ref:"C1 s. 96–97; C3 s. 89, 93–94"},
+ nasibin:{ad:"Nasîbîn",ozet:"Nahle'de Kur'an'ı dinleyen yedi cinin geldiği yer (İbn Abbas, hasen).",ref:"C1 s. 93",disi:"Bugünkü Nusaybin (Mardin) olduğu kabul edilir."}
+};
+/* ============ DÖNEMLER (kronolojik) ============ */
+const DONEMLER = [
+ {id:"once",ad:"Doğumdan önce",aralik:"Nesep"},
+ {id:"cocukluk",ad:"Çocukluk",aralik:"0–12 yaş"},
+ {id:"genclik",ad:"Gençlik ve evlilik",aralik:"12–40 yaş"},
+ {id:"gizli",ad:"Peygamberlik ve gizli davet",aralik:"Nübüvvetin 1–3. yılı"},
+ {id:"acik",ad:"Açık davet, işkence ve Habeşistan",aralik:"Nübüvvetin 4–6. yılı"},
+ {id:"boykot",ad:"Boykot yılları",aralik:"Nübüvvetin 7–10. yılı"},
+ {id:"taif",ad:"Ebû Tâlib ve Hatice'nin vefatı, Tâif",aralik:"Nübüvvetin 10. yılı"},
+ {id:"medine",ad:"Medinelilerle buluşma ve Mi'rac",aralik:"Nübüvvetin 10–13. yılı"},
+ {id:"hicret",ad:"Hicret ve Medine'ye varış",aralik:"Nübüvvetin 13. yılı"}
+];
+
+/* ============ KARTLAR — kronolojik sırada ============
+   zaman: kitaptaki tarih ifadesi · yas: Hz. Peygamber'in yaşı (kitaptan ya da kitaptaki verilerden hesap)
+   kron: sıralama notu (kitabın anlattığı sıra ile gerçek sıra farklıysa ya da tarih kesin değilse) */
+const KARTLAR = [
+{id:"nesep",donem:"once",zaman:"Doğumdan önce",yas:"—",baslik:"Nesebi ve soy kütüğü",ref:"C1 s. 69–73",
+ metin:[
+ "Hz. Peygamber kayıtsız şartsız nesep yönünden yeryüzü halkının en hayırlısıdır; buna düşmanları bile şahitlik ederdi. O zaman düşmanı olan {k:ebusufyan|Ebû Süfyân}, {k:herakl|Bizans hükümdarının} huzurunda böyle tanıklık etmişti.",
+ "Soy kütüğü: {k:muhammed|Muhammed} – {k:abdullah} – {k:abdulmuttalib} – {k:hasim} – {k:abdumenaf} – {k:kusay} – {k:kilab} – {k:murre} – {k:kab} – {k:luey} – {k:galib} – {k:fihr} – {k:malik} – {k:nadr} – {k:kinane} – {k:huzeyme} – {k:mudrike} – {k:ilyas} – {k:mudar} – {k:nizar} – {k:mead} – {k:adnan}.",
+ "Buraya kadarı neseb uzmanları arasında ittifakla bilinir; Adnân'dan yukarısı ihtilaflıdır. Adnân'ın {k:ismail|Hz. İsmail} soyundan geldiğinde ise ihtilaf yoktur. Müellif burada uzun bir bahis açarak kurban edilmek istenen çocuğun İshak değil İsmail olduğunu delilleriyle savunur."
+ ],
+ hadis:[{t:"Ebû Süfyân: “Herakleios bana ilk olarak: İçinizde nesebi nasıldır? diye sordu; ben de: O, aramızda soylu birisidir, cevabını verdim.”",s:"Buhârî 1/6",d:"sahih"}],
+ fikih:[
+ {t:"Sa'y, şeytan taşlama ve kurban kesimi; İsmail ile annesi {k:hacer|Hâcer}'in Mekke'de yaşadıklarını hatırlatmak için Mekke'de yapılan ibadetler kılınmıştır. Kurban kesiminin yeri ve zamanının Beytullah'a bitişik olması, kurban edilenin Mekke'deki İsmail olduğunun delillerindendir.",tur:"kitap",ref:"C1 s. 71–72"},
+ {t:"Müellif bir sözün ehl-i kitaptan alındığını ve kendi kitaplarındaki “biricik oğlunu kurban et” ifadesiyle çeliştiğini göstererek, rivayetlerin metin tenkidiyle değerlendirilmesine örnek verir.",tur:"kitap",ref:"C1 s. 70"}
+ ],
+ ihtilaf:["Kurban edilmek istenen: Müellife ve sahabe-tâbiînin doğru kabul ettiğine göre İsmail; İshak görüşünü “yirmiyi aşkın sebepten asılsız” sayar."]},
+
+{id:"dogum",donem:"cocukluk",zaman:"Fil yılı",yas:"0",baslik:"Fil yılında doğumu ve babasının vefatı",ref:"C1 s. 74",
+ metin:[
+ "Hz. Peygamber'in {y:mekke|Mekke}'nin merkezinde Fil hâdisesinin yaşandığı sene doğduğunda ihtilaf yoktur. Müellife göre Fil hâdisesi, Allah'ın Peygamberine ve Beytine bir armağanı, bir irhâsıdır (peygamberlik öncesi olağanüstü hal): Fil sahipleri ehl-i kitaptı, Mekkeliler putperestti; buna rağmen Allah, insan katkısı olmadan Beytine yardım etti.",
+ "Babası {k:abdullah}, o ana rahmindeyken vefat etti; iki görüşün en doğrusu budur. Diğer görüşe göre doğumundan yedi ay sonra vefat etmiştir."
+ ],
+ fikih:[{t:"Peygamberlik öncesi olağanüstü haller (irhâs) ile peygamberlik mucizesi ayrı kavramlardır; Fil hâdisesi birincisine örnek olarak verilir.",tur:"kitap",ref:"C1 s. 74 ve dipnot 7"}],
+ ihtilaf:["Babasının vefatı: ana rahmindeyken (tercih edilen) veya doğumdan 7 ay sonra."]},
+
+{id:"sunnet",donem:"cocukluk",zaman:"Doğumun 7. günü (bir görüşe göre)",yas:"0",baslik:"Sünnet edilmesi ve adının konması",ref:"C1 s. 78–79",
+ kron:"Kitap bu konuyu ilk vahiy anlatıldıktan sonra, ayrı bir başlık olarak verir; burada olayın zamanına yerleştirildi.",
+ metin:[
+ "Bu konuda üç görüş vardır: (1) Sünnetli ve göbeği kesik doğdu; bununla ilgili hadis sahih değildir ve sünnetli doğmak ona has bir özellik de değildir, çünkü pek çok insan böyle doğar. (2) Süt annesi {k:halime}'nin yanında melekler göğsünü yardığı gün sünnet edildi. (3) Dedesi {k:abdulmuttalib} doğumunun yedinci günü onu sünnet ettirdi, ziyafet verdi ve adını Muhammed koydu.",
+ "Bu mesele iki âlim arasında tartışma konusu oldu: Kemâleddin b. Talha sünnetli doğduğuna dair bir eser yazdı; İbnü'l-Adîm ona reddiye yazarak Arap âdeti üzere sünnet edildiğini, bu âdet yaygın olduğu için ayrıca nakle ihtiyaç olmadığını söyledi."
+ ],
+ hadis:[{t:"“Abdülmuttalib doğumunun yedinci günü onu sünnet etti, ziyafet verdi ve ona Muhammed adını koydu.” (İbn Abbas'tan, İbn Abdilber'in naklettiği müsned-garib hadis)",s:"Mütercim: Muhammed b. Seri “hadiste gevşek”, Velid b. Müslim tedlisçi; haber sahih değildir",d:"zayif"}],
+ fikih:[
+ {t:"İmam Ahmed'e sünnetçinin işi tam beceremediği soruldu: Kesilen kısım haşefenin yarısını aşmışsa yeniden sünnet edilmez; yarıdan az ise yeniden sünnet edilmesi gerekir. Yinelemenin zarar vereceğinden korkulursa “Bilmiyorum” dedi.",tur:"kitap",ref:"C1 s. 78"},
+ {t:"İmam Ahmed, sünnetli doğan oğluna üzülen birine “Allah senin rızkını karşılamışsa neden üzülüyorsun?” dedi; Ebû Abdillah el-Halîlî de sünnetli doğduğu için ailesinin onu sünnet ettirmediğini söyledi. Halkın “onu ay sünnet etti” sözünü müellif hurafe sayar.",tur:"kitap",ref:"C1 s. 78–79"},
+ {t:"Yaygın bir örfün (Arapların sünnet âdeti) varlığı, belirli bir olay için ayrıca nakil bulunmasına ihtiyaç bırakmaz (İbnü'l-Adîm'in yaklaşımı).",tur:"kitap",ref:"C1 s. 79"}
+ ],
+ ihtilaf:["Üç görüş yukarıda. Müellif kesin bir tercih belirtmez, “En iyi bilen Allah'tır” der."]},
+
+{id:"sut",donem:"cocukluk",zaman:"Süt emme çağı",yas:"0–2",baslik:"Süt anneleri ve süt kardeşleri",ref:"C1 s. 79–80",
+ metin:[
+ "Onu önce Ebû Leheb'in cariyesi {k:suveybe} günlerce emzirdi; Süveybe aynı sütle {k:hamza|Hamza}'yı ve Abdullah b. Abdülesed el-Mahzûmî'yi de emzirmişti. Sonra {k:halime|Halîme es-Sa'diyye} emzirdi; o, amca oğlu {k:ebusufyanh|Ebû Süfyân b. Hâris}'i de emzirdi.",
+ "Hamza'nın annesi de Hz. Peygamber'i Halîme'nin yanında bir gün emzirdi. Böylece {k:hamza|Hz. Hamza} iki yönden, hem Süveybe hem Halîme cihetinden süt kardeşidir. Halîme'nin kızı {k:seyma|Şeymâ} da süt kardeşidir ve annesiyle birlikte ona dadılık yapardı."
+ ],
+ hadis:[{t:"Ebû Leheb öldükten sonra ailesinden biri onu rüyada perişan gördü. “Sizden ayrıldıktan sonra rahat yüzü görmedim; ancak Süveybe'yi azat etmemden ötürü bana şurası dolusu su verildi” dedi.",s:"Buhârî 67/20 (Urve'nin anlatımı)",d:"sahih"}],
+ fikih:[
+ {t:"Süt emme ile süt kardeşliği doğar: Hamza, hem Süveybe'den hem de Halîme tarafından emzirildiği için “iki yönden” süt kardeş sayılmıştır.",tur:"kitap",ref:"C1 s. 80"},
+ {t:"Süt hakkına riayet: Yıllar sonra Hevâzin heyeti içinde Şeymâ huzura gelince Hz. Peygamber ridâsını yere serip onu üzerine oturttu.",tur:"kitap",ref:"C1 s. 80"},
+ {t:"Süt emmenin (radâ') nikâh ve mahremiyet hükümleri kitabın nikâh bahislerinde (Cilt 5) ayrıca işlenir; bu bölümde fıkhî ayrıntı yoktur.",tur:"cikarim"}
+ ],
+ ihtilaf:["Süveybe'nin, Halîme'nin ve kocasının müslüman olup olmadığı tartışmalıdır."]},
+
+{id:"anne",donem:"cocukluk",zaman:"Yedi yaşından önce",yas:"6–7",baslik:"Annesinin Ebvâ'da vefatı ve dadıları",ref:"C1 s. 74, 80",
+ metin:[
+ "Annesi {k:amine|Âmine}, oğlunun dayılarını ziyaret edip Medine'den dönerken Mekke ile Medine arasındaki {y:ebva|Ebvâ}'da vefat etti; bunda ihtilaf yoktur. Hz. Peygamber o vakit yedi yaşına basmamıştı. Bakımını dedesi {k:abdulmuttalib} üstlendi.",
+ "Dadıları: annesi Âmine, {k:suveybe|Süveybe}, {k:halime|Halîme} ve kızı {k:seyma|Şeymâ}, ve babasından miras kalan Habeşli {k:ummueymen|Ümmü Eymen Bereke}. Hz. Peygamber Ümmü Eymen'i sonradan {k:zeyd|Zeyd b. Hârise} ile evlendirdi; bu evlilikten {k:usame|Üsâme} doğdu."
+ ],
+ hadis:[{t:"Vefattan sonra Ebû Bekir ve Ömer Ümmü Eymen'i ziyaret ettiler, ağlıyordu: “Allah katındakinin Peygamberi için daha hayırlı olduğunu biliyorum; gökten haberin (vahyin) kesildiği için ağlıyorum.” Onlar da ağladılar.",s:"Müslim 2454",d:"sahih"}],
+ fikih:[{t:"Ümmü Eymen babasından Hz. Peygamber'e miras kalan bir cariyeydi; cariyelerin mirasla intikali o dönemin hukukunda yer alır. Bunun ayrıntılı hükmü bu bölümde ele alınmaz.",tur:"cikarim"}]},
+
+{id:"dede",donem:"cocukluk",zaman:"Sekiz yaşlarında",yas:"8",baslik:"Dedesinin vefatı ve Ebû Tâlib'in himayesi",ref:"C1 s. 74",
+ metin:[
+ "Dedesi {k:abdulmuttalib} vefat ettiğinde Hz. Peygamber sekiz yaşlarındaydı; altı ya da on yaşında olduğunu söyleyenler de vardır.",
+ "Sonra bakımını amcası {k:ebutalib|Ebû Tâlib} üstlendi ve onun bakımı sürekli oldu. Müellif Cilt 3'te, Ebû Tâlib'in Kureyş arasında saygı gören biri olması sayesinde Allah'ın peygamberini ileride onunla himaye ettiğini anlatır."
+ ],
+ fikih:[{t:"Yetimin bakımının önce dedeye, sonra amcaya geçmesi uygulamadır; bunun velayet sıralamasına delil yapılıp yapılmadığı bu bölümde ele alınmaz.",tur:"cikarim"}],
+ ihtilaf:["Dedesi vefat ettiğinde yaşı: 8 (müellif), 6 veya 10."]},
+
+{id:"bahira",donem:"cocukluk",zaman:"On iki yaşında",yas:"12",baslik:"Amcasıyla Şam yolculuğu ve Rahip Bahîrâ",ref:"C1 s. 74–75",
+ metin:[
+ "On iki yaşına bastığında amcası {k:ebutalib} onu {y:sam|Şam} yolculuğuna çıkardı. Bu gidişte {k:bahira|Rahip Bahîrâ} onu gördü ve Yahudilerden ona bir zarar gelir korkusuyla amcasına onu Şam'a götürmemesini söyledi. Bunun üzerine amcası onu kölelerinden biriyle Mekke'ye gönderdi."
+ ],
+ hadis:[{t:"Bahîrâ kıssası. Tirmizî'nin kitabında amcasının yanında Bilâl'i gönderdiği kaydedilmişse de bu açık bir yanlıştır; o zamanlar Bilâl belki mevcut değildi. Bezzâr “bir adam gönderdi” der.",s:"Tirmizî 3624 (senedi sahih); İbn Hacer: Ebû Bekir ve Bilâl'in adının geçmesi sağlıklı değil",d:"sahih"}],
+ fikih:[{t:"Senedi sahih bir hadisin metnindeki bir isim (Bilâl) tarihî imkânsızlık sebebiyle reddedilir: sened sağlamlığı, metindeki her kelimenin doğruluğunu garanti etmez.",tur:"kitap",ref:"C1 s. 74–75 ve dipnot 8"}],
+ ihtilaf:["Yolculuktaki yaşı: 12; 9 diyenler de var."]},
+
+{id:"busra",donem:"genclik",zaman:"Yirmi beş yaşında",yas:"25",baslik:"Ticaret kervanıyla Busrâ'ya yolculuk",ref:"C1 s. 75",
+ metin:["Yirmi beş yaşına varınca bir ticaret kervanı ile {y:sam|Şam} yolculuğuna çıktı; {y:busra|Busrâ} denilen yere kadar varıp geri döndü."]},
+
+{id:"hatice",donem:"genclik",zaman:"Busrâ dönüşünden sonra",yas:"25",baslik:"Hz. Hatice ile evlilik",ref:"C1 s. 75, 101",
+ metin:[
+ "Busrâ'dan döndükten sonra {k:huveylid|Huveylid}'in kızı, Kureyş'in Esed kabilesinden {k:hatice|Hatice} ile evlendi. Hatice kırk yaşındaydı. İlk evlendiği ve hanımlarından ilk vefat edendir; o hayattayken başka biriyle evlenmedi.",
+ "Peygamberlik görevinde Hz. Peygamber'e yardım eden, onunla birlikte çırpınan ve malını onun yoluna koyan bu hanımıdır. İbrahim dışındaki bütün çocukları ondandır."
+ ],
+ hadis:[{t:"Cebrail: “Bu Hatice'dir, içinde yemek bulunan bir kapla geliyor. Rabbinden ve benden ona selam söyle; onu cennette kamıştan bir köşkle müjdele.”",s:"Buhârî 26/11, 63/20; Müslim 2432",d:"sahih"}],
+ fikih:[{t:"Kendisinden yaşça büyük ve daha önce evlenmiş bir kadınla evlenmesi, evlilikte yaş denkliğinin şart olmadığına işaret olarak okunabilir; kitap bu bölümde böyle bir hüküm çıkarmaz.",tur:"cikarim"}],
+ ihtilaf:["Evlendiğinde yaşı: 25; 30 veya 21 diyenler de var."]},
+
+{id:"zeyd",donem:"genclik",zaman:"Evlilikten sonra, İslâm'dan önce",yas:"25–40",baslik:"Zeyd b. Hârise'nin tercihi ve evlatlık edinilmesi",ref:"C3 s. 38–39",
+ kron:"Kitap bu olayı “İlk müslümanlar” başlığı altında anlatır. Ancak Zeyd'in Hatice tarafından evlilikte bağışlandığı ve İslâm gelinceye kadar “Muhammed'in oğlu” diye çağrıldığı söylendiği için olay peygamberlikten öncedir. Kesin yılı kitapta yok.",
+ metin:[
+ "{k:zeyd|Zeyd b. Hârise}, {k:hatice|Hatice}'nin kölesiydi; Hatice evlendiği vakit onu Hz. Peygamber'e bağışladı. Zeyd'in babası ve amcası fidye ile almaya geldi. Hz. Peygamber: “Onu çağırırım, tercihte serbest bırakırım. Sizi seçerse sizindir; beni seçerse ben beni seçeni kimseye tercih etmem.”",
+ "Zeyd: “Seni asla kimseye tercih etmem; sen benim babam ve amcam yerindesin.” Bunun üzerine Hz. Peygamber onu {y:hicr|Hicr}'e götürüp “Şahit olun, Zeyd benim oğlumdur; bana mirasçı olur, ben ona” diye ilan etti. Allah İslâm'ı getirinceye kadar “Muhammed'in oğlu Zeyd” diye çağrıldı."
+ ],
+ hadis:[{t:"İbn Ömer: “Evlatlıkları babalarına nisbet edin” âyeti ininceye kadar Zeyd b. Hârise'yi “Muhammed'in oğlu Zeyd” diye çağırırdık.",s:"Buhârî, Tefsir Ahzâb; Müslim 2425",d:"sahih"}],
+ fikih:[
+ {t:"Evlatlık: Ahzâb 33/5 ile evlatlıkların öz babalarına nisbet edilmesi emredildi; Zeyd o günden sonra “Zeyd b. Hârise” diye çağrıldı. Cahiliyede evlatlık ilanının mirasçılık doğurduğu Hz. Peygamber'in sözünden anlaşılır.",tur:"kitap",ref:"C3 s. 39"},
+ {t:"Evlatlığın mirasçılığının âyetle kaldırıldığı kitabın bu bölümünde açıkça söylenmez; miras hükümleri kitabın ilgili bahislerinde aranmalıdır.",tur:"cikarim"}
+ ]},
+
+{id:"cocuklar",donem:"genclik",zaman:"Evlilikten sonra (İbrahim hicretin 8. yılı)",yas:"25+",baslik:"Çocuklarının doğumu",ref:"C1 s. 97–98",
+ kron:"Çocukların doğum yılları kitapta verilmez; yalnız sıraları ve İbrahim'in hicretin 8. yılında doğduğu belirtilir. Kart, ilk çocukların doğduğu evlilik dönemine yerleştirildi.",
+ metin:[
+ "İlki {k:kasim|Kâsım}'dır; Hz. Peygamber “Ebu'l-Kâsım” diye onunla künyelendi, küçükken vefat etti. Sonra {k:zeyneb|Zeyneb} doğdu (Kâsım'dan büyük olduğu da söylenir). Sonra {k:rukiyye|Rukiyye}, {k:ummugulsum|Ümmü Gülsüm} ve {k:fatima|Fâtıma} doğdu.",
+ "Sonra oğlu {k:abdullahn|Abdullah} doğdu; peygamberlikten önce mi sonra mı doğduğunda ihtilaf vardır. Bu çocukların hepsi {k:hatice|Hz. Hatice}'dendir. Medine'de, hicretin sekizinci yılında cariyesi {k:mariye|Mâriye}'den {k:ibrahim|İbrahim} doğdu ve sütten kesilmeden vefat etti.",
+ "Fâtıma dışında bütün çocukları kendisinden önce vefat etti; Fâtıma ondan altı ay sonra vefat etti."
+ ],
+ hadis:[{t:"Hz. Peygamber vefat ettiği hastalığında Fâtıma'ya fısıldadı, ağladı; sonra ailesinden ona ilk kavuşacak kişinin kendisi olduğunu fısıldayınca güldü.",s:"Buhârî 78/68; Müslim 1759",d:"sahih"}],
+ fikih:[{t:"İbrahim'in cenaze namazının kılınıp kılınmadığında iki görüş vardır; çocuğun cenaze namazı kitabın Cilt 1'inde ayrıca işlenir (s. 489).",tur:"kitap",ref:"C1 s. 98; C1 s. 489"}],
+ ihtilaf:["Kızların sırası: her biri için “en büyüğü” diyen vardır; İbn Abbas'a göre Rukiyye en büyük, Ümmü Gülsüm en küçük.","Tayyib ve Tâhir: Müellife göre ayrı çocuklar değil, Abdullah'ın lakaplarıdır."]},
+
+{id:"hira",donem:"genclik",zaman:"Peygamberlikten önceki yıllar",yas:"~40'tan önce",baslik:"Hirâ'da halvet",ref:"C1 s. 75",
+ metin:["Allah ona halveti ve Rabbine ibadet etmeyi sevdirdi. {y:hira|Hirâ Mağarası}'nda halvete çekilir, orada pek çok geceler ibadet ederdi. Putlardan ve kavminin dininden nefret ettirildi; onun nazarında bunlardan daha iğrenç bir şey yoktu."],
+ hadis:[{t:"Hirâ'daki halvet ve ibadet.",s:"Buhârî 1/3; Müslim 160",d:"sahih"}]},
+
+{id:"vahiy",donem:"gizli",zaman:"Kırk yaşında, pazartesi",yas:"40",nyil:1,baslik:"Sadık rüya ve ilk vahiy",ref:"C1 s. 75–76, 81–82; C3 s. 37",
+ metin:[
+ "Tam kırk yaşına ulaşınca, kemâl yaşında, peygamber olarak gönderildi. Görevlendirildiği günün pazartesi olduğunda ihtilaf yoktur. Peygamberliği önce sadık rüya ile başladı: gördüğü her rüya sabah aydınlığı gibi çıkardı. Bu dönemin altı ay olduğu söylenir.",
+ "Sonra {y:hira|Hirâ}'da melek geldi. İlk inen âyetler, {k:aise|Hz. Âişe} ve çoğunluğun görüşüne göre Alak sûresinin başıdır. Câbir ise Müddessir'in ilk âyetleri olduğunu söyler. Müellif Âişe'nin görüşünü dört sebeple tercih eder.",
+ "Korku içinde evine dönünce {k:hatice|Hatice}'ye “Kendimden korktum” dedi. Hatice: “Müjde sana! Vallahi Allah seni asla utandırmaz.” {k:varaka|Varaka b. Nevfel} de gelenin Musa'ya gelen Cebrail olduğunu söyledi."
+ ],
+ hadis:[
+ {t:"Hatice: “Müjde sana! Vallahi Allah hiçbir vakit seni utandırmaz.”",s:"Buhârî 1/3; Müslim 160",d:"sahih"},
+ {t:"Varaka: “Keşke genç olsaydım da kavmin seni çıkardığında sağ kalsaydım!” — “Beni çıkaracaklar mı?” — “Evet. Senin getirdiğin gibisini getirip de kendisine düşmanlık edilmeyen hiç kimse yoktur.”",s:"Buhârî 1/3",d:"sahih"}
+ ],
+ fikih:[
+ {t:"Usûl dersi: Câbir'in “İlk inen Müddessir'dir” sözü onun kendi görüşüdür; Âişe ise olayı Hz. Peygamber'den doğrudan aktarır. Müellif: “Onun görüşü değil, rivayeti hüccettir.”",tur:"kitap",ref:"C1 s. 81–82"},
+ {t:"Sıralama dersi: Okuma emri uyarma emrinden önce gelir; Hz. Peygamber önce okumakla, sonra okuduğuyla uyarmakla emrolundu.",tur:"kitap",ref:"C1 s. 81"},
+ {t:"Hatice'nin “Allah seni utandırmaz” derken Hz. Peygamber'in güzel huylarını delil getirmesi, müellife göre bir istidlaldir: Salih ameller ve yüce huylar Allah'ın lütfuna münasip düşer, rezil olmaya değil.",tur:"kitap",ref:"C3 s. 37–38"}
+ ],
+ ihtilaf:["Peygamberlik ayı: Rebiulevvel 8 (çoğunluk), Ramazan veya Recep.","İlk inen: Alak (Âişe, tercih edilen) veya Müddessir (Câbir).","Rüya dönemi: altı ay olduğu söylenir; bu yüzden rüya peygamberliğin kırk altıda biri sayılır."]},
+
+{id:"vahiysekil",donem:"gizli",zaman:"Peygamberlik süresince (23 yıl)",yas:"40–63",nyil:1,konu:true,baslik:"Vahyin geliş şekilleri",ref:"C1 s. 76–78",
+ kron:"Bu kart bir olay değil, bütün peygamberlik dönemini kapsayan bir konudur; ilk vahyin hemen arkasına konuldu.",
+ metin:[
+ "Müellif vahyin yedi mertebesini sayar: (1) sadık rüya, (2) meleğin görünmeden kalbe üflemesi, (3) meleğin insan suretinde gelmesi (bu mertebede sahabe de meleği görürdü), (4) zil sesi gibi gelmesi; en ağırı budur, (5) meleği asıl suretinde görmesi; bu iki kez olmuştur, (6) Mi'rac gecesi göklerin üstünde vahiy, (7) melek aracılığı olmadan Allah'ın konuşması.",
+ "Bazıları sekizinci bir mertebe olarak perdesiz konuşmayı ekler; bu, Hz. Peygamber'in Rabbini gördüğünü söyleyenlere göredir."
+ ],
+ hadis:[
+ {t:"Hâris b. Hişâm: “Vahiy sana nasıl gelir?” Hz. Peygamber: “Bazen zil sesi şeklinde gelir, bu bana en ağır gelenidir… Kimi zaman melek bana bir adam suretinde görünür.” Âişe: Çok soğuk bir günde vahiy gelirken alnından ter boşandığını gördüm.",s:"Buhârî 1/2; Müslim 2333",d:"sahih"},
+ {t:"“Ruhu'l-Kudüs, hiç kimsenin rızkını tamamlamadan ölmeyeceğini zihnime üfledi. Allah'tan sakının ve rızık talebinde güzel davranın.”",s:"Şahitleriyle sahih (Hâkim, İbn Mâce 2144, İbn Hibbân)",d:"sahih"},
+ {t:"Vahiy gelirken uyluğu Zeyd b. Sâbit'in uyluğu üzerindeydi; Zeyd neredeyse bacağının ezileceğini söyler.",s:"Buhârî, Tefsir Nisâ 65/18",d:"sahih"},
+ {t:"“Cebrail'i yaratıldığı suret üzere yalnız bu iki yerde gördüm.”",s:"Müslim 177",d:"sahih"}
+ ],
+ fikih:[{t:"Rızık hadisi, helal kazanç arayışında ölçülü olmayı ve rızkın gecikmesinin harama sevk etmemesi gerektiğini öğretir.",tur:"kitap",ref:"C1 s. 76"}]},
+
+{id:"ilkmuslumanlar",donem:"gizli",zaman:"Gizli davet, üç yıl",yas:"40–43",nyil:"1–3",baslik:"İlk müslümanlar",ref:"C3 s. 37–40; C1 s. 82",
+ metin:[
+ "Hz. Peygamber üç sene insanları gizlice davet etti. Davete ilk icabet eden {k:ebubekir|Hz. Ebû Bekir}'dir; onun davetiyle {k:osman|Osman b. Affân}, Talha b. Ubeydullah ve Sa'd b. Ebî Vakkâs müslüman oldu.",
+ "Kadınlardan {k:hatice|Hz. Hatice} erken davrandı. Hz. Peygamber'in bir kuraklık yılında amcasından alıp yanında büyüttüğü {k:ali|Hz. Ali} sekiz yaşında müslüman oldu. {k:zeyd|Zeyd b. Hârise} de erken müslüman olanlardandır. Keşiş {k:varaka|Varaka b. Nevfel} de müslüman olmuştur.",
+ "Müellif davetin aşamalarını şöyle sayar: peygamberlik, yakın akrabaları uyarma, kavmini uyarma, bütün Arapları uyarma ve davetin ulaştığı bütün cin ve insanları uyarma."
+ ],
+ hadis:[{t:"Varaka hakkında: “Varaka'ya sövmeyin; ben cennette ona ait bir ya da iki bahçe gördüm.”",s:"Hâkim 2/609; Buhârî ve Müslim şartına göre sahih (Zehebî muvafık)",d:"sahih"}],
+ fikih:[{t:"Davet önce yakınlardan başlar ve aşamalıdır; müellif beş aşamayı ayrı ayrı sayar.",tur:"kitap",ref:"C1 s. 82"}],
+ ihtilaf:["İlk müslüman: Ebû Bekir (müellif). Zührî, Zeyd'den önce müslüman olanı bilmediğini söyler.","Ali'nin yaşı: 8; daha büyük olduğu da söylenir."]},
+
+{id:"acikdavet",donem:"acik",zaman:"Dördüncü yıl",yas:"43",nyil:4,baslik:"Açık davet ve Kureyş'in düşmanlığı",ref:"C1 s. 82; C3 s. 29–35, 41, 67",
+ metin:[
+ "“Emrolunduğun şeyi açıkça ortaya koy ve müşriklerden yüz çevir” (Hicr 15/94) âyeti inince davetini herkese ilan etti. Küçük-büyük, hür-köle, erkek-kadın herkesi Allah'a çağırdı.",
+ "İnsanlar birbiri ardından dine girdi; Kureyş önce karşı çıkmadı. Ne zaman ki Hz. Peygamber onların tanrılarının fayda ve zarar vermediğini söylemeye başladı, o zaman düşmanlığa başladılar. Allah peygamberini amcası {k:ebutalib|Ebû Tâlib} sayesinde korudu.",
+ "Müellif bu bölümde Ankebût 29/1–10'u tefsir eder: İman eden mutlaka sınanır. İmam Şâfiî'ye “Kişi için yolunda kararlı kılınması mı, denenmesi mi daha iyidir?” diye sorulunca “Denenmeden yolunda kararlı kılınmaz” demiştir."
+ ],
+ hadis:[{t:"Âişe'nin Muâviye'ye mektubu: “İnsanları kızdırarak Allah'ın hoşnutluğunu arayana Allah yeter; Allah'ı kızdırarak insanları hoşnut etmeye çalışanı Allah insanlara bırakır.”",s:"Tirmizî 2416; İbn Hibbân: senedi sahih",d:"sahih"}],
+ fikih:[
+ {t:"Hz. Peygamber'in putları “sövmesi” kötü söz değil; onları Kur'an'ın nitelediği gibi aciz varlıklar olarak tanıtmasıdır (mütercim notu).",tur:"kitap",ref:"C3 s. 30 dipnot 3"},
+ {t:"Müellife göre Ebû Tâlib'in kavminin dini üzere kalması bir hikmettir: Bu sayede Kureyş içinde sözü geçen bir koruyucu olarak kalabilmiştir.",tur:"kitap",ref:"C3 s. 41"},
+ {t:"Zalim bir topluluk içindeki dindarın tavrı: Haramlarına ortak olmamak ve zulümlerine sabretmek; sonunda iyi akıbet onundur.",tur:"kitap",ref:"C3 s. 32–33"}
+ ]},
+
+{id:"iskence",donem:"acik",zaman:"Açık davetten sonra",yas:"43–45",nyil:"4–5",baslik:"Himayesiz müslümanlara işkence",ref:"C3 s. 41–42",
+ metin:[
+ "Aşireti olan sahabiler aşireti ile korundu; himayesizler işkenceye uğradı. {k:ammar|Ammâr b. Yâsir}, annesi {k:sumeyye|Sümeyye} ve babası {k:yasir|Yâsir} işkence gördü; {k:ebucehil|Ebû Cehil} Sümeyye'yi mızrakla öldürdü.",
+ "{k:bilal|Bilâl} en çetin işkenceler altında “Ahad, ahad” derdi. İşkence şiddetlenince bazıları aklını yitirecek hale geldi, kendilerine söyletileni söyler oldu.",
+ "{k:ebubekir|Ebû Bekir} işkence gören köleleri satın alıp azat ederdi: Bilâl, {k:amirfuheyre|Âmir b. Füheyre}, Ümmü Ubeys, Zinnîre, Nehdiye ve kızı, Adiyoğullarının bir cariyesi. Bu cariyeye, henüz müslüman olmamış {k:omer|Ömer} işkence ederdi. Babası “Bari güçlü olanları azat et de seni korusunlar” deyince Ebû Bekir “Ben istediğimi yaparım” dedi."
+ ],
+ hadis:[
+ {t:"“Sabır, ey Yâsir ailesi! Buluşacağınız yer cennettir.”",s:"İbn İshak (İbn Hişâm); Taberânî, Evsat: râvileri sika",d:"hasen"},
+ {t:"Varaka'nın Bilâl'in yanından geçerken “Evet vallahi birdir” demesi.",s:"Zübeyr b. Bekkâr; mürsel, senedde zayıf râvi",d:"zayif"}
+ ],
+ fikih:[
+ {t:"Köle azat etmenin fazileti ve zayıfları korumak için mal harcamak: Ebû Bekir'in tutumu.",tur:"kitap",ref:"C3 s. 42"},
+ {t:"İşkence altında küfür sözü söyleyenlerin (ikrah) hükmü bu bölümde ele alınmaz.",tur:"cikarim"}
+ ]},
+
+{id:"habes1",donem:"acik",zaman:"Beşinci yıl, Recep ayı",yas:"44",nyil:5,baslik:"Habeşistan'a birinci hicret ve dönüş",ref:"C1 s. 92; C3 s. 42–47",
+ metin:[
+ "İşkence artınca Hz. Peygamber “Orada bir hükümdar vardır, yanında kimseye zulmedilmez” diyerek {y:habesistan|Habeşistan}'a hicrete izin verdi. Kafile 12 erkek, 4 kadındı; ilk çıkan hanımı {k:rukiyye|Rukiyye} ile {k:osman|Hz. Osman}'dı. Aralarında {k:zubeyr|Zübeyr}, {k:musab|Mus'ab b. Umeyr}, {k:ebuseleme|Ebû Seleme} ile {k:ummuseleme|Ümmü Seleme} ve {k:ibnmesud|İbn Mes'ûd} vardı.",
+ "Mekke'den gizlice çıktılar, sahilde iki tüccar gemisi buldular. Kureyş peşlerinden denize kadar geldi ama yetişemedi.",
+ "Kureyş'in müslüman olduğu haberi gelince döndüler; haber yalandı. Mekke'ye yaklaşınca durumun daha şiddetli olduğunu öğrendiler; bir kısmı geri döndü, bir kısmı eman ile ya da gizlice şehre girdi. İbn Mes'ûd da girenlerdendi."
+ ],
+ hadis:[{t:"İbn Mes'ûd: Habeşistan'dan döndüğümde namazdaki Hz. Peygamber'e selam verdim, almadı. Namazı bitirince: “Allah dilediği yeni bir emir gönderir; namazda konuşmamanız da onun yeni emirlerindendir” buyurdu.",s:"Ebû Dâvûd 924 (hasen); Buhârî 21/2; Müslim 538",d:"sahih"}],
+ fikih:[
+ {t:"Namazda konuşmanın yasaklanması: Müellif, İbn Mes'ûd hadisi ile Medine'de inen Bakara 2/238'e dair Zeyd b. Erkam hadisini uzlaştırır. Tercihi: İbn Mes'ûd hicretten sonra, Bedir'den önce Medine'ye gelmiştir; dolayısıyla yasak Medine'dedir. Bu, namazda hicretten sonra olan değişikliklere (iki rekâtın dörde çıkması, cemaatin vacipliği) uygundur.",tur:"kitap",ref:"C3 s. 43–47"},
+ {t:"Zulüm altındaki müslümanın, dinini yaşayabileceği adil bir yönetimin ülkesine göç etmesi meşrudur; Hz. Peygamber izni hükümdarın adaletine dayandırdı.",tur:"cikarim"}
+ ],
+ ihtilaf:["İbn Mes'ûd'un dönüşü: İbn İshak Mekke'de kalıp Bedir'e katıldığını; İbn Sa'd bir süre sonra Habeşistan'a döndüğünü söyler. Müellif İbn Sa'd'ı tercih eder; namaz meselesindeki uzlaştırma da buna dayanır."]},
+
+{id:"habes2",donem:"acik",zaman:"Birinci hicretten sonra",yas:"44–45",nyil:"5–6",baslik:"İkinci hicret ve Necâşî'nin huzurunda Ca'fer",ref:"C1 s. 92–93; C3 s. 45–48",
+ kron:"İkinci hicretin kesin yılı kitapta yok. Habeşistan'da kalanların dönüşü hicretin 7. yılında, Hayber sırasındadır; o kısım burada konunun bütünlüğü için anılır.",
+ metin:[
+ "Kureyş'in işkencesi artınca Hz. Peygamber ikinci kez izin verdi; 83 erkek ve 18–19 kadın çıktı. Kureyş {k:amras|Amr b. Âs} ve {k:abdullahrabia|Abdullah b. Ebû Rebîa}'yı hediyelerle {k:necasi|Necâşî}'ye gönderdi; patrikleri araya soktular, “Bunlar İsa'nın Allah'ın kulu olduğunu söylüyor” diye jurnal ettiler.",
+ "Muhacirlerin lideri {k:cafer|Ca'fer b. Ebû Tâlib}, huzura girmek için “Allah'ın cemaati izin istiyor” dedi. Necâşî İsa hakkında ne dediklerini sordu; Ca'fer Meryem sûresinin başını okudu. Necâşî yerden bir çöp aldı: “İsa ne buna ne de bu çöpe bir ilave yapmıştır.” Muhacirlere “Siz ülkemde güvendesiniz” dedi, elçilere “Bana bir dağ altın verseniz bunları teslim etmem” diyerek hediyeleri iade etti.",
+ "Kalanlar hicretin 7. yılında, Hayber sırasında gemiyle döndü. {k:esmaumeys|Esmâ bint Umeys} ile Hz. Ömer arasında geçen konuşmada Hz. Peygamber “Siz gemi halkı iki hicret yaptınız” buyurdu."
+ ],
+ hadis:[
+ {t:"Necâşî ve Ca'fer kıssası.",s:"Ahmed, Müsned 1/202; İbn İshak semâ'ı açıkça söylemiş",d:"sahih"},
+ {t:"“Siz gemi halkı iki hicret yaptınız.”",s:"Buhârî 64/36",d:"sahih"},
+ {t:"Necâşî'nin vefatında: “Bugün Allah'ın salih bir kulu Ashame öldü” buyurup gıyabında cenaze namazı kıldı.",s:"Buhârî 63/38; Müslim 952",d:"sahih"}
+ ],
+ fikih:[
+ {t:"Gıyabî cenaze namazı: Hz. Peygamber Necâşî için gıyabî cenaze namazı kıldı. Kitabın Cilt 1'inde “Gıyabî cenaze namazı” ayrıca işlenir (s. 494).",tur:"kitap",ref:"C3 s. 46 dipnot 4"},
+ {t:"Vekâletle nikâh ve mehir: Necâşî, {k:ummuhabibe|Ümmü Habîbe}'yi Hz. Peygamber adına nikâhladı ve mehri verdi; velisi Hâlid b. Saîd b. Âs idi. Mehir: Vâkıdî'ye göre 400 dinar (zayıf); Ebû Dâvûd ve Nesâî'ye göre 4000 dirhem (sahih). (Bu nikâh hicretten sonradır.)",tur:"kitap",ref:"C3 s. 46 dipnot 5"}
+ ],
+ ihtilaf:["İkinci hicrette Ammâr'ın bulunması şüphelidir (İbn İshak).","Ebû Mûsâ el-Eş'arî Mekke'den değil Yemen'den Habeşistan'a gitmiştir."]},
+
+{id:"boykot",donem:"boykot",zaman:"Yedinci yıl, Muharrem hilâli",yas:"46",nyil:7,baslik:"Hamza'nın müslümanlığı ve boykot anlaşması",ref:"C3 s. 49; C1 s. 93",
+ metin:[
+ "{k:hamza|Hz. Hamza} ve birçok kişi müslüman olup İslâm yayılınca Kureyş, Hz. Peygamber'i teslim edene kadar Hâşimoğulları, Abdülmuttaliboğulları ve Abdimenâfoğulları ile alışveriş yapmamak, kız alıp vermemek, konuşmamak ve oturmamak üzere anlaşıp bunu bir sahifeye yazdı ve {y:harem|Kâbe}'ye astı. Kâtibi, doğru görüşe göre Bağîz b. Âmir'dir; Hz. Peygamber'in bedduasıyla eli çolak oldu.",
+ "Ebû Leheb dışında Hâşimoğulları ve Muttaliboğullarının mü'mini ve kâfiri birlikte, İslâm'ın yedinci yılında Muharrem hilâlinin doğduğu gece {y:sib|Ebû Tâlib Şi'bi}'ne kapandı. {k:ebuleheb|Ebû Leheb} Kureyş'i destekledi."
+ ],
+ fikih:[{t:"Akrabalık (aşiret) dayanışması, inanç farkına rağmen Hz. Peygamber'in korunmasında bir vasıta olmuştur: Hâşimoğullarının kâfirleri de mü'minlerle birlikte kuşatmaya katlandı.",tur:"cikarim"}],
+ ihtilaf:["Sahifenin kâtibi: Mansûr b. İkrime, Nadr b. Hâris veya Bağîz b. Âmir (müellifin tercihi)."]},
+
+{id:"sib",donem:"boykot",zaman:"Yedinci–onuncu yıl",yas:"46–49",nyil:"7–10",baslik:"Şi'b'deki kuşatma ve sahifenin yırtılması",ref:"C3 s. 49–50; C1 s. 93",
+ metin:[
+ "Üç yıl kadar yiyecek yolları kesik, kuşatma altında kaldılar; mahallenin ötesinden çocukların ağlama sesleri duyuluyordu. {k:ebutalib|Ebû Tâlib} meşhur Lâmiye kasidesini orada söyledi. Bu sırada {k:ibnabbas|Abdullah b. Abbas} doğdu.",
+ "{k:hisam|Hişâm b. Amr}, {k:mutim|Mut'im b. Adiy} ve bir grup Kureyşli sahifeyi yırtmaya çalıştı. Allah Peygamberine, sahifedeki haksızlık ve akrabalığı kesme sözlerinin bir kurt tarafından yendiğini, yalnız Allah'ın adının kaldığını bildirdi. Ebû Tâlib bunu Kureyş'e söyledi; iş dediği gibi çıktı ve kuşatma kalktı. İbn Abdilber'e göre boykot peygamberliğin onuncu yılında kaldırıldı."
+ ],
+ hadis:[{t:"Boykot ve sahife olayı.",s:"İbn Hişâm 1/350; İbn Kesir, es-Sîre 2/43 (mütercim)",d:"hasen"}],
+ ihtilaf:["Kuşatma süresi: 3 yıl; bir görüşe göre 2.","Kuşatmadan çıktığında yaşı: 49 veya 48 (C1)."]},
+
+{id:"vefatlar",donem:"taif",zaman:"Onuncu yıl (hicretten üç yıl önce)",yas:"49–50",nyil:10,baslik:"Ebû Tâlib ve Hz. Hatice'nin vefatı",ref:"C1 s. 93, 101; C3 s. 50",
+ metin:[
+ "Kuşatma kalktıktan altı ay sonra (C1'e göre birkaç ay sonra) {k:ebutalib|Ebû Tâlib} 87 yaşında vefat etti; ondan üç gün sonra da {k:hatice|Hz. Hatice} vefat etti. Kitapta başka tarihler de verildiği belirtilir. Hatice hicretten üç sene önce vefat etmiştir.",
+ "Bu iki vefatla kavminin sefihlerinin Hz. Peygamber'e eziyeti şiddetlendi; daha önce yapamadıklarını yapmaya cüret ettiler."
+ ],
+ fikih:[{t:"Hatice'nin hayatta olduğu sürece Hz. Peygamber'in başka biriyle evlenmemesi, müellifin onun faziletleri arasında saydığı bir husustur.",tur:"kitap",ref:"C1 s. 101"}],
+ ihtilaf:["Ebû Tâlib ile Hatice'nin vefatı arası: C3'e göre 3 gün; C1 “kısa bir süre sonra” der."]},
+
+{id:"sevde",donem:"taif",zaman:"Hatice'nin vefatından günler sonra",yas:"50",nyil:10,baslik:"Sevde ile evlilik, Âişe ile nikâh",ref:"C1 s. 101–102",
+ kron:"Kitap evlilikleri “Hanımları” başlığı altında topluca anlatır. Sevde'nin Hatice'den günler sonra alındığı söylenir; Âişe ile nikâh hicretten önce, zifaf ise hicretin 1. yılı Şevval'dedir.",
+ metin:[
+ "Hatice'nin vefatından günler sonra Kureyşli Zem'a'nın kızı {k:sevde|Sevde} ile evlendi. Geceleme hakkını Âişe'ye bağışlayan odur.",
+ "Sonra {k:ebubekir|Ebû Bekir}'in kızı {k:aise|Âişe} ile Şevval ayında nikâhlandı; Âişe altı yaşındaydı. Hicretin birinci yılı Şevval ayında dokuz yaşına bastığında zifaf oldu. Hz. Peygamber'in evlendiği tek bâkire odur; ümmetin kadınlarının en fakihi ve en âlimidir."
+ ],
+ hadis:[{t:"“Bana rüyamda iki kere gösterildin: Bir adam seni bir ipek kumaş içinde taşıyor ve ‘Bu senin hanımın’ diyor. Bu Allah'tansa gerçekleştirir, dedim.”",s:"Buhârî 91/20; Müslim 2438",d:"sahih"}],
+ fikih:[
+ {t:"Bir eşin kendi geceleme nöbetini başka bir eşe bağışlayabilmesi: Sevde, sırasını Âişe'ye bağışladı. Geceleme nöbetinin hükümleri kitabın Cilt 5'inde işlenir.",tur:"kitap",ref:"C1 s. 101; C5 içindekiler"},
+ {t:"Ümmet, Âişe'ye zina iftirasında bulunanın kâfir olacağında icma etmiştir (müellif).",tur:"kitap",ref:"C1 s. 102"}
+ ],
+ ihtilaf:["Âişe'nin nikâh yaşı: müellif altı der; mütercimin aktardığı Buhârî ve Müslim rivayetinde yedi geçer."]},
+
+{id:"taif",donem:"taif",zaman:"Onuncu yıl, vefatlardan sonra",yas:"50",nyil:10,baslik:"Tâif'e gidiş",ref:"C1 s. 93; C3 s. 51",
+ metin:[
+ "Ebû Tâlib ve Hatice'nin vefatından sonra eziyet şiddetlenince Hz. Peygamber, yanında {k:zeyd|Zeyd b. Hârise} ile, kendisini barındırırlar ve kavmine karşı korurlar ümidiyle {y:taif|Tâif}'e gitti.",
+ "On gün kaldı, eşraftan görüşmediği kimse kalmadı. “Şehrimizden çık!” dediler, ayak takımını kışkırttılar; yolun iki kenarında dizilip onu taşladılar, ayakları kana bulandı. Zeyd vücudunu siper etti, başından yaralandı."
+ ],
+ hadis:[{t:"Tâif kıssası.",s:"İbn Hişâm (İbn İshak – Muhammed b. Ka'b); râvileri sika fakat mürsel",d:"zayif"}]},
+
+{id:"taifdonus",donem:"taif",zaman:"Tâif dönüşü",yas:"50",nyil:10,baslik:"Dağlar meleği, Addâs ve Mut'im'in himayesi",ref:"C1 s. 93–94; C3 s. 52–54",
+ kron:"Kitap, cinlerin Kur'an dinlemesini bu dönüş yoluna yerleştirir. Mütercim, Buhârî ve Müslim'e dayanarak bunun Tâif'ten iki yıl önce olduğunu belirtir; aşağıdaki ihtilafa bakınız.",
+ metin:[
+ "Mahzun bir halde döndü ve meşhur Tâif duasını yaptı. {y:karn|Karnü's-Seâlib}'de dağlar meleği geldi ve dilerse {y:iki_dag|iki dağı} Mekke halkının üzerine kapatmayı teklif etti. Hz. Peygamber kabul etmedi. Yolda Hristiyan {k:addas|Addâs} ona inandı.",
+ "{y:nahle|Nahle}'de birkaç gün kaldı. Zeyd: “Seni çıkarmışlarken Mekke'ye nasıl gireceksin?” Hz. Peygamber: “Ey Zeyd! Allah ummadığın yerden bir kapı açar; Allah dininin yardımcısıdır.”",
+ "Huzâalı bir adamı {k:mutim|Mut'im b. Adiy}'e gönderip himayesini istedi. Mut'im oğullarına silah kuşandırdı ve “Muhammed'i himayeme aldım” diye ilan etti. Hz. Peygamber {y:harem|Mescid-i Harâm}'a vardı, Rükn'ü selamladı, iki rekât kılıp evine döndü."
+ ],
+ hadis:[
+ {t:"Dağlar meleği: “İstersen onların başına iki tepeyi geçireyim.” Hz. Peygamber: “Hayır. Allah'ın onların sulblerinden yalnız O'na ibadet edecek kimseler çıkarmasını umarım.”",s:"Buhârî 59/6; Müslim 1795",d:"sahih"},
+ {t:"Tâif duası: “Allah'ım! Güçsüz ve çaresiz kaldığımı, halk nazarında hor görüldüğümü yalnız Sana arz ediyorum…”",s:"Taberânî (Abdullah b. Ca'fer'den); Heysemî: İbn İshak tedlisçi",d:"zayif"},
+ {t:"Mut'im'in himayesi.",s:"İbn Kesir, es-Sîre 2/153–154",d:"hasen"}
+ ],
+ fikih:[
+ {t:"Davetçinin merhameti: Hz. Peygamber kendisine zulmedenlerin helakini değil, nesillerinden iman edenler çıkmasını istedi.",tur:"kitap",ref:"C3 s. 52"},
+ {t:"Müslüman olmayan birinin himayesine (civâr) girerek Mekke'ye dönmek. Bunun “müşrikin emanına girmenin caizliği” yönündeki fıkhî sonucu bu bölümde açıkça ifade edilmez.",tur:"cikarim"}
+ ],
+ ihtilaf:["Cinlerin Kur'an dinlemesi: Müellif İbn İshak'a uyarak Tâif dönüşüne yerleştirir. Mütercim: Buhârî ve Müslim'deki İbn Abbas rivayetine göre bu olay Tâif'ten iki yıl önce, Ukâz yolunda sabah namazında olmuştur (İbn Kesir de uyarır). Kronolojide cinlerin dinlemesi bu yüzden kesin değildir."]},
+
+{id:"arz",donem:"medine",zaman:"Her hac mevsiminde (Mekke'deki on yıl)",yas:"40–53",nyil:"1–13",baslik:"Kabilelere kendini arz etmesi",ref:"C1 s. 95; C3 s. 67–68, 70",
+ kron:"Bu arz bütün Mekke yıllarını kapsar; kitap onu Tâif'ten sonra, Medinelilerle buluşmanın hemen öncesinde anlatır.",
+ metin:[
+ "Hz. Peygamber her hac mevsiminde hacıların konak yerlerine ve {y:panayir|Ukâz, Mecenne ve Zülmecâz} panayırlarına gider, Rabbinin tebliğini ulaştırabilmesi için kendisini korumalarını ister, karşılığında cennet vaat ederdi. Âmir b. Sa'saa, Fezâre, Gassân, Kinde, Kelb, Hanife ve başka kabileler kabul etmedi.",
+ "{k:ebuleheb|Ebû Leheb} peşinden “Ona kulak asmayın, o dinini bırakmış bir yalancıdır” derdi. Kabileler de “Ailen seni daha iyi tanır” diye karşılık verirdi.",
+ "Evs ve Hazrec, Medine Yahudilerinden bir peygamberin geleceğini duymuşlardı. Evs'ten Süveyd b. Sâmit ve İyâs b. Muâz ile karşılaşması da bu yıllardadır."
+ ],
+ hadis:[{t:"Rabîa b. Abbâd: Zülmecâz'da Hz. Peygamber'i “Allah'tan başka ilah yoktur deyin, kurtulun” derken gördüm; arkasında biri “O dönek ve yalancıdır” diyordu. Sordum: amcası Ebû Leheb dediler.",s:"Ahmed 4/341; senedi hasen",d:"hasen"}],
+ fikih:[{t:"Davet için himaye (nusret) talebi: Hz. Peygamber tebliğin güvenle yapılabilmesi için bir topluluğun korumasını aradı.",tur:"kitap",ref:"C3 s. 67, 70"}]},
+
+{id:"alti",donem:"medine",zaman:"Hac mevsimi (hicretten üç yıl önce, hesapla)",yas:"~51",nyil:11,baslik:"Akabe'de altı Medineli",ref:"C1 s. 95; C3 s. 69",
+ kron:"Kitap yılı açıkça vermez; “ertesi yıl” ve “ertesi yıl” diye ilerleyip hicret yılında biter. Buradan geriye sayılarak peygamberliğin 11. yılına yerleştirildi.",
+ metin:[
+ "Hac mevsiminde {y:akabe|Mina'daki Akabe}'de başlarını tıraş eden Hazrec'ten altı kişilik bir gruba yaklaştı: {k:esad|Ebû Ümâme Es'ad b. Zürâre}, Avf b. Hâris, Râfi' b. Mâlik, Kutbe b. Âmir, Ukbe b. Âmir ve Câbir b. Abdullah b. Riâb. Onları davet etti, Kur'an okudu; müslüman oldular.",
+ "Medine'ye dönüp kavimlerini davet ettiler; İslâm yayıldı, Hz. Peygamber'in adı anılmayan Ensâr evi kalmadı. Medine'de içinde ilk Kur'an okunan mescid Zürayk oğulları mescididir."
+ ],
+ hadis:[{t:"Altı kişinin müslüman oluşu.",s:"İbn Hişâm 1/428–429; senedi hasen",d:"hasen"}],
+ ihtilaf:["Kişi sayısı: altı; bir görüşe göre sekiz."]},
+
+{id:"mirac",donem:"medine",zaman:"Hicretten bir yıl (veya bir yıl iki ay) önce",yas:"~52",nyil:12,baslik:"İsrâ ve Mi'rac, beş vakit namaz",ref:"C1 s. 94–95; C3 s. 55–63",
+ kron:"Kitap İsrâ'yı Tâif'ten hemen sonra anlatır; ama tarihini hicretten bir yıl ya da bir yıl iki ay önce verir. Bu yüzden Akabe'deki altı kişiden sonra, birinci Akabe biatı ile aynı döneme konuldu. Birinci Akabe'den önce mi sonra mı olduğu kitapta belli değildir.",
+ metin:[
+ "Doğru görüşe göre bedeniyle, Burak üzerinde, Cebrail eşliğinde {y:harem|Mescid-i Harâm}'dan {y:aksa|Beyt-i Makdis}'e götürüldü ve orada peygamberlere imam oldu. Sonra semaya yükseltildi: 1. semada Âdem, 2.'de Yahya ve İsa, 3.'de Yusuf, 4.'de İdris, 5.'de Harun, 6.'da Musa, 7.'de İbrahim ile karşılaştı. Sonra {y:sidre|Sidretü'l-Müntehâ}'ya ve Beytü'l-Ma'mûr'a çıkarıldı.",
+ "Allah elli vakit namaz farz kıldı. Musa'nın tavsiyesiyle Hz. Peygamber Rabbine dönüp hafifletilmesini istedi; namaz beş vakte indi. “Rabbimden utandım; ama razıyım ve teslimim” dedi. Bir münadi: “Farzımı yürürlüğe koydum ve kullarımdan hafiflettim.”",
+ "Sabah kavmine anlatınca yalanladılar ve Beyt-i Makdis'i tarif etmesini istediler; Allah perdeyi kaldırdı, Hz. Peygamber ona bakarak anlattı. Yolda gördüğü kervanın ne zaman geleceğini de haber verdi ve dediği gibi çıktı."
+ ],
+ hadis:[
+ {t:"Peygamberlere imamlık: “Namaz vakti girmişti, onlara imam olup namaz kıldırdım.”",s:"Müslim 172",d:"sahih"},
+ {t:"Göklerdeki karşılaşmalar ve 50'den 5'e.",s:"Buhârî 59/6; Müslim 164",d:"sahih"},
+ {t:"Ebû Zer: “Rabbini gördün mü?” — “O bir nurdur, onu nasıl göreyim!” / “Bir nur gördüm.”",s:"Müslim 178",d:"sahih"},
+ {t:"Beyt-i Makdis'i tarifi.",s:"Buhârî 63/41; Müslim 170",d:"sahih"}
+ ],
+ fikih:[
+ {t:"Beş vakit namaz İsrâ gecesinde farz kılındı; âlimler bunda icma etmiştir (bu yüzden Şerîk'in “vahiyden önce” ifadesi hatadır).",tur:"kitap",ref:"C1 s. 94 dipnot 45"},
+ {t:"Hadis tenkidi dersi: Buhârî'de geçen Şerîk b. Abdullah rivayetinde on noktada hata olduğu tespit edilmiştir (İbn Hacer). Müslim bu rivayeti tam kaydetmemiştir.",tur:"kitap",ref:"C3 s. 63 ve dipnot 18"},
+ {t:"Usûl dersi: Rivayetler arasında farklılık görünce olayın sayısını çoğaltmak (İsrâ iki-üç kez oldu demek) “zâhirîlerin zayıflarının metodu”dur; doğrusu İsrâ'nın vahiyden sonra Mekke'de bir kez olmasıdır.",tur:"kitap",ref:"C3 s. 62"}
+ ],
+ ihtilaf:["Rabbini gördü mü: İbn Abbas'tan “gördü” ve “kalbiyle gördü”; Âişe ve İbn Mes'ûd inkâr eder. Dârimî sahabenin görmediğinde ittifakını nakleder.","Ruhla mı bedenle mi: Müellife göre bedenle.","Tarih: Zührî'ye göre hicretten 1 yıl önce; İbn Abdilber'e göre 1 yıl 2 ay önce."]},
+
+{id:"akabe1",donem:"medine",zaman:"Ertesi yılın hac mevsimi",yas:"~52",nyil:12,baslik:"Birinci Akabe biatı ve Mus'ab'ın Medine'ye gönderilmesi",ref:"C1 s. 95; C3 s. 69–72",
+ metin:[
+ "Ertesi yıl, ilk altı kişiden beşiyle birlikte 12 Medineli geldi ve Akabe'de biat etti; ertesi yıl tekrar buluşmak üzere sözleştiler.",
+ "Hz. Peygamber onlarla Kur'an öğretmek ve davet için {k:musab|Mus'ab b. Umeyr} ile İbn Ümmü Mektûm'u gönderdi. İkisi {k:esad|Es'ad b. Zürâre}'ye konuk oldu; Mus'ab Medineli müslümanlara imamlık yaptı ve sayıları kırka ulaşınca onlara cuma kıldırdı.",
+ "Onların aracılığıyla Üseyd b. Hudayr ve Sa'd b. Muâz müslüman oldu; ikisinin müslüman olmasıyla Usayrim dışında Abdüleşheloğullarının tamamı İslâm'a girdi."
+ ],
+ hadis:[
+ {t:"Ka'b b. Mâlik: Medine'de ilk cumayı bize Es'ad b. Zürâre kıldırdı; kırk kişiydik.",s:"Ebû Dâvûd 1069; senedi hasen",d:"hasen"},
+ {t:"Usayrim (Amr b. Sâbit) Uhud günü müslüman oldu ve tek secde etmeden şehid düştü: “Az amel işledi, çok sevap kazandı.”",s:"Buhârî 56/13; Müslim 1899",d:"sahih"}
+ ],
+ fikih:[
+ {t:"Cuma ve kırk kişi şartı: Bu sayı bir rastlantıdır; hadiste cumanın sıhhati için 40 kişinin şart olduğuna ya da daha az olunca geçersiz olduğuna delil yoktur (mütercim).",tur:"kitap",ref:"C3 s. 71 dipnot 4"},
+ {t:"Hicretten önce, Medine'de cuma kılınmıştır; Hz. Peygamber'in kendi kıldırdığı ilk cuma ise hicret yolundadır (bkz. Kubâ kartı).",tur:"kitap",ref:"C3 s. 71, 89"}
+ ],
+ ihtilaf:["Medine'de ilk cumayı kıldıran: Mus'ab (C3 metni) veya Es'ad b. Zürâre (Ka'b b. Mâlik rivayeti)."]},
+
+{id:"akabe2",donem:"medine",zaman:"Hicret yılının hac mevsimi, gece",yas:"~53",nyil:13,baslik:"İkinci Akabe biatı ve on iki nakib",ref:"C3 s. 69–73; C1 s. 95",
+ metin:[
+ "Mus'ab Mekke'ye döndü. O sene {k:bera|Berâ b. Ma'rûr} başkanlığında müslüman ve müşrik birçok Medineli hacca geldi. Akabe gecesi, gecenin ilk üçte biri geçince 73 erkek ve 2 kadın gizlice geldi. Amcası {k:abbas|Abbas} henüz müslüman olmadığı halde biatı sağlamlaştırmak için hazır bulundu. İlk biat eden Berâ'dır.",
+ "{k:esad|Es'ad b. Zürâre} uyardı: “Bugün onu yurdundan çıkarmak bütün Araplardan ayrılmak demektir; buna katlanıyorsanız elini tutun.” Hepsi biat etti. Hz. Peygamber 9'u Hazrec, 3'ü Evs'ten 12 nakib seçti.",
+ "Biat edenler Mina'daki müşrikleri kılıçtan geçirmek için izin istedi; Hz. Peygamber izin vermedi. Sabah Kureyş haber aldı; {k:sadubade|Sa'd b. Ubâde}'yi yakalayıp dövdüler, {k:mutim|Mut'im b. Adiy} kurtardı."
+ ],
+ hadis:[{t:"Biatın maddeleri: “Neşeli ve neşesiz zamanlarınızda dinleyip itaat etmenize; darlıkta ve bollukta infak etmenize; iyiliği emredip kötülükten sakındırmanıza; Allah için söz söylemenize; yanınıza geldiğimde kendinizi, hanımlarınızı ve çocuklarınızı koruduğunuz şeylerden beni de korumanıza. Bunu yaparsanız size cennet var.”",s:"Ahmed 3/322 (Câbir); Hâkim sahih, Zehebî muvafık",d:"sahih"}],
+ fikih:[
+ {t:"Biat bir akittir ve karşılıklı şartlar içerir: itaat, infak, emr-i bi'l-ma'rûf ve koruma karşılığında cennet vaadi.",tur:"kitap",ref:"C3 s. 70"},
+ {t:"Savaş izni henüz yoktu: Hz. Peygamber müşriklere saldırma isteğine izin vermedi (cihad izni kitabın C3 s. 105'te işlenir).",tur:"kitap",ref:"C3 s. 72"}
+ ],
+ ihtilaf:["Evs'in üçüncü nakibi: Rifâa b. Abdülmünzir; yerine Ebu'l-Heysem b. Teyyihân diyenler de var."]},
+
+{id:"sahabehicret",donem:"hicret",zaman:"İkinci Akabe'den sonra",yas:"53",nyil:13,baslik:"Sahabenin Medine'ye hicreti",ref:"C1 s. 95; C3 s. 75, 92",
+ metin:[
+ "Hz. Peygamber sahabeye hicret izni verdi; bölük bölük yola çıktılar. İlk çıkan {k:ebuseleme|Ebû Seleme} oldu. Hanımı {k:ummuseleme|Ümmü Seleme} ondan bir yıl alıkonuldu, sonra oğluyla hicret etti.",
+ "Berâ'ya göre önce {k:musab|Mus'ab b. Umeyr} ve İbn Ümmü Mektûm, sonra Ammâr, {k:bilal|Bilâl} ve Sa'd, sonra {k:omer|Ömer} yirmi süvariyle hicret etti. Muhacirler Ensâr'ın evlerine konuk oldu.",
+ "Mekke'de Hz. Peygamber'in emriyle kalan {k:ebubekir|Ebû Bekir} ve {k:ali|Ali} ile müşriklerin zorla alıkoydukları dışında müslüman kalmadı."
+ ],
+ hadis:[{t:"Berâ: “Bize ilk gelenler Mus'ab b. Umeyr ve İbn Ümmü Mektûm'dur; insanlara Kur'an okuturlardı. Sonra Ammâr, Bilâl ve Sa'd geldi.”",s:"Buhârî 63/46",d:"sahih"}],
+ fikih:[{t:"Ümmü Seleme'ye, henüz müslüman olmayan Osman b. Ebû Talha yolculukta destek oldu; güvenilir bir gayrimüslimin yolculukta yardımı. Mahremsiz yolculuk hükmü bu bölümde ele alınmaz.",tur:"cikarim"}],
+ ihtilaf:["Medine'ye ilk hicret eden: Ebû Seleme veya Mus'ab b. Umeyr."]},
+
+{id:"nedve",donem:"hicret",zaman:"Hicret gecesi",yas:"53",nyil:13,baslik:"Dâru'n-Nedve kararı ve evden çıkış",ref:"C3 s. 76–77",
+ metin:[
+ "Kureyş, Medine'nin korunaklı bir yurt olduğunu bildiğinden telaşa kapılıp {y:nedve|Dâru'n-Nedve}'de toplandı. {k:ebucehil|Ebû Cehil} her kabileden güçlü bir gencin aynı anda vurmasını önerdi; böylece kanı bütün kabilelere dağılacaktı. Cebrail durumu haber verdi ve o gece yatağında yatmamasını bildirdi.",
+ "Hz. Peygamber öğle sıcağında başı örtülü olarak {k:ebubekir|Ebû Bekir}'e geldi: “Allah bana çıkma izni verdi.” Ebû Bekir yol arkadaşlığı istedi; “Evet” buyurdu. Ebû Bekir iki devesinden birini verince “Bedeliyle” dedi.",
+ "Gece {k:ali|Ali} yatağında yattı. Hz. Peygamber Yâsîn 36/9'u okuyarak, kapıda bekleşenlerin başına toprak saçıp aralarından çıktı ve Ebû Bekir'in evinin küçük kapısından yola koyuldular. Sabah sorulan Ali “Bir bilgim yok” dedi."
+ ],
+ hadis:[
+ {t:"“Allah bana çıkma izni verdi.” — Deve: “Bedeliyle.”",s:"Buhârî 63/45",d:"sahih"},
+ {t:"Dâru'n-Nedve toplantısı.",s:"İbn Hişâm 1/480–483; râvileri sika, İbn İshak'ın üstadı meçhul",d:"zayif"},
+ {t:"Ali'nin yatakta yatması.",s:"Ahmed 1/348 (İbn Abbas); İbn Kesir ve İbn Hacer hasen saymış",d:"hasen"}
+ ],
+ fikih:[{t:"Hz. Peygamber Ebû Bekir'in devesini hediye olarak değil bedeliyle aldı. Bunun sebebi bu bölümde açıklanmaz.",tur:"cikarim"}]},
+
+{id:"sevr",donem:"hicret",zaman:"Üç gece",yas:"53",nyil:13,baslik:"Sevr Mağarası",ref:"C1 s. 96; C3 s. 78–79, 81",
+ metin:[
+ "Hz. Peygamber ile Ebû Bekir {y:sevr|Sevr Mağarası}'na girdi; bir örümcek kapıya ağ ördü. Kureyş iz sürücülerle mağaranın kapısına kadar geldi. Ebû Bekir: “Biri ayağının dibine baksa bizi görür!” Hz. Peygamber: “İki kişinin üçüncüsü Allah ise ne sanırsın? Endişe etme, Allah bizimle beraberdir.”",
+ "{k:abdullaheb|Abdullah b. Ebû Bekir} geceyi yanlarında geçirip seherde Mekke'ye döner, akşam haber getirirdi. {k:amirfuheyre|Âmir b. Füheyre} koyunları otlatıp süt getirir, izleri örterdi. {k:esma|Esmâ} azık dağarcığını ve kırbayı kuşağından kestiği parçalarla bağladı; “Zâtü'n-Nitâkayn” lakabını aldı.",
+ "Önceden ücretle tuttukları, kavminin dini üzere olan kılavuz {k:uraykit|Abdullah b. Uraykıt}, üç gün sonra develeri getirdi. Kureyş her biri için yüz deve ödül ilan etti."
+ ],
+ hadis:[
+ {t:"“Ey Ebû Bekir! Üçüncüsü Allah olan iki kişi hakkında ne düşünürsün?”",s:"Buhârî 62/2, 63/45; Müslim 2381",d:"sahih"},
+ {t:"Abdullah b. Ebû Bekir ve Âmir b. Füheyre'nin hizmeti; Esmâ'nın iki kuşağı.",s:"Buhârî 63/45, 77/16",d:"sahih"},
+ {t:"Kılavuzun ücretle tutulması.",s:"Buhârî 37/3–4",d:"sahih"},
+ {t:"Örümceğin mağara kapısına ağ örmesi.",s:"Ahmed 1/348; İbn Kesir ve İbn Hacer hasen saymış, senedde zayıflık var",d:"hasen"},
+ {t:"Ebû Bekir'in mağarayı önce kendisi kontrol etmesi.",s:"Hâkim 3/6; mürsel (Muhammed b. Sîrîn)",d:"zayif"}
+ ],
+ fikih:[
+ {t:"Güvenilir bir müşriği ücretle kılavuz tutmak: Abdullah b. Uraykıt Kureyş'in dini üzereydi; ondan güvence alıp develeri teslim ettiler. Kitap bunun kaynağı olarak Buhârî'nin İcâre (kiralama) bölümünü gösterir.",tur:"kitap",ref:"C3 s. 78 ve dipnot"},
+ {t:"Tevekkül ile sebebe sarılmanın birlikteliği: gizlilik, kılavuz, haber toplayıcı, iz örtücü ve azık hazırlığı ile birlikte “Allah bizimle beraberdir.”",tur:"cikarim"}
+ ]},
+
+{id:"yol",donem:"hicret",zaman:"Medine yolunda",yas:"53",nyil:13,baslik:"Sürâka ve Ümmü Ma'bed'in çadırı",ref:"C3 s. 81–85",
+ metin:[
+ "Sahil yolunu tuttular. {y:kudeyd|Kudeyd} yakınında Müdlicoğullarından biri onları gördü. {k:suraka|Sürâka b. Mâlik} ödülü tek başına almak için atına binip peşlerine düştü. Ebû Bekir dönüp bakıyor, Hz. Peygamber bakmıyordu. Bedduayla atının ön ayakları yere gömüldü; Sürâka dua istedi, emannâme aldı ve takipçileri başka yöne çevirdi.",
+ "Sonra {k:ummumabed|Ümmü Ma'bed}'in çadırına uğradılar. Kıtlık yılıydı; sürüden geri kalmış zayıf bir koyunu Hz. Peygamber besmele ve dua ile sağdı, hepsi kanıncaya kadar içti, kabı dolu bıraktı. Ümmü Ma'bed kocasına onu meşhur sözleriyle tarif etti."
+ ],
+ hadis:[
+ {t:"Sürâka kıssası.",s:"Buhârî 66/61; Müslim 2009",d:"sahih"},
+ {t:"Ümmü Ma'bed'in tarifi.",s:"Hâkim 3/9–10; şahitleriyle hasen",d:"hasen"}
+ ],
+ fikih:[{t:"Sürâka'ya yazılan emannâmeye Fetih günü vefa gösterildi: “Bugün vefa ve iyilik günüdür.” Verilen ahde bağlılık.",tur:"kitap",ref:"C3 s. 82"}]},
+
+{id:"kuba",donem:"hicret",zaman:"Rebiulevvel'in 12'si, pazartesi",yas:"53",nyil:13,baslik:"Kubâ'ya varış ve Kubâ Mescidi",ref:"C1 s. 96; C3 s. 89",
+ metin:[
+ "Ensâr her sabah {y:harre|Harre}'ye çıkıp bekliyordu. Peygamberliğin 13. yılı Rebiulevvel'in 12'si pazartesi, surlara çıkan bir Yahudi onları görüp “İşte beklediğiniz geliyor!” diye bağırdı; müslümanlar silahlanıp tekbirle karşıladı.",
+ "{y:kuba|Kubâ}'da Amr b. Avf oğulları arasında {k:kulsum|Külsûm b. el-Hidm}'e konuk oldu, 14 gece kaldı ve Kubâ Mescidi'ni yaptı: peygamberlikten sonra yapılan ilk mescid."
+ ],
+ hadis:[{t:"Hicret yurdunun rüyada “iki karataşlık arasında hurmalıklı çorak yer” olarak gösterilmesi.",s:"Hâkim 3/3–4; senedi ceyyid",d:"sahih"}],
+ ihtilaf:["Kubâ'da kime konuk olduğu: Külsûm b. el-Hidm (daha sağlam) veya Sa'd b. Hayseme.","Mekke'den çıkış ayı: Rebiulevvel; bir görüşe göre Safer."]},
+
+{id:"ilkcuma",donem:"hicret",zaman:"Kubâ'dan çıkış, cuma günü",yas:"53",nyil:13,baslik:"İlk cuma ve Medine'ye giriş",ref:"C1 s. 96–97; C3 s. 89–92",
+ metin:[
+ "Cuma günü Allah'ın emriyle yola çıktı. {y:salim|Sâlim b. Avf oğulları}'na varınca cuma vakti girdi ve vadideki mescidde yanındaki yüz müslümana cuma kıldırdı.",
+ "Herkes konuk olması için devesinin yularını tuttu; “Bırakın, o emrolunmuştur” dedi. Deve, dayıları Neccâroğullarının mahallesinde bugünkü mescidin yerine çöktü. {k:ebueyyub|Ebû Eyyûb} yükünü evine taşıdı: “Kişi yükünün yanındadır.” Odaları yapılana kadar yedi ay onun evinde kaldı."
+ ],
+ hadis:[
+ {t:"Enes: Medine'ye girdiği günden daha güzel, vefat ettiği günden daha karanlık bir gün görmedim.",s:"Ahmed 3/122; Dârimî 1/42; senedi sahih",d:"sahih"},
+ {t:"“Deveyi bırakın, o emrolunmuştur.”",s:"Müslim; Buhârî 63/45; İbn Sa'd",d:"sahih"}
+ ],
+ fikih:[{t:"Hz. Peygamber'in kıldırdığı ilk cuma, Medine'ye girmeden Sâlim b. Avf oğulları yurdundadır. Kitabın Cilt 1'inde “İlk Cuma namazı” ve “İlk hutbe” ayrıca işlenir (s. 346–347).",tur:"kitap",ref:"C3 s. 89; C1 s. 346"}]},
+
+{id:"mescid",donem:"hicret",zaman:"Medine'deki ilk aylar",yas:"53",nyil:13,baslik:"Mescid-i Nebevî'nin yapımı ve ailenin getirilmesi",ref:"C1 s. 97; C3 s. 92–94",
+ metin:[
+ "Deve, {k:esad|Es'ad b. Zürâre}'nin vesayetindeki Sehl ve Süheyl adlı iki yetimin hurma kurutma yerine çökmüştü. Çocuklar bağışlamak istedi; Hz. Peygamber kabul etmedi, on dinara satın aldı. Arsadaki müşrik kabirleri nakledildi, harabeler düzlendi.",
+ "{y:mescidnebevi|Mescid} kerpiç ve hurma dallarıyla yapıldı; kıblesi Beyt-i Makdis'e idi. Hz. Peygamber de kerpiç taşıdı. Tavan yapılması önerilince “Musa'nın çatısı gibi bir çatı yeter” dedi. Yanına hanımları için odalar yapıldı.",
+ "Ebû Eyyûb'un evindeyken Zeyd b. Hârise ile Ebû Râfi'i Mekke'ye gönderdi; {k:fatima|Fâtıma}, {k:ummugulsum|Ümmü Gülsüm}, {k:sevde|Sevde}, {k:usame|Üsâme} ve {k:ummueymen|Ümmü Eymen}'i getirdiler. {k:zeyneb|Zeyneb}'in kocası ona izin vermedi. Ebû Bekir ailesi de {k:aise|Âişe} ile birlikte geldi."
+ ],
+ hadis:[{t:"“Allah'ım, dirlik ancak âhiret dirliğidir; Ensâr ve Muhâcirlere merhamet et.”",s:"Buhârî 63/45 (kerpiç taşırken)",d:"sahih"}],
+ fikih:[
+ {t:"Arsadaki müşrik kabirleri Hz. Peygamber'in emriyle açılıp nakledildi, sonra mescid yapıldı.",tur:"kitap",ref:"C3 s. 93"},
+ {t:"Yetimlerin bağışı kabul edilmedi, bedeli ödendi. Vesayet altındaki yetimin malının bağış olarak alınmaması yönündeki sonuç bu bölümde açıkça belirtilmez.",tur:"cikarim"},
+ {t:"Mescidin kıblesi önce Beyt-i Makdis'e idi; kıblenin Kâbe'ye çevrilmesi C3 s. 99'da işlenir (sonraki bölüm).",tur:"kitap",ref:"C3 s. 93–94"}
+ ]}
+];
+
+/* ============ KİTAP HARİTASI (içindekilerden) ============ */
+const HARITA = [
+ ["Cilt 1","Giriş: Allah'ın Peygamberini seçmesi. Örnek insan Hz. Peygamber: nesebi, doğumu, süt anneleri, peygamberlik, isimleri, hicretler, çocukları, amcaları; hanımları, köleleri, kâtipleri, mektupları, elçileri, komutanları, gazveleri, silahları; günlük hayatı. İkinci Kitap: İbadetler: abdest, namaz, kunut, sehiv secdesi, gece namazı, cuma, bayram, küsûf, yağmur duası, yolculuk namazı, Kur'an okuyuşu, hasta ziyareti, cenaze, korku namazı."],
+ ["Cilt 2","İbadetlerin devamı (sadaka, oruç, umre ve hac) ve günlük hayatla ilgili tutumları: isimler ve künyeler, dili koruma, dualar ve zikirler, selamlaşma, eve girerken izin, aksırma, yolculuk âdâbı. (Bu cildin içindekiler İngilizce OCR ile kaba okundu; ayrıntısı kesin değil.)"],
+ ["Cilt 3","Cihad ve siyer: davetin başlaması, ilk müslümanlar, işkence, Habeşistan, boykot, Tâif, Mi'rac, Akabe, hicret, Medine'nin ilk günleri, kıble; harp hukuku, ganimet, esirler, gayrimüslimlere muamele; seriyyeler; Bedir, Uhud (fıkhî hükümleriyle), Hendek, Hudeybiye (fıkhî hükümleriyle), Hayber (fıkhî hükümleriyle), Vâdi'l-Kurâ ve devamı. ← Bu kartların ana kaynağı."],
+ ["Cilt 4","Tebük gazası ve fıkhî hükümleri, Hz. Ebû Bekir'in hac emirliği, Arap heyetleri, hükümdarlara mektuplar; Tıbb-ı Nebevî (hastalıklar ve tedavi, sağlığın korunması, beslenme)."],
+ ["Cilt 5","Tıbb-ı Nebevî müfredatı (gıdalar ve ilaçlar); Hz. Peygamber'in yargı kararları: had ve kısas, savaşla ilgili hükümler, nikâh, sahih olmayan evlilikler, karı-koca münasebetleri, denklik, mehir, hul', talak."],
+ ["Cilt 6","İddet ve istibrâ hükümleri; alışveriş hükümleri (haram nesnelerin satışı, ücretler, suyun satışı, garar satışları, meyve satışları vb.)."]
+];
+
+/* ============ MEDİNE DÖNEMİ (Uhud öncesine kadar) ============ */
+Object.assign(K,{
+ enes:{ad:"Enes b. Mâlik",ozet:"Ensâr'dan sahâbî. Muhâcir–Ensâr kardeşliği onun evinde kuruldu; Abdullah b. Selâm'ın müslüman oluşunu da o anlatır.",ref:"C3 s. 94, 96 dipnot 9"},
+ abdullahselam:{ad:"Abdullah b. Selâm",ozet:"Medine yahudilerinin hahamı ve âlimi. Hz. Peygamber Medine'ye gelince kısa süre içinde müslüman oldu; yahudilere sorulmadan önce kendisinin müslüman olduğunun duyulmamasını istedi.",ref:"C3 s. 96 ve dipnot 9"},
+ ubeyde:{ad:"Ubeyde b. Hâris b. el-Muttalib",ozet:"Hicretin 8. ayında Râbiğ'e gönderilen seriyyenin komutanı. Bedir'deki mübârezede ayağı kesildi; iyileşmedi ve dönüş yolunda Safrâ'da vefat etti.",ref:"C3 s. 205–206, 223"},
+ sadvakkas:{ad:"Sa'd b. Ebî Vakkâs",ozet:"Ebû Bekir'in daveti ile müslüman oldu. Ubeyde seriyyesinde Allah yolunda ilk oku atan kişidir. Hicretin 9. ayında Harrâr'a giden seriyyenin komutanı; Buvât gazvesinde sancaktardı.",ref:"C3 s. 37, 206–207"},
+ abdullahcahs:{ad:"Abdullah b. Cahş el-Esedî",ozet:"Hicretin 17. ayında (Recep) Nahle'ye gönderilen 12 kişilik seriyyenin komutanı. Hz. Peygamber onu bu seriyyede “emîrü'l-mü'minîn” diye adlandırdı.",ref:"C3 s. 208–209"},
+ sadmuaz:{ad:"Sa'd b. Muâz",ozet:"Ensar'ın ileri gelenlerinden. Bedir öncesi istişarede Ensar adına “Bizden şu denize dalmamızı istesen seninle dalarız” dedi. Bedir'de Hz. Peygamber'in gölgeliğinin kapısında nöbet tuttu.",ref:"C3 s. 216–217, 223, 228"},
+ mikdad:{ad:"Mikdâd b. Esved (b. Amr) el-Kindî",ozet:"Bedir'e giden ordudaki iki atlıdan biri. İstişarede “Musa'nın kavmi gibi ‘Sen ve Rabbin gidin savaşın’ demeyeceğiz” sözüyle Hz. Peygamber'i sevindirdi.",ref:"C3 s. 206, 215, 217 dipnot 7"},
+ hubab:{ad:"Hubâb b. Münzir",ozet:"Bedir'de konaklama yeri için görüş bildiren sahâbî: tatlı sulu kuyuya düşmandan önce varılmasını ve diğer kuyuların kapatılmasını önerdi.",ref:"C3 s. 219"},
+ umeyr:{ad:"Umeyr b. Humâm",ozet:"Bedir'de cennet müjdesini duyunca elindeki hurmaları atıp savaşa atıldı; orada öldürülen ilk kişi oldu.",ref:"C3 s. 225–226"},
+ umeyye:{ad:"Ümeyye b. Halef",ozet:"Mekke'de Bilâl'e çok işkence eden müşrik. Buvât gazvesinde peşine düşülen kervanın başkanıydı. Bedir'de Abdurrahman b. Avf'ın esiri iken Bilâl ve Ensar'dan bir grup tarafından öldürüldü.",ref:"C3 s. 207, 229"},
+ abdurrahmanavf:{ad:"Abdurrahman b. Avf",ozet:"Bedir'e giderken Ebû Bekir ve Ömer ile bir deveye nöbetleşe bindi. Bedir'de Ümeyye b. Halef ile oğlunu esir aldı.",ref:"C3 s. 215–216, 229"},
+ utbe:{ad:"Utbe b. Rabîa",ozet:"Kureyş'in ileri gelenlerinden. Bedir'de savaşmadan dönülmesi için çaba gösterdi; sonra kardeşi Şeybe ve oğlu Velîd ile mübârezeye çıktı ve öldürüldü.",ref:"C3 s. 223, 230"},
+ abdullahubeyy:{ad:"Abdullah b. Übeyy b. Selûl",ozet:"Münafıkların reisi. Bedir'den sonra görünüşte müslüman oldu. Müttefikleri Kaynukaoğulları için Hz. Peygamber'e ısrarla aracı oldu; Nadiroğullarını da direnmeye kışkırttı.",ref:"C3 s. 165–167, 231, 234"},
+ ebulubabe:{ad:"Ebû Lübâbe b. Abdülmünzir",ozet:"Bedir yolunda Ravhâ'dan Medine'ye vekil olarak geri gönderildi; Kaynuka gazvesinde de Medine'de vekil bırakıldı.",ref:"C3 s. 216, 165–166"},
+ kabesref:{ad:"Ka'b b. Eşref",ozet:"Annesi Nadiroğullarından olan yahudi şair. Şiirleriyle Hz. Peygamber'i hicvederdi; Bedir'den sonra Mekke'ye gidip Kureyş'i kışkırttı. Muhammed b. Mesleme ve arkadaşlarınca öldürüldü.",ref:"C3 s. 235 ve dipnot 6"},
+ muhammedmesleme:{ad:"Muhammed b. Mesleme",ozet:"Ka'b b. Eşref'i öldüren grubun başı. Kaynukaoğullarından alınan ganimeti toplamakla da görevlendirilmişti.",ref:"C3 s. 166, 235"}
+});
+Object.assign(Y,{
+ rabig:{ad:"Râbiğ vadisi",ozet:"Ubeyde b. Hâris seriyyesinin gittiği vadi. Müslümanlar burada, Cuhfe'den 10 mil uzakta Ebû Süfyân'ın 200 kişilik grubuyla karşılaştı ve karşılıklı ok attı.",ref:"C3 s. 206"},
+ buvat:{ad:"Buvât",ozet:"Şam yolu yönünde, Cüheyne dağının uzantısı olan iki dağ. Medine'ye yaklaşık dört konak uzaklıktadır. Hicretin 13. ayında buraya gazveye çıkıldı; çatışma olmadı.",ref:"C3 s. 207"},
+ useyre:{ad:"Zü'l-Uşeyre",ozet:"Yenbu' civarında bir yer; Uşeyrâ veya Useyre de denir. Hicretin 16. ayında Şam'a giden Kureyş kervanı için buraya çıkıldı; kervan günler önce geçmişti.",ref:"C3 s. 208"},
+ bedir:{ad:"Bedir",ozet:"Bedir savaşının yapıldığı kuyular. Müslümanlar tatlı sulu kuyunun yanında havuz yapıp diğer kuyuları kapattı. Müşrik ölüleri buradaki bir kuyuya atıldı. Hz. Peygamber savaştan sonra burada üç gün kaldı.",ref:"C3 s. 218–230"},
+ safra:{ad:"Safrâ",ozet:"Bedir yolunda bir yer. Gidişte gözcüler buradan Bedir'e gönderildi; dönüşte ganimetler burada paylaştırıldı, Nadr b. Hâris öldürüldü ve Ubeyde b. Hâris burada vefat etti.",ref:"C3 s. 216, 223, 231"},
+ kudr:{ad:"Küdr (Karkaratü'l-Küdr)",ozet:"Süleymoğulları yurdunda bir su. Bedir'den sonraki Küdr gazvesinde burada üç gün kalındı; Sevik gazvesinde de buraya kadar gidildi.",ref:"C3 s. 233"}
+});
+
+DONEMLER.push(
+ {id:"medine1",ad:"Medine'de ilk yıl",aralik:"Hicrî 1. yıl"},
+ {id:"gazve",ad:"İlk gazveler ve kıble",aralik:"Hicrî 2. yıl, Safer–Şaban"},
+ {id:"bedir",ad:"Bedir",aralik:"Hicrî 2. yıl, Ramazan"},
+ {id:"bedirsonra",ad:"Bedir'den Uhud'a",aralik:"Hicrî 2–3. yıl"}
+);
+
+KARTLAR.push(
+{id:"kardeslik",donem:"medine1",zaman:"Mescidin yapımından sonra",yas:"53",hyil:"1",baslik:"Muhâcir ile Ensâr'ın kardeşliği",ref:"C3 s. 94–96",
+ metin:[
+ "Hz. Peygamber, {k:enes|Enes b. Mâlik}'in evinde Muhâcirlerle Ensâr arasında kardeşlik sözleşmesi kurdu. Yarısı Muhâcir, yarısı Ensâr olmak üzere 90 erkek katıldı; aralarında eşitlik esasına göre kardeşlik ilan edildi.",
+ "Bedir'e kadar bu kardeşler ölümden sonra, kan akrabalarından önce birbirine mirasçı oluyordu. “Akrabalar miras hususunda Allah'ın kitabında birbirine daha yakındır” âyeti (Ahzâb 33/6) inince mirasçılık yeniden akrabalığa döndü.",
+ "Hz. Peygamber'in ayrıca Muhâcirleri kendi aralarında kardeş yaptığı ve kendisinin {k:ali|Hz. Ali}'yi kardeş edindiği de söylenmiştir; müellife göre doğru olan birincisidir. Muhâcirlerin buna ihtiyacı yoktu; böyle bir kardeşlik olsaydı ona en lâyık kişi {k:ebubekir|Ebû Bekir} olurdu."
+ ],
+ hadis:[
+ {t:"“Yeryüzü halkından birini dost edinecek olsaydım Ebû Bekir'i dost edinirdim. Ancak İslâm kardeşliği daha üstündür.”",s:"Buhârî 8/80, 62/5; Müslim 532, 2382",d:"sahih"},
+ {t:"“Kardeşlerimizi görmek isterdim.” “Biz senin kardeşlerin değil miyiz?” “Siz benim arkadaşlarımsınız. Kardeşlerim, benden sonra gelip beni görmeden bana inanacak olanlardır.”",s:"Müslim 249",d:"sahih"},
+ {t:"Hz. Ali'ye: “Sen benim dünya ve âhiret kardeşimsin.”",s:"Tirmizî 3722. Mütercim: senedindeki Cemî' b. Umeyr hadis uydurmakla itham edilmiştir; Ali ile kardeşlik hadislerinin hepsi zayıftır",d:"zayif"}
+ ],
+ fikih:[
+ {t:"Kardeşlik sözleşmesiyle doğan mirasçılık, Ahzâb 33/6 ile neshedildi; miras akrabalığa döndü. İbn Abbas'a göre artık bu kardeşlere miras bırakılmaz, vasiyet edilir.",tur:"kitap",ref:"C3 s. 95 ve dipnot 5"},
+ {t:"Zevi'l-erhâm: asabe ve belirli hisse sahibi olmayan dayı, hala, teyze, kızın çocukları gibi kan akrabalarıdır.",tur:"kitap",ref:"C3 s. 95 dipnot 3"},
+ {t:"Sahâbe hem kardeşlik hem de sahâbîlik (arkadaşlık) meziyetine sahiptir; onlardan sonra gelenler kardeştir ama sahâbî değildir.",tur:"kitap",ref:"C3 s. 96"}
+ ],
+ ihtilaf:["İkinci bir kardeşlik (Muhâcirler arasında, Hz. Peygamber ile Ali arasında) olup olmadığı: müellife göre sahih olan yalnızca Muhâcir–Ensâr kardeşliğidir."]},
+
+{id:"yahudiler",donem:"medine1",zaman:"Medine'ye gelişten kısa süre sonra",yas:"53",hyil:"1",baslik:"Yahudilerle sözleşme ve Abdullah b. Selâm",ref:"C3 s. 96–97, 164–165",
+ metin:[
+ "Hz. Peygamber {y:medine|Medine}'ye gelince kâfirler üç kısma ayrıldı: (1) Barış ve saldırmazlık anlaşması yapanlar: savaşmayacak, düşmanına yardım etmeyecek, dinleri üzere can ve mal güvenliği içinde kalacaklardı. (2) Ona savaş açıp düşmanlık ilan edenler. (3) Ne anlaşma yapıp ne savaşanlar; sonucu bekleyenler. Bunlardan görünüşte onunla, içte düşmanıyla olanlar münafıklardır.",
+ "Medine yahudileriyle barış anlaşması yapıldı ve aralarında bir güven belgesi yazıldı. Yahudiler üç kabileydi: Kaynukaoğulları, Nadiroğulları ve Kurayzaoğulları. Hz. Peygamber üçüyle de sonradan savaştı: Kaynukaoğullarını bıraktı, Nadiroğullarını sürgün etti, Kurayza'nın savaşabilecek erkeklerini idam ettirdi. Haşr sûresi Nadiroğulları, Ahzâb sûresi Kurayza hakkında indi.",
+ "Yahudi hahamı ve âlimi {k:abdullahselam|Abdullah b. Selâm} kısa süre içinde müslüman oldu; yahudilerin çoğu ise küfürde direndi."
+ ],
+ hadis:[
+ {t:"Abdullah b. Selâm: “Tanıklık ederim ki sen Allah'ın peygamberisin ve hakkı getirdin. Yahudiler bilir ki ben onların efendisi ve efendilerinin oğluyum, en bilgini ve en bilginlerinin oğluyum. Müslüman olduğumu öğrenmeden önce onlara beni sor.”",s:"Buhârî 63/45 (Enes'ten)",d:"sahih"},
+ {t:"“Kendisiyle bir kavim arasında anlaşma bulunan kimse, süresi doluncaya veya onlara eşit şekilde bozulduğunu bildirinceye kadar ne bir düğüm çözsün ne bir düğüm atsın.”",s:"Ebû Dâvûd 2759; Tirmizî 1580. Mütercim: senedi sahih",d:"sahih"},
+ {t:"“Müslümanların emanı birdir; en aşağıdaki müslüman da eman verebilir. Bir müslümanın verdiği emana tecavüz edene Allah'ın, meleklerin ve bütün müslümanların lâneti olsun.”",s:"Buhârî 29/1, 58/10; Müslim 1370",d:"sahih"}
+ ],
+ fikih:[
+ {t:"Gayrimüslimlerle savaşmama ve düşmana yardım etmeme şartıyla, dinleri üzere kalmak kaydıyla barış anlaşması yapılabilir; Hz. Peygamber her gruba Rabbinin emrettiği şekilde davrandı.",tur:"kitap",ref:"C3 s. 165"},
+ {t:"Statüsü en aşağıda olan bir müslümanın (köle, kadın, ırgat) bir kâfire verdiği eman bütün müslümanları bağlar; o kâfirin kanı hepsine haram olur.",tur:"kitap",ref:"C3 s. 164 dipnot 2"},
+ {t:"Anlaşmayı bozmak gerekirse önce karşı tarafa açıkça bildirilir; anlaşma süresince gizlice hareket edilmez.",tur:"kitap",ref:"C3 s. 164"}
+ ]},
+
+{id:"cihadizin",donem:"medine1",zaman:"Hicretten sonra",yas:"53",hyil:"1",konu:true,baslik:"Savaşa izin ve cihadın aşamaları",ref:"C3 s. 105–107",
+ kron:"Kitap bunu bir olay olarak değil, Cihad dönemi bölümünün başında hüküm olarak anlatır. İznin tam tarihi verilmez; Hâkim'in rivayetine göre âyet Hz. Peygamber Mekke'den çıkınca indi. Bu yüzden ilk seriyyelerden önceye konuldu.",
+ metin:[
+ "Ensâr Hz. Peygamber'i korudu; bunu gören müşrik Araplar ve yahudiler müslümanlara karşı birleşti. Allah müslümanlara önce sabrı, affı ve bağışlamayı emrediyordu. Müslümanlar güçlenince savaşa izin verdi ama farz kılmadı: “Zulme uğratılarak kendilerine savaş açılanların karşı koymalarına izin verildi” (Hac 22/39).",
+ "Bazıları bu iznin Mekke'de olduğunu söylemiştir. Müellif bunu yanlış bulur: Mekke'de izin ve güç yoktu; âyet yurtlarından çıkarılan Muhâcirleri anlatır; aynı sûredeki “iki hasım” âyeti Bedir'de indi; “Ey iman edenler” hitabı Medenîdir. Mekke'deki cihad, Kur'an ile tebliğ ve delil getirmekti (Furkân 25/52).",
+ "Sonra kendilerine savaş açanlarla savaşmak farz kılındı (Bakara 2/190), daha sonra da bütün müşriklerle savaşmak."
+ ],
+ hadis:[{t:"İbn Abbas: Hz. Peygamber Mekke'den çıkınca Ebû Bekir “Peygamberlerini çıkardılar, elbette helak olacaklar” dedi. Bunun üzerine “Zulme uğratılarak kendilerine savaş açılanlara izin verildi” âyeti indi. “Savaş hakkında inen ilk âyet budur.”",s:"Hâkim 2/66; Tirmizî 3170; Ahmed 1/216. Hâkim Buhârî ve Müslim'in şartlarına göre sahih saydı, Zehebî katıldı",d:"sahih"}],
+ fikih:[
+ {t:"Savaşın aşamaları: önce haramdı, sonra izin verildi, sonra savaş açanlarla savaşmak emredildi, sonra bütün müşriklerle savaşmak emredildi (iki görüşten birine göre farz-ı ayn, meşhur olana göre farz-ı kifâye).",tur:"kitap",ref:"C3 s. 107"},
+ {t:"Kalp, dil, mal ve el ile cihad farz-ı ayndır; her müslüman bunlardan biriyle cihad etmelidir. Bedenle cihad farz-ı kifâyedir.",tur:"kitap",ref:"C3 s. 107"},
+ {t:"Malla cihadın farz olup olmadığında iki görüş vardır; müellife göre farzdır, çünkü Kur'an malla ve canla cihadı birlikte emreder (Tevbe 9/41; Saff 61/10–11).",tur:"kitap",ref:"C3 s. 107"}
+ ],
+ ihtilaf:["Savaş izninin yeri: bir grup Mekke'de dedi; müellif altı delille hicretten sonra olduğunu savunur."]},
+
+{id:"ilkseriyyeler",donem:"medine1",zaman:"Hicretin 7.–9. ayları (Ramazan–Zilkade)",yas:"53",hyil:"1",baslik:"İlk sancaklar: Hamza, Ubeyde ve Sa'd seriyyeleri",ref:"C3 s. 205–206",
+ kron:"Kitap ilk seriyyeleri cihad hükümlerinden sonra, ayrı bir bölümde (s. 205) anlatır. Tarihleri ise hicretin ilk yılıdır; bu yüzden buraya konuldu.",
+ metin:[
+ "Hz. Peygamber'in bağladığı ilk sancak, hicretin 7. ayının başında, Ramazan'da {k:hamza|Hamza}'ya verdiği beyaz sancaktır. Hamza, Muhâcirlerden 30 kişiyle, {k:ebucehil|Ebû Cehil}'in komutasında Şam'dan gelen 300 kişilik Kureyş kervanını kesmeye gitti. İki taraf saf tuttu; iki tarafın da müttefiki olan Mecdî b. Amr araya girdi ve savaşılmadı.",
+ "Hicretin 8. ayında, Şevval'de {k:ubeyde|Ubeyde b. Hâris} 60 Muhâcirle {y:rabig|Râbiğ vadisi}'ne gönderildi; aralarında Ensâr'dan kimse yoktu. {k:ebusufyan|Ebû Süfyân}'ın 200 kişilik grubuyla karşılaştılar; kılıç çekmediler, yalnızca ok ve mızrak attılar. {k:sadvakkas|Sa'd b. Ebî Vakkâs} Allah yolunda ilk oku atan kişi oldu.",
+ "Hicretin 9. ayında, Zilkade'de Sa'd b. Ebî Vakkâs 20 kişiyle Harrâr'a gönderildi. Gündüz gizlenip gece yürüdüler; vardıklarında kervanın bir akşam önce geçtiğini öğrendiler."
+ ],
+ fikih:[
+ {t:"Gazve (gazâ): Hz. Peygamber'in bizzat bulunduğu askeri harekettir. Seriyye: onun katılmayıp bir sahâbînin komutasında gönderdiği birliktir; en az 5, en çok 300–400 kişi olurdu.",tur:"kitap",ref:"C3 s. 205 dipnot 1 (mütercim)"},
+ {t:"Hz. Peygamber Sa'd'dan Harrâr'ı geçmeyeceklerine dair söz aldı: seriyye komutanına görev sınırı çizilmesi.",tur:"kitap",ref:"C3 s. 206"},
+ {t:"İlk seriyyelerin hepsi Muhâcirlerden oluşuyordu. Bunun sebebinin, Ensâr'ın Akabe'de yalnızca Medine'de koruma sözü vermiş olması olabileceği kitapta bu bölümde söylenmez.",tur:"cikarim"}
+ ],
+ ihtilaf:["İbn İshak'a göre Ubeyde seriyyesi Hamza seriyyesinden önceydi ve Râbiğ'de karşı tarafın komutanı İkrime b. Ebî Cehil'di."]},
+
+{id:"ilkgazveler",donem:"gazve",zaman:"Hicretin 12.–16. ayları (Safer–Cemâziyelâhir)",yas:"~54",hyil:"2",baslik:"İlk gazveler: Ebvâ, Buvât, Sefevân, Zü'l-Uşeyre",ref:"C3 s. 206–208",
+ metin:[
+ "Hz. Peygamber'in bizzat çıktığı ilk gazve, hicretin 12. ayında, Safer'de {y:ebva|Ebvâ} (Veddân) gazvesidir. Sancağı Hamza taşıdı, Medine'de {k:sadubade|Sa'd b. Ubâde} vekil kaldı. Savaş olmadı; Damraoğullarının reisi ile karşılıklı saldırmazlık anlaşması yazıldı. 15 gece Medine'den uzak kaldı.",
+ "13. ayda, Rebîulevvel'de 200 kişiyle {k:umeyye|Ümeyye b. Halef}'in başında olduğu 100 kişilik, 2500 develik kervan için {y:buvat|Buvât}'a gitti; çatışma olmadı. Aynı ay, Medine otlağına baskın yapan Kürz b. Câbir'i Bedir yakınındaki Sefevân vadisine kadar kovaladı; ona yetişemedi. Bu sırada Medine'de {k:zeyd|Zeyd b. Hârise} vekildi.",
+ "16. ayda, Cemâziyelâhir'de 150 (veya 200) Muhâcirle, 30 deveye nöbetleşe binerek {y:useyre|Zü'l-Uşeyre}'ye gitti. Şam'a giden Kureyş kervanı günler önce geçmişti. Bu, Şam'dan dönüşünde karşılamak için çıkacağı ve Bedir'e yol açacak olan kervandır. Bu gazvede Müdlicoğulları ve Damraoğulları ile anlaşma yaptı."
+ ],
+ hadis:[
+ {t:"Hz. Peygamber Fâtıma'nın yanına gelip “Amcanın oğlu nerede?” diye sordu. Ali'yi mescitte üstü toprak içinde yatarken buldu ve toprağını silkeleyerek “Kalk Ebû Turâb, kalk Ebû Turâb” dedi.",s:"Buhârî 8/58; Müslim 2409",d:"sahih"}
+ ],
+ fikih:[
+ {t:"Gazve sırasında yoldaki kabilelerle (Damraoğulları, Müdlicoğulları) yazılı saldırmazlık anlaşması yapıldı: kâfir kabilelerle karşılıklı saldırmama anlaşması caizdir.",tur:"kitap",ref:"C3 s. 206, 208"},
+ {t:"Her gazvede Medine'de bir vekil bırakıldı (Sa'd b. Ubâde, Sa'd b. Muâz, Zeyd b. Hârise, Ebû Seleme).",tur:"kitap",ref:"C3 s. 206–208"}
+ ],
+ ihtilaf:[
+ "Ali'ye “Ebû Turâb” künyesinin verildiği zaman: Abdülmü'min b. Halef'e göre Uşeyre gazvesinde. Müellife göre bu yanlıştır; künye Fâtıma ile evliliğinden sonra verildi, evlilik de Bedir'den sonradır.",
+ "İlk gazve: İbn İshak'a göre Ebvâ, sonra Buvât, sonra Uşeyre. Zeyd b. Erkam'a göre ilki Uşeyre'dir. Gazve sayısı 19 veya 16 olarak rivayet edilmiştir (mütercim notu)."
+ ]},
+
+{id:"nahle",donem:"gazve",zaman:"Hicretin 17. ayı, Recep'in son günü",yas:"~54",hyil:"2",baslik:"Nahle seriyyesi ve haram ayda savaş",ref:"C3 s. 208–211",
+ metin:[
+ "Hz. Peygamber {k:abdullahcahs|Abdullah b. Cahş}'ı Muhâcirlerden 12 kişiyle gönderdi ve ona “emîrü'l-mü'minîn” adını verdi. Ona iki gün geçmeden açmaması şartıyla bir mektup verdi. Mektupta: “Mekke ile Tâif arasındaki {y:nahle|Nahle}'de konakla, Kureyş'i gözetle ve durumlarını bize bildir” yazıyordu. Abdullah “İşittim ve itaat ettim” dedi; arkadaşlarına zorlama olmadığını, dönmek isteyenin dönebileceğini söyledi.",
+ "Nahle'de Amr b. el-Hadramî'nin de bulunduğu bir Kureyş kervanı geçti. Haram ayların Recep'inin son günündeydiler: savaşırlarsa haram ayı çiğneyecek, bırakırlarsa kervan Harem'e girecekti. Savaşmaya karar verdiler; Amr b. el-Hadramî öldürüldü, iki kişi esir alındı, biri kaçtı. Kervanla dönüp beşte birini ayırdılar.",
+ "Bu, İslâm'daki ilk humus (beşte bir), ilk öldürme ve ilk esir almaydı. Hz. Peygamber bu yaptıklarından hoşlanmadı. Kureyş “Muhammed haram ayı çiğnedi” diye dedikodu yaydı ve bu müslümanlara ağır geldi. Bunun üzerine Bakara 2/217 indi."
+ ],
+ hadis:[
+ {t:"“Bir fitne çıkacak; o fitnede oturan ayakta durandan, ayakta duran yürüyenden, yürüyen koşandan hayırlıdır.”",s:"Buhârî 92/9; Müslim 2886 (müellif fitnenin türlerini anlatırken)",d:"sahih"}
+ ],
+ fikih:[
+ {t:"Bakara 2/217: Haram ayda savaşmak büyük suçtur. Ancak Allah yolundan alıkoymak, O'nu inkâr etmek, Mescid-i Harâm'a engel olmak ve halkını oradan çıkarmak daha büyük suçtur; fitne öldürmekten daha büyüktür.",tur:"kitap",ref:"C3 s. 209–210"},
+ {t:"Selefin çoğu buradaki fitneyi “şirk” olarak tefsir etmiştir: müşriklerin insanları kendisine çağırdığı, uğruna savaştığı ve kabul etmeyene işkence ettiği şirk.",tur:"kitap",ref:"C3 s. 210"},
+ {t:"Fitnenin türleri: müşriklerin fitnesi (şirk ve işkence); Allah'ın imtihanı (hayır ve şerle deneme); müminin malı, ailesi ve komşusu konusundaki fitnesi; müslümanlar arasındaki savaş fitnesi (Cemel ve Sıffîn gibi); ve günah anlamında fitne.",tur:"kitap",ref:"C3 s. 210–211"},
+ {t:"Allah dostlarını haram ayda savaştıkları için suçsuz saymadı; bunun büyük bir suç olduğunu söyledi. Ama müşriklerin suçunun daha büyük olduğunu ve müslümanların tevhid, itaat ve hicretleri sebebiyle bağışlandığını bildirdi.",tur:"kitap",ref:"C3 s. 211"},
+ {t:"Ganimetten beşte bir ayrılması ilk kez burada uygulandı.",tur:"kitap",ref:"C3 s. 209"}
+ ]},
+
+{id:"kible",donem:"gazve",zaman:"Medine'ye gelişten 16 ay sonra, Bedir'den 2 ay önce (Şaban)",yas:"~54",hyil:"2",baslik:"Kıblenin Kâbe'ye çevrilmesi ve namazın tamamlanması",ref:"C3 s. 99–102, 212",
+ kron:"Kitap kıbleyi Medine'deki ilk faaliyetler arasında, ilk seriyyelerden önce anlatır. Ama tarih olarak Medine'ye gelişten 16 ay sonra ve Bedir'den iki ay önce olduğunu söyler (s. 212'de hicrî 2. yılın Şaban'ı). Bu yüzden Nahle seriyyesinden sonraya konuldu.",
+ metin:[
+ "Hz. Peygamber namazı Beyt-i Makdis'e dönerek kılardı ve kıblesinin Kâbe'ye çevrilmesini arzu ederdi. Cebrail'e: “Keşke Allah yönümü yahudilerin kıblesinden çevirse” dedi. Cebrail: “Ben de bir kulum, Rabbine dua et” dedi. Hz. Peygamber yüzünü göğe çevirip beklemeye başladı ve Bakara 2/144 indi: “Artık yüzünü Mescid-i Harâm yönüne çevir.”",
+ "Bu olay herkes için bir imtihan oldu. Müslümanlar “İşittik ve itaat ettik” dedi. Müşrikler “Kıblemize döndüğü gibi dinimize de döner” dedi. Yahudiler “Önceki peygamberlerin kıblesine ters düştü” dedi. Münafıklar “Nereye yöneleceğini bilmiyor” dedi.",
+ "Kıble ile birlikte günde beş kez ezan okunması meşru kılındı. Öğle, ikindi ve yatsının farzları iki rekâtken ikişer rekât eklenerek dörde çıkarıldı. Müellif bunların hepsinin Medine'ye gelişten sonra olduğunu söyler."
+ ],
+ hadis:[
+ {t:"Berâ b. Âzib: Hz. Peygamber 16 veya 17 ay Beyt-i Makdis'e doğru namaz kıldı. Kıble çevrilince onunla namaz kılan bir adam, ikindiyi Beyt-i Makdis'e doğru rükûda kılan bir Ensâr topluluğuna uğradı ve durumu haber verdi; onlar da namazda yönlerini Kâbe'ye çevirdiler.",s:"Buhârî; Tirmizî 2966 (mütercim notu)",d:"sahih"},
+ {t:"Hz. Âişe: “Namaz ilk olarak ikişer rekât farz kılındı. Sonra yolculuk namazı olduğu gibi bırakıldı, ikamet namazı tamamlandı.”",s:"Buhârî 18/5; Müslim 685",d:"sahih"},
+ {t:"Muhammed b. Ka'b: “Hiçbir peygamber kıble ve sünnette başka bir peygambere muhalefet etmedi; yalnız Hz. Peygamber Medine'de 16 ay Beyt-i Makdis'e doğru kıldı.”",s:"İbn Sa'd, Tabakât 1/243. Mütercim: senedindeki Ebû Ma'şer zayıftır",d:"zayif"}
+ ],
+ fikih:[
+ {t:"Allah, kıblenin çevrilmesinden önce neshi ve neshedilenden daha hayırlısını getirmeye gücünün yettiğini anlatarak zemin hazırladı; emri üç kez tekrarlayarak pekiştirdi.",tur:"kitap",ref:"C3 s. 100–101"},
+ {t:"Yolculuk namazının iki rekât olarak kalması, namazın aslının iki rekât olmasındandır (Âişe hadisi).",tur:"kitap",ref:"C3 s. 102 dipnot 7"},
+ {t:"Namaz kılarken kıble değişikliği haberini alan Ensâr'ın namazı bozmadan dönmesi, güvenilir tek bir kişinin haberiyle amel edilebileceğini gösterir. Müellif bu sonucu burada açıkça çıkarmaz.",tur:"cikarim"}
+ ],
+ ihtilaf:["Beyt-i Makdis'e doğru kılınan süre: 16 veya 17 ay (Berâ hadisi)."]},
+
+{id:"bedir1",donem:"bedir",zaman:"Hicrî 2. yıl, Ramazan başı",yas:"54",hyil:"2",baslik:"Kervan haberi ve Ensar ile istişare",ref:"C3 s. 215–218",
+ metin:[
+ "Ramazan girince, {k:ebusufyan|Ebû Süfyân}'ın eşliğinde Şam'dan dönen, yaklaşık 40 kişilik ve çok mallı Kureyş kervanının haberi geldi. Hz. Peygamber bineği hazır olanları çağırdı; geniş bir hazırlık yapmadı. 310 küsur kişi, yalnızca iki at ({k:zubeyr|Zübeyr} ve {k:mikdad|Mikdâd}'ınki) ve 70 deve vardı; iki üç kişi bir deveye nöbetleşe biniyordu. Hz. Peygamber de {k:ali|Ali} ve Mersed ile bir deveyi paylaştı.",
+ "Ebû Süfyân bunu öğrenince Mekke'ye yardım için adam gönderdi. Kureyş'in ileri gelenleri {k:ebuleheb|Ebû Leheb} dışında hep birlikte, böbürlenerek yola çıktı; daha önce Nahle'de Amr b. el-Hadramî'yi öldürmüş olmaları da öfkelerini artırıyordu.",
+ "Hz. Peygamber üç kez istişare etti. Muhâcirler güzel sözler söyledi. Üçüncüsünde Ensâr kendilerinin kastedildiğini anladı; çünkü Akabe'de onu yalnızca kendi şehirlerinde korumak üzere biat etmişlerdi. {k:sadmuaz|Sa'd b. Muâz} Ensâr adına: “İstediğin yere git… Bizden şu denize dalmamızı istesen seninle birlikte dalarız” dedi.",
+ "Bu arada Ebû Süfyân sahil yolundan kervanı kurtardı ve Kureyş'e dönmelerini yazdı. Ebû Cehil “Bedir'e varmadan dönmeyiz” dedi. Ahnes b. Şerîk ile Zühreoğulları geri döndü."
+ ],
+ hadis:[
+ {t:"İbn Mes'ûd: Mikdâd “Musa'nın kavminin ‘Sen ve Rabbin gidin savaşın’ dediği gibi demeyeceğiz; senin sağında, solunda, önünde ve arkanda savaşacağız” dedi. Hz. Peygamber'in yüzünün güldüğünü gördüm.",s:"Buhârî 64/4",d:"sahih"},
+ {t:"İbn Mes'ûd: Bedir'de üç kişi bir deveye biniyorduk. Ebû Lübâbe ve Ali “Biz yürüyelim” deyince Hz. Peygamber: “Siz benden güçlü değilsiniz; ben de sevaptan sizden daha müstağni değilim” dedi.",s:"Ahmed, Müsned (3901). Mütercim: senedi hasen",d:"hasen"},
+ {t:"“Yürüyün ve müjdeleyin. Allah bana iki topluluktan birini vaat etti. Kureyş'in nerede öleceklerini görüyorum.”",s:"İbn Hişâm 1/620. Mütercim: senedinde meçhul râvi var; Zehebî münker dedi",d:"zayif"}
+ ],
+ fikih:[
+ {t:"Ensâr'ın biatı Hz. Peygamber'i kendi şehirlerinde korumak üzereydi; bu yüzden şehir dışında savaşa çıkmadan önce onların görüşü ayrıca soruldu.",tur:"kitap",ref:"C3 s. 217"},
+ {t:"Komutanın ordusuyla istişare etmesi: Hz. Peygamber kararı vermeden önce üç kez görüş istedi.",tur:"kitap",ref:"C3 s. 217"},
+ {t:"Adiyoğulları dışında Kureyş'in bütün kolları katıldı. Ebû Leheb kendi yerine borçlu olduğu birini kiraladı.",tur:"kitap",ref:"C3 s. 216"}
+ ],
+ ihtilaf:["Ensâr adına konuşan: Siyerde Sa'd b. Muâz. Müslim'deki rivayette Sa'd b. Ubâde. Mütercim: Sa'd b. Ubâde Bedir'e katılmamıştır; İbn Hacer'e göre iki ayrı istişare olmuş olabilir; Taberânî'ye göre Sa'd b. Ubâde bu sözü Hudeybiye'de söylemiştir."]},
+
+{id:"bedir2",donem:"bedir",zaman:"Savaştan önceki gün ve gece",yas:"54",hyil:"2",baslik:"Bedir kuyuları, yağmur ve gölgelik",ref:"C3 s. 218–220",
+ metin:[
+ "Hz. Peygamber akşamüstü {y:bedir|Bedir} kuyularına en yakın suyun kenarına indi ve “Konaklayacağım yer hakkında görüş bildirin” dedi. {k:hubab|Hubâb b. Münzir}: “Ben Bedir'i ve kuyularını bilirim. Tatlı sulu kuyuya düşmandan önce gidelim, diğer kuyuları kapatalım” dedi. Öyle yapıldı: havuzlar yapıldı, diğer kuyular kapatıldı.",
+ "Ali, Sa'd ve Zübeyr haber toplamaya gönderildi ve Kureyş'in iki sakasını getirdiler. Hz. Peygamber onlara sayılarını sordu; bilmediklerini söyleyince “Her gün kaç deve kesiyorlar?” diye sordu. “Bir gün 10, bir gün 9” deyince “Öyleyse 900 ile 1000 arasındadırlar” dedi.",
+ "O gece yağan yağmur müşriklere şiddetle yağıp onları alıkoydu, müslümanlara ise hafif yağdı: onları temizledi, kumu sertleştirdi ve ayaklarını sağlamlaştırdı. Hz. Peygamber için savaşı görebileceği bir tepede gölgelik kuruldu. Savaş alanında yürüyüp “Burası falanın öleceği yer” diye işaret etti."
+ ],
+ hadis:[
+ {t:"Enes: Hz. Peygamber “Şurası falanın düşeceği yer” diyerek elini oraya buraya koyuyordu. Müşriklerden hiçbiri onun elini koyduğu yerden öteye geçemedi.",s:"Müslim 1779; Ahmed 1/117",d:"sahih"}
+ ],
+ fikih:[
+ {t:"Hz. Peygamber konaklama yeri gibi savaş tedbirlerinde ashabın görüşünü istedi ve Hubâb'ın önerisine uydu.",tur:"kitap",ref:"C3 s. 219"},
+ {t:"Bu, vahiy olmayan savaş tedbirlerinde uzmanın görüşüne uymanın meşru olduğunu gösterir. Müellif bu genel hükmü burada açıkça söylemez.",tur:"cikarim"}
+ ]},
+
+{id:"bedir3",donem:"bedir",zaman:"17 Ramazan, cuma",yas:"54",hyil:"2",baslik:"Bedir savaşı: mübareze, dua ve melekler",ref:"C3 s. 220–228",
+ metin:[
+ "Hz. Peygamber geceyi bir ağacın dibinde namaz kılarak geçirdi. Sabah Kureyş geldi. Hakîm b. Hizâm ve {k:utbe|Utbe b. Rabîa} savaşmadan dönülmesini istedi; {k:ebucehil|Ebû Cehil} reddetti ve Amr b. el-Hadramî'nin kardeşini kan davası için bağırttı.",
+ "Utbe, kardeşi Şeybe ve oğlu Velîd mübârezeye çıktı. Karşılarına Ensâr'dan üç kişi çıkınca “Biz amca oğullarımızı istiyoruz” dediler. {k:ali|Ali}, {k:ubeyde|Ubeyde b. Hâris} ve {k:hamza|Hamza} çıktı. Ali Velîd'i, Hamza rakibini öldürdü; Ubeyde ile rakibi birbirini yaraladı, Ali ve Hamza onun rakibini de öldürdü. Ubeyde'nin ayağı kesildi ve {y:safra|Safrâ}'da vefat etti.",
+ "Hz. Peygamber gölgelikte ellerini kaldırıp “Allah'ım, bana verdiğin sözü yerine getir” diye dua etti; ridâsı omzundan düştü. {k:ebubekir|Ebû Bekir} ridâyı omzuna koyup “Bu kadar dua yeter, Allah sözünü yerine getirecek” dedi. Hz. Peygamber hafifçe uyukladı, sonra “Müjdele Ebû Bekir, işte Cebrail atının dizginini tutmuş geliyor” dedi.",
+ "Bir avuç kum alıp müşriklerin yüzüne attı. {k:umeyr|Umeyr b. Humâm} cennet müjdesini duyunca hurmalarını atıp savaştı ve ilk şehit oldu. Melekler savaştı. Müşriklerden yetmiş kişi öldürüldü, yetmiş kişi esir alındı."
+ ],
+ hadis:[
+ {t:"Hz. Ömer: Hz. Peygamber müşriklere baktı; onlar 1000, ashabı 319 kişiydi. Kıbleye dönüp ellerini kaldırdı: “Allah'ım, bu topluluk yok olursa yeryüzünde sana ibadet edecek kalmaz.” Ridâsı düşünceye kadar dua etti.",s:"Müslim 1763",d:"sahih"},
+ {t:"Ebû Zer, “İşte Rableri hakkında hasımlaşan iki taraf” (Hac 22/19) âyetinin Bedir'de mübârezeye çıkan Hamza ile iki arkadaşı ve Utbe ile iki arkadaşı hakkında indiğine yemin ederdi.",s:"Buhârî 64/8. Mütercim: yemin eden Ali değil Ebû Zer'dir",d:"sahih"},
+ {t:"Umeyr b. Humâm: “Şu hurmaları yiyinceye kadar yaşarsam bu uzun bir hayattır” dedi, hurmaları attı ve öldürülünceye kadar savaştı.",s:"Müslim 1901",d:"sahih"},
+ {t:"İbn Abbas: Bir müslüman bir müşriği kovalarken yukarıdan bir kamçı sesi ve “Hayzûm, ileri!” diyen bir atlının sesini duydu. Hz. Peygamber “Doğru söyledin, o üçüncü kat semadan gelen yardımdır” dedi.",s:"Müslim 1763",d:"sahih"},
+ {t:"Abbas'ı esir aldığını söyleyen Ensârî'ye Hz. Peygamber: “Sus, Allah seni kerim bir melekle destekledi.”",s:"Ahmed 1/117. Mütercim: senedi sahih",d:"sahih"}
+ ],
+ fikih:[
+ {t:"“Attığın zaman sen atmadın, Allah attı” (Enfâl 8/17): atış Hz. Peygamber'e, kumun düşmanın gözüne ulaşması Allah'a nispet edilmiştir. Müellif, bu âyetten kulun fiilinin faili olmadığı sonucunu çıkaranları yanlış bulur.",tur:"kitap",ref:"C3 s. 226"},
+ {t:"Zafer sayı çokluğuyla değil, Allah'a tevekkülle kazanılır; münafıklar “Bunları dinleri aldattı” demişti (Enfâl 8/49).",tur:"kitap",ref:"C3 s. 225"},
+ {t:"Mübâreze (savaştan önce teke tek çarpışma) cahiliyede de bilinen bir usuldü ve Bedir'de uygulandı.",tur:"kitap",ref:"C3 s. 223 dipnot 22"}
+ ],
+ ihtilaf:[
+ "Âl-i İmrân'daki 3000 ve 5000 melek: bir görüşe göre Uhud'da ve şarta bağlıydı (Dahhâk, Mukâtil); diğerine göre Bedir'deydi (İbn Abbas, Mücâhid, Katâde). Bedir'deki yardım Enfâl'de bin melektir. Müellif Uhud görüşünün delillerini uzun anlatır ve “Allah en iyisini bilir” der.",
+ "Hamza'nın öldürdüğü: Utbe veya Şeybe."
+ ]},
+
+{id:"bedir4",donem:"bedir",zaman:"Savaşın sonu ve dönüş (Şevval'e kadar)",yas:"54",hyil:"2",baslik:"Ebû Cehil'in sonu, Kalîb kuyusu ve dönüş",ref:"C3 s. 228–231",
+ metin:[
+ "Kureyş kaçınca Hz. Peygamber “Ebû Cehil ne oldu?” diye sordu. {k:ibnmesud|İbn Mes'ûd} onu Afrâ'nın iki oğlu tarafından ağır yaralanmış buldu ve öldürdü. Hz. Peygamber “Bu, bu ümmetin Firavun'u idi” dedi.",
+ "{k:abdurrahmanavf|Abdurrahman b. Avf}, {k:umeyye|Ümeyye b. Halef} ile oğlunu esir almıştı. Ümeyye'nin Mekke'de işkence ettiği {k:bilal|Bilâl} onu görünce “Küfrün başı Ümeyye! O kurtulursa ben kurtulmayayım” diye bağırdı; Ensâr'dan bir grupla birlikte onu öldürdüler.",
+ "Ölülerin bir kuyuya atılmasını emretti. Sonra onlara “Ey Utbe, ey Şeybe… Rabbinizin size vaat ettiğini gerçek buldunuz mu? Ben Rabbimin bana vaat ettiğini gerçek buldum” diye seslendi. Bedir'de üç gün kaldı.",
+ "Dönüşte ganimeti Safrâ'da paylaştırdı. Nadr b. Hâris'i orada, Ukbe b. Ebî Muayt'ı Irkuzzabye'de öldürttü. Medine'ye muzaffer girdi; Medinelilerin çoğu müslüman oldu, {k:abdullahubeyy|Abdullah b. Übeyy} ve yandaşları da görünüşte İslâm'a girdi.",
+ "Bedir'e 310 küsur kişi katıldı: 86'sı Muhâcir, 61'i Evs, 170'i Hazrec. On dört kişi şehit oldu: 6 Muhâcir, 6 Hazrec, 2 Evs. Bedir ve esirlerle ilgili işler Şevval'de bitti."
+ ],
+ hadis:[
+ {t:"Hz. Peygamber Ebû Cehil'in cesedini görünce: “Bu, bu ümmetin Firavun'u idi.”",s:"Buhârî 64/7; Müslim 1800 (özetle)",d:"sahih"},
+ {t:"Ömer: “Ruhu olmayan cesetlere mi sesleniyorsun?” Hz. Peygamber: “Canım elinde olana yemin olsun ki siz söylediklerimi onlardan daha iyi işitmiyorsunuz; fakat cevap veremezler.”",s:"Buhârî 64/7; Müslim 2874",d:"sahih"},
+ {t:"Bir topluluğa galip gelince onların yerinde üç gün kalırdı.",s:"Buhârî 64/36 (Ebû Talha'dan)",d:"sahih"},
+ {t:"Ukkâşe'nin kılıcı kırılınca Hz. Peygamber'in verdiği odun dalı elinde parlak bir kılıca dönüştü.",s:"İbn Hişâm 1/637. Mütercim: İbn İshak'tan senedsiz",d:"zayif"}
+ ],
+ fikih:[
+ {t:"Galip gelinen yerde üç gün kalmak Hz. Peygamber'in âdetiydi.",tur:"kitap",ref:"C3 s. 230"},
+ {t:"Ganimet, savaş alanından ayrıldıktan sonra Safrâ'da paylaştırıldı.",tur:"kitap",ref:"C3 s. 231"},
+ {t:"Evs'in sayısının daha az olmasının sebebi, evlerinin Medine'nin yukarısında olması ve çağrının ansızın gelmesidir; Hz. Peygamber “Yalnız bineği hazır olan gelsin” demiş ve bineğine gitmek için mühlet isteyenleri beklememişti.",tur:"kitap",ref:"C3 s. 231"}
+ ]},
+
+{id:"esirler",donem:"bedir",zaman:"Bedir dönüşü",yas:"54",hyil:"2",baslik:"Bedir esirleri ve fidye",ref:"C3 s. 143–147",
+ kron:"Kitap esirler meselesini Bedir anlatımında değil, daha önce Cihad dönemi bölümünde, savaş hükümleri arasında (s. 143) anlatır.",
+ metin:[
+ "Hz. Peygamber Bedir esirleri hakkında istişare etti. {k:ebubekir|Ebû Bekir}: fidye alınmasını, bunun düşmana karşı güç olacağını, belki Allah'ın onları İslâm'a ileteceğini söyledi. {k:omer|Ömer}: “Onlar küfrün önderleri, boyunlarını vuralım” dedi. Hz. Peygamber Ebû Bekir'in görüşüne meyletti.",
+ "Ertesi gün Ömer, Hz. Peygamber ile Ebû Bekir'i ağlarken buldu. Hz. Peygamber, arkadaşlarının fidye almayı önermesi yüzünden onların uğrayacağı azabın şu ağaçtan daha yakın gösterildiğini söyledi. “Yeryüzünde ağır basıncaya kadar esir almak hiçbir peygambere yaraşmaz” âyeti (Enfâl 8/67) indi.",
+ "Ensâr, amcası {k:abbas|Abbas}'ın fidyesini bırakmak için izin isteyince “Ondan bir dirhem bile bırakmayın” dedi. Malı olmayan bazı esirlerin Ensâr çocuklarına okuma yazma öğretmeleri karşılığında serbest bırakıldığı da rivayet edilir. Ukbe b. Ebî Muayt ve Nadr b. Hâris, şiddetli düşmanlıkları yüzünden öldürüldü."
+ ],
+ hadis:[
+ {t:"“Mut'im b. Adî hayatta olsaydı da şu kokuşmuş adamlar hakkında benimle konuşsaydı, onları onun hatırına bırakırdım.”",s:"Buhârî 57/16, 64/12",d:"sahih"},
+ {t:"Ebû Bekir ve Ömer'in görüşleri, Hz. Peygamber'in ağlaması ve Enfâl 8/67'nin inmesi.",s:"Müslim 1763; Ahmed 1/30–31. Mütercim: senedi hasen",d:"sahih"},
+ {t:"Abbas'ın fidyesi için: “Ondan bir tek dirhem bile bırakmayın.”",s:"Buhârî 46/11, 64/11",d:"sahih"},
+ {t:"Malı olmayan esirlerin Ensâr çocuklarına okuma yazma öğreterek serbest bırakılması.",s:"Ahmed 1/247. Mütercim: senedi zayıf",d:"zayif"},
+ {t:"“Kim anne ile çocuğunun arasını ayırırsa Allah da kıyamet günü onunla sevdiklerinin arasını ayırır.”",s:"Ahmed 5/413; Tirmizî 1566. Mütercim: hadis sahih",d:"sahih"}
+ ],
+ fikih:[
+ {t:"Esirlere dört türlü muamele yapılırdı: karşılıksız salıvermek, öldürmek, mal karşılığı fidye ile bırakmak ve müslüman esirlerle değiştirmek. Hepsi maslahat gereği yapılmıştır.",tur:"kitap",ref:"C3 s. 143"},
+ {t:"Mal karşılığı fidye caiz olduğu gibi emek (okuma yazma öğretmek) karşılığı salıvermek de caizdir.",tur:"kitap",ref:"C3 s. 145"},
+ {t:"Esir anne ile çocuğu ayrılmaz; esirler gelince aile fertleri hep birlikte birine verilirdi.",tur:"kitap",ref:"C3 s. 147"},
+ {t:"Esir alınmadan önce müslüman olan köle yapılmazdı.",tur:"kitap",ref:"C3 s. 145"}
+ ],
+ ihtilaf:["Hangi görüş daha isabetliydi: bir grup bu hadis sebebiyle Ömer'in görüşünü tercih etti. Diğer grup Ebû Bekir'inkini tercih etti: iş onun görüşü üzerine karar kıldı, fidye daha önce helal kılınmıştı, rahmet gazaba galiptir, esirlerin çoğu müslüman oldu ve fidye müslümanlara güç verdi. Müellif ikinci grubun gerekçelerini uzunca aktarır."]},
+
+{id:"kudr",donem:"bedirsonra",zaman:"Bedir'den 7 gün sonra ve 2 ay sonra",yas:"54",hyil:"2",baslik:"Küdr ve Sevik gazveleri",ref:"C3 s. 233–234",
+ kron:"Kitap bu bölümde gazveleri Küdr, Sevik, Gatafan, Bahran, Kaynuka sırasıyla sayar. Ama başka bir yerde (s. 165) Kaynuka'yı hicretin 20. ayına, Şevval ortasına tarihler; bu tarihe göre Kaynuka, Küdr ile Sevik arasına düşer.",
+ metin:[
+ "Bedir işlerini bitirdikten yedi gün sonra Hz. Peygamber Süleymoğulları üzerine çıktı ve {y:kudr|Küdr} denilen suya kadar gitti; orada üç gün kaldı, savaş olmadı.",
+ "Bedir'den dönen Ebû Süfyân, Hz. Peygamber ile savaşıncaya kadar başını yıkamamayı adadı. 200 kişiyle Medine yakınındaki Urayd'a geldi, hurma fidanlarını kesti ve Ensâr'dan bir sahâbî ile müttefikini öldürüp döndü. Hz. Peygamber peşine düştü; kaçarken yüklerini hafifletmek için sevik (kavut) torbalarını attılar, müslümanlar bunları topladı. Bu yüzden gazveye Sevik gazvesi dendi. Bedir'den iki ay sonra oldu."
+ ],
+ fikih:[{t:"Bu iki gazvede kitapta ayrıca fıkhî bir sonuç belirtilmez.",tur:"cikarim"}]},
+
+{id:"kaynuka",donem:"bedirsonra",zaman:"Hicretin 20. ayı, Şevval ortası, cumartesi",yas:"54",hyil:"2",baslik:"Kaynukaoğulları anlaşmayı bozuyor",ref:"C3 s. 165–166, 234",
+ metin:[
+ "Barış anlaşmasına rağmen Kaynukaoğulları Bedir'den sonra Hz. Peygamber'e savaş açtı; Bedir zaferi onları kıskandırmıştı. Onlar Medine yahudilerinin en cesurlarıydı ve {k:abdullahubeyy|Abdullah b. Übeyy}'in müttefikiydiler. Hz. Peygamber'in savaştığı ilk yahudi kabilesidir.",
+ "Sancağı {k:hamza|Hamza} taşıdı, Medine'de {k:ebulubabe|Ebû Lübâbe} vekil kaldı. Kaleleri Zilkade hilâline kadar on beş gece kuşatıldı. Kalplerine korku düştü ve Hz. Peygamber'in hükmüne teslim oldular.",
+ "Abdullah b. Übeyy onlar için ısrarla aracı oldu. Hz. Peygamber onları ona bağışladı; Medine'den çıkmalarını ve yakınına yerleşmemelerini emretti. Şam bölgesindeki Ezriât'a gittiler, çoğu çok geçmeden orada öldü. Kuyumculuk ve ticaretle uğraşırlardı."
+ ],
+ fikih:[
+ {t:"Anlaşmayı bozan kabileye savaş açılabilir. Teslim olunca hükmü Hz. Peygamber verdi: canları bağışlanıp sürgün edildiler.",tur:"kitap",ref:"C3 s. 165–166"},
+ {t:"Ganimetin beşte biri ayrıldı; Hz. Peygamber kendisi için üç yay, iki zırh, üç kılıç ve üç mızrak aldı. Ganimeti toplamakla Muhammed b. Mesleme görevlendirildi.",tur:"kitap",ref:"C3 s. 166"},
+ {t:"Teslim olanların elleri arkadan bağlandı.",tur:"kitap",ref:"C3 s. 166"}
+ ],
+ ihtilaf:["Savaşçı sayısı: 700 (s. 234) veya 600 kadar (s. 166).","Tarih: s. 165'te hicretin 20. ayı, Şevval; s. 234'te Bahran gazvesinden sonra sayılır."]},
+
+{id:"gatafan",donem:"bedirsonra",zaman:"Hicrî 3. yıl, Safer–Cemâziyelevvel",yas:"55",hyil:"3",baslik:"Gatafan ve Bahran gazveleri",ref:"C3 s. 234",
+ metin:[
+ "Hz. Peygamber Zilhicce'nin kalan günlerini Medine'de geçirdikten sonra Gatafanlılarla karşılaşmak için Necid'e gitti. Medine'de {k:osman|Osman b. Affân} vekil kaldı. Hicretin 3. yılının Safer ayının tamamını orada geçirdi; savaş olmadı.",
+ "Rebîulevvel'i Medine'de geçirdi, sonra Kureyş'le karşılaşmak niyetiyle Hicaz'da Fur' yakınındaki Bahran madenine gitti. Medine'de İbn Ümmi Mektûm vekil kaldı. Rebîulâhir ve Cemâziyelevvel'i orada geçirdi; savaş olmadı."
+ ],
+ fikih:[{t:"Bu iki gazvede kitapta ayrıca fıkhî bir sonuç belirtilmez.",tur:"cikarim"}]},
+
+{id:"kab",donem:"bedirsonra",zaman:"Bedir'den sonra (kitapta yıl yok)",yas:"~55",hyil:"3",baslik:"Ka'b b. Eşref'in öldürülmesi",ref:"C3 s. 235",
+ kron:"Kitap bu olaya yıl vermez; Bedir sonrası gazveler arasında, Uhud'dan hemen önce anlatır.",
+ metin:[
+ "{k:kabesref|Ka'b b. Eşref} annesi Nadiroğullarından bir yahudiydi. Hz. Peygamber'e çok eziyet ederdi; şiirlerinde sahâbe hanımlarını dile dolardı. Bedir'den sonra Mekke'ye gidip Kureyş'i müslümanlara karşı kışkırttı, sonra Medine'ye döndü.",
+ "Hz. Peygamber “Ka'b b. Eşref'i kim öldürür? O Allah'ı ve Rasûlünü incitti” dedi. {k:muhammedmesleme|Muhammed b. Mesleme}, Abbâd b. Bişr, Ka'b'ın süt kardeşi Ebû Nâile, Hâris b. Evs ve Ebû Abs öne çıktı. Hz. Peygamber onlara Ka'b'ı aldatmak için istedikleri sözü söylemelerine izin verdi ve onları Bakî'ye kadar uğurladı.",
+ "Ebû Nâile, geçim sıkıntısından şikâyet edip silahlarını rehin bırakarak yiyecek almak istedi. Ka'b kalesinden inince kılıçlarını çektiler; Muhammed b. Mesleme onu öldürdü. Döndüklerinde Hz. Peygamber namaz kılıyordu; yaralanan Hâris b. Evs'in yarasına tükrüğünü sürdü, iyileşti."
+ ],
+ hadis:[{t:"“Ka'b b. Eşref'i kim öldürür? Çünkü o Allah'ı ve Rasûlünü incitti.”",s:"Buhârî 64/15; Müslim 1801; Ebû Dâvûd 2678",d:"sahih"}],
+ fikih:[
+ {t:"Allah'ı ve Rasûlünü inciten, ahdini bozup düşmanı kışkırtan kimse öldürülebilir. Hz. Peygamber bundan sonra anlaşmalarını bozan ve Allah ve Rasûlü ile savaşan yahudilerden ele geçirilenlerin öldürülmesine izin verdi.",tur:"kitap",ref:"C3 s. 235"},
+ {t:"Hz. Peygamber, düşmanı aldatmak için istedikleri sözü söylemelerine izin verdi: savaşta düşmana karşı hile caizdir.",tur:"kitap",ref:"C3 s. 235"}
+ ]}
+);
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DER={sahih:"Sahih",hasen:"Hasen",zayif:"Zayıf"};
+const refTxt=r=>r?r.replace(/C1/g,"Cilt 1,").replace(/C3/g,"Cilt 3,"):"";
+const norm=s=>String(s).toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"");
+const RE=/\{([ky]):([a-z0-9_]+)(?:\|([^}]+))?\}/g;
+function link(t){return esc(t).replace(RE,(m,tp,id,l)=>{const o=(tp==="k"?K:Y)[id];if(!o)return l||id;return `<span class="${tp}" data-${tp}="${id}" role="button" tabindex="0">${l||esc(o.ad)}</span>`;});}
+function duz(t){return String(t).replace(RE,(m,tp,id,l)=>l||((tp==="k"?K:Y)[id]||{}).ad||id);}
+function anilan(c,tp){const s=JSON.stringify(c),out=[];let m;const re=new RegExp(RE.source,"g");while((m=re.exec(s))){if(m[1]===tp&&!out.includes(m[2])&&(tp==="k"?K:Y)[m[2]])out.push(m[2]);}return out;}
+function kartlarda(tp,id){const re=new RegExp("\\{"+tp+":"+id+"[|}]");return KARTLAR.map((c,i)=>[c,i]).filter(([c])=>re.test(JSON.stringify(c)));}
+function zincir(id){const o=[];let p=K[id],g=0;while(p&&p.baba&&g++<40){o.push(p.baba);p=K[p.baba];}return o;}
+function cocuk(id){return Object.keys(K).filter(k=>K[k].baba===id||K[k].anne===id);}
+
+/* dönem renkleri: her bölüm ayrı renk */
+const RENK={once:"#6E5A8E",cocukluk:"#D98A2B",genclik:"#B8506E",gizli:"#2F7D68",acik:"#C2553A",boykot:"#8C6A3A",taif:"#4677A8",medine:"#2E9A96",hicret:"#1F3A78",medine1:"#5D8A35",gazve:"#B0602A",bedir:"#9E3333",bedirsonra:"#4F6670"};
+const DON={};DONEMLER.forEach((d,j)=>{d.no=j+1;d.renk=RENK[d.id]||"#555";d.kartlar=KARTLAR.map((c,i)=>c.donem===d.id?i:-1).filter(i=>i>=0);DON[d.id]=d;});
+const renk=i=>DON[KARTLAR[i].donem].renk;
+const iki=n=>String(n).padStart(2,"0");
+
+/* ---------- aralıklı tekrar (Leitner kutuları) ---------- */
+const GUN=86400000, ARALIK=[0,1,3,7,16,35]; // kutu → gün
+const ANAHTAR="siyer-kartlari-tekrar-v1";
+let kalici=true, D={kart:{},ayar:{on:"baslik"}};
+try{const s=localStorage.getItem(ANAHTAR);if(s)D=Object.assign(D,JSON.parse(s));}catch(e){kalici=false;}
+function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify(D));}catch(e){}}
+/* hesap ile eşitleme: telefon ve bilgisayarda aynı ilerleme */
+let DB=null, UID=null, bulut=false;
+function bulutYaz(id){ if(!DB||!UID) return; const s=D.kart[id]; const ref=DB.doc("data/users/"+UID+"/"+id); (s?ref.set(s):ref.delete()).catch(()=>{}); }
+(async()=>{ try{
+  if(!window.claude||!claude.use) return;
+  const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]); if(!db||!user) return;
+  const uid=await user.id(); if(!uid) return; DB=db; UID=uid;
+  const snap=await db.collection("data/users/"+uid).get();
+  const uzak={}; snap.docs.forEach(d=>{uzak[d.id]=d.data();});
+  const ids=new Set(KARTLAR.map(c=>c.id)); let degisti=false;
+  Object.keys(uzak).forEach(id=>{ if(!ids.has(id)) return; const u=uzak[id],l=D.kart[id]; if(!l||(u.son||0)>(l.son||0)){D.kart[id]=Object.assign({},u);degisti=true;} });
+  if(!snap.metadata||!snap.metadata.fromCache){ Object.keys(D.kart).forEach(id=>{ const u=uzak[id],l=D.kart[id]; if(!u||(l.son||0)>(u.son||0)) bulutYaz(id); }); }
+  bulut=true; kalici=true; kaydet(); if(degisti||true){ if(!$("#calis").classList.contains("on")) ciz(); }
+ }catch(e){} })();
+const durum=id=>D.kart[id]||null;
+const vadeli=id=>{const s=durum(id);return s&&s.b>0&&s.due<=Date.now();};
+const yeni=id=>!durum(id);
+const ogrenildi=id=>{const s=durum(id);return s&&s.b>=3;};
+function sonraki(b,cevap){ if(cevap==="yok")return "şimdi"; if(cevap==="zor")return "1 gün"; const nb=Math.min((b||0)+1,5); return ARALIK[nb]+" gün"; }
+function puanla(id,cevap){
+  const s=durum(id)||{b:0,due:0}; const now=Date.now();
+  if(cevap==="bil"){s.b=Math.min(s.b+1,5);s.due=now+ARALIK[s.b]*GUN;}
+  else if(cevap==="zor"){s.b=Math.max(s.b,1);s.due=now+GUN;}
+  else {s.b=1;s.due=now;}
+  s.son=now; D.kart[id]=s; kaydet(); bulutYaz(id);
+}
+
+/* ---------- uygulama durumu ---------- */
+const S={v:"tekrar",q:"",qk:"",qy:""};
+const YENI_LIMIT=10;
+function kuyruk(donem){
+  const ids=(donem?DON[donem].kartlar:KARTLAR.map((c,i)=>i));
+  const v=ids.filter(i=>vadeli(KARTLAR[i].id));
+  let y=ids.filter(i=>yeni(KARTLAR[i].id)); if(!donem) y=y.slice(0,YENI_LIMIT);
+  return [...v,...y].sort((a,b)=>a-b);
+}
+
+function git(v){S.v=v;ciz();window.scrollTo(0,0);}
+function ciz(){
+  document.querySelectorAll(".menu button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===S.v));
+  const a=$("#app");
+  a.innerHTML=`<header class="ust"><div class="logo">ZÂDÜ'L-MEÂD<span>السيرة</span></div><div class="say">${KARTLAR.length} KART · ${DONEMLER.length} DÖNEM</div></header>`+
+   (S.v==="tekrar"?tekrarV():S.v==="kartlar"?kartlarV():S.v==="kisiler"?kisilerV():yerlerV());
+  const inp=a.querySelector("input[data-q]"); if(inp){inp.oninput=e=>{S[inp.dataset.q]=e.target.value;const p=e.target.selectionStart;ciz();const n=$("#app input[data-q]");n.focus();n.setSelectionRange(p,p);};}
+}
+
+function tekrarV(){
+  const ids=KARTLAR.map(c=>c.id);
+  const nV=ids.filter(vadeli).length, nY=ids.filter(yeni).length, nO=ids.filter(ogrenildi).length;
+  const q=kuyruk();
+  const tiles=DONEMLER.map(d=>{const ks=d.kartlar.map(i=>KARTLAR[i].id);const o=ks.filter(ogrenildi).length,g=ks.filter(id=>!yeni(id)&&!ogrenildi(id)).length,vd=ks.filter(vadeli).length;
+    return `<button class="dk" style="--c:${d.renk}" data-donem="${d.id}"><span class="no">${iki(d.no)}</span>${vd?`<span class="rak">${vd} tekrar</span>`:""}<span><b>${esc(d.ad)}</b><small>${esc(d.aralik)} · ${ks.length} kart</small><span class="cubuk"><i style="width:${o/ks.length*100}%"></i><i class="y" style="width:${g/ks.length*100}%"></i></span></span></button>`;}).join("");
+  return `<h1>Tekrar</h1><p class="alt-b">Kartı gör, hatırlamaya çalış, çevir. Bildiğin kart daha seyrek, bilmediğin daha sık gelir.</p>
+  <div class="ozet"><div><b>${nV}</b><small>Tekrarı gelen</small></div><div><b>${nY}</b><small>Yeni</small></div><div><b>${nO}</b><small>Öğrenildi</small></div></div>
+  <button class="basla" data-basla="1" ${q.length?"":"disabled"}><span>${q.length?"Tekrara başla":"Bugünlük bitti"}</span><i>${q.length} kart</i></button>
+  <p class="not">Tümünden başlayınca en çok ${YENI_LIMIT} yeni kart gelir. Bir dönemi tek başına çalışmak için aşağıdan seç.${bulut?" İlerlemen hesabına kaydediliyor; telefonda ve bilgisayarda aynı.":kalici?" İlerleme bu cihazda saklanıyor.":" Bu tarayıcı ilerlemeyi saklamıyor; sayfa kapanınca sıfırlanır."}</p>
+  <div class="et">Dönemler · kronolojik</div><div class="donemler">${tiles}</div>
+  <div class="et">Ön yüzde ne görünsün</div>
+  <div class="ayar"><button data-on="baslik" aria-pressed="${D.ayar.on==="baslik"}">Olayın adı → ayrıntıyı hatırla</button><button data-on="tarih" aria-pressed="${D.ayar.on==="tarih"}">Tarih → olayı hatırla</button></div>
+  <div class="et">Kaynak</div><p class="not" style="margin-top:0">${esc(ESER)}. Hadis dereceleri mütercim notlarından. Kesikli çerçeve: kitapta açıkça yok.</p>
+  <div class="ayar" style="margin:12px 0 10px"><button data-sifirla="1">İlerlemeyi sıfırla</button></div>`;
+}
+
+function kutuHTML(id){const s=durum(id),b=s?s.b:0;return `<span class="kut">${[1,2,3,4,5].map(n=>`<i class="${n<=b?"on":""}"></i>`).join("")}</span>`;}
+function kartlarV(){
+  const q=norm(S.q);let son=null,h="";
+  KARTLAR.forEach((c,i)=>{ if(q&&!norm(duz(JSON.stringify(c))).includes(q))return; const d=DON[c.donem];
+    if(c.donem!==son){h+=`<div class="dbas" style="--c:${d.renk}"><span>${iki(d.no)}</span><b>${esc(d.ad)}</b><small>${esc(d.aralik)}</small></div>`;son=c.donem;}
+    h+=`<button class="sat" style="--c:${d.renk}" data-gez="${i}"><span class="d"></span><b>${esc(c.baslik)}</b><small>${esc(c.zaman)}</small>${kutuHTML(c.id)}</button>`;});
+  return `<h1>Kartlar</h1><p class="alt-b">Sırayla gezmek için bir karta dokun; kaydırarak ilerle.</p>
+  <label class="ara"><input type="search" data-q="q" placeholder="Kartlarda ara: isim, yer, hüküm…" value="${esc(S.q)}"></label>${h||`<div class="bos">“${esc(S.q)}” hiçbir kartta geçmiyor.</div>`}`;
+}
+function kisilerV(){
+  const q=norm(S.qk);const ids=Object.keys(K).filter(id=>!q||norm(K[id].ad+" "+(K[id].ozet||"")).includes(q)).sort((a,b)=>K[a].ad.localeCompare(K[b].ad,"tr"));
+  return `<h1>Kişiler</h1><p class="alt-b">${Object.keys(K).length} kişi, şecereleriyle.</p><label class="ara"><input type="search" data-q="qk" placeholder="Kişi ara…" value="${esc(S.qk)}"></label>`+
+   ids.map(id=>{const n=kartlarda("k",id).length;return `<button class="sat" style="--c:var(--kisi)" data-k="${id}"><span class="d"></span><b>${esc(K[id].ad)}</b><small>${esc(refTxt(K[id].ref))}</small><span class="kut">${n?n+" kart":""}</span></button>`;}).join("");
+}
+function yerlerV(){
+  const q=norm(S.qy);const ids=Object.keys(Y).filter(id=>!q||norm(Y[id].ad+" "+(Y[id].ozet||"")).includes(q)).sort((a,b)=>Y[a].ad.localeCompare(Y[b].ad,"tr"));
+  return `<h1>Yerler</h1><p class="alt-b">Olayların geçtiği ${Object.keys(Y).length} yer.</p><label class="ara"><input type="search" data-q="qy" placeholder="Yer ara…" value="${esc(S.qy)}"></label>`+
+   ids.map(id=>{const n=kartlarda("y",id).length;return `<button class="sat" style="--c:var(--yer)" data-y="${id}"><span class="d"></span><b>${esc(Y[id].ad)}</b><small>${esc(refTxt(Y[id].ref))}</small><span class="kut">${n?n+" kart":""}</span></button>`;}).join("");
+}
+
+/* ---------- kart yüzleri ---------- */
+function tagler(c){return `<div class="tagler"><span><em>Zaman</em>${esc(c.zaman)}</span>${c.yas&&c.yas!=="—"?`<span><em>Yaşı</em>${esc(c.yas)}</span>`:""}${c.nyil?`<span><em>Nübüvvet</em>${esc(c.nyil)}. yıl</span>`:""}${c.hyil?`<span><em>Hicrî</em>${esc(c.hyil)}. yıl</span>`:""}</div>`;}
+function onYuz(i,mod){
+  const c=KARTLAR[i],d=DON[c.donem];
+  const tarihMod=mod==="tarih";
+  return `<div class="yuz on-y"><div class="ust2"><span>${iki(d.no)} · ${esc(d.ad)}</span><span>${iki(i+1)}/${KARTLAR.length}</span></div>
+   <div class="orta">${c.konu?`<span><span class="konu">KONU</span></span>`:""}
+   ${tarihMod?`<div class="soru">Bu zamanda ne oldu?</div>${tagler(c).replace('class="tagler"','class="tagler" style="margin-top:0;font-size:18px"')}`:`<h2>${esc(c.baslik)}</h2>${tagler(c)}`}
+   </div><div class="ipucu">${tarihMod?"Olayı hatırla, sonra çevir":"Ayrıntıları hatırla, sonra çevir"} · dokun</div></div>`;
+}
+function arkaYuz(i){
+  const c=KARTLAR[i],d=DON[c.donem];
+  const ks=anilan(c,"k"),ys=anilan(c,"y");
+  const had=(c.hadis||[]).map(h=>`<div class="ek"><span class="kod ${h.d}">${DER[h.d]||h.d}</span>${link(h.t)}<small>${esc(h.s)}</small></div>`).join("");
+  const fik=(c.fikih||[]).map(f=>f.tur==="kitap"?`<div class="ek"><span class="kod kitap">Kitaptan</span>${link(f.t)}<small>${esc(refTxt(f.ref))}</small></div>`:`<div class="ek cik"><span class="kod">Kitapta açıkça yok</span>${link(f.t)}</div>`).join("");
+  const iht=(c.ihtilaf||[]).map(t=>`<div class="ek">${link(t)}</div>`).join("");
+  return `<div class="yuz arka" style="--c:${d.renk}"><div class="bant"><small>${iki(d.no)} · ${esc(d.ad)} · ${esc(c.zaman)}</small><h3>${esc(c.baslik)}</h3></div>
+  <div class="ic">${c.kron?`<div class="kron"><span class="kod">Kronoloji notu</span>${link(c.kron)}</div>`:""}
+   ${c.metin.map(p=>`<p>${link(p)}</p>`).join("")}
+   ${ks.length||ys.length?`<div class="cipler">${ks.map(k=>`<button data-k="${k}" style="--cc:var(--kisi)">${esc(K[k].ad)}</button>`).join("")}${ys.map(k=>`<button data-y="${k}" style="--cc:var(--yer)">${esc(Y[k].ad)}</button>`).join("")}</div>`:""}
+   ${had?`<details><summary>Hadis ve rivayetler<small>${c.hadis.length}</small></summary>${had}</details>`:""}
+   ${fik?`<details open><summary>Fıkhî dersler<small>${c.fikih.length}</small></summary>${fik}</details>`:""}
+   ${iht?`<details><summary>Görüş ayrılıkları<small>${c.ihtilaf.length}</small></summary>${iht}</details>`:""}
+   <div class="kaynak">Kaynak: ${esc(refTxt(c.ref))}</div></div></div>`;
+}
+
+/* ---------- çalışma / gezme ekranı ---------- */
+const C={mod:"tekrar",q:[],pos:0,cevrik:false,toplam:0,bitti:0};
+function ac(mod,q,pos=0){C.mod=mod;C.q=q.slice();C.pos=pos;C.cevrik=false;C.toplam=q.length;C.bitti=0;$("#calis").classList.add("on");document.body.style.overflow="hidden";cizC();}
+function kapatC(){$("#calis").classList.remove("on");document.body.style.overflow="";ciz();}
+function cizC(yok){
+  const sahne=$("#sahne"),alt=$("#calt");
+  if(C.mod==="tekrar"&&!C.q.length){
+    $("#ilerle").style.width="100%";$("#sy").textContent="";
+    sahne.innerHTML=`<div class="bitti"><b>Tamam</b><p>Bu tur bitti. ${C.toplam} kart gözden geçti.<br>Tekrarı gelen kartlar zamanı gelince yine çıkacak.</p></div>`;
+    alt.innerHTML=`<button class="b-cevir" data-kapat="1">Kapat</button>`;return;}
+  const i=C.mod==="tekrar"?C.q[0]:C.pos; const c=KARTLAR[i];
+  $("#calis").style.setProperty("--c",renk(i));
+  if(C.mod==="tekrar"){$("#ilerle").style.width=(C.bitti/Math.max(C.toplam,1)*100)+"%";$("#sy").textContent=`${C.q.length} kaldı`;}
+  else{$("#ilerle").style.width=((i+1)/KARTLAR.length*100)+"%";$("#sy").textContent=`${i+1}/${KARTLAR.length}`;}
+  sahne.innerHTML=`<div class="kart ${C.cevrik?"dondu":""} ${yok?"anim":""}" id="kart" style="--c:${renk(i)}">${onYuz(i,C.mod==="tekrar"?D.ayar.on:"baslik")}${arkaYuz(i)}</div>`;
+  if(C.mod==="tekrar"){
+    const b=(durum(c.id)||{}).b||0;
+    alt.innerHTML=C.cevrik?`<button class="b-yok" data-cevap="yok">Bilmedim<small>${sonraki(b,"yok")}</small></button><button class="b-zor" data-cevap="zor">Zor<small>${sonraki(b,"zor")}</small></button><button class="b-bil" data-cevap="bil">Bildim<small>${sonraki(b,"bil")}</small></button>`
+      :`<button class="b-cevir" data-cevir="1">Çevir</button>`;
+  } else {
+    alt.innerHTML=`<button class="b-gez" data-adim="-1" ${i===0?"disabled":""}>‹ Önceki</button><button class="b-cevir" data-cevir="1">${C.cevrik?"Ön yüz":"Çevir"}</button><button class="b-gez" data-adim="1" ${i===KARTLAR.length-1?"disabled":""}>Sonraki ›</button>`;
+  }
+}
+function cevir(){C.cevrik=!C.cevrik;const k=$("#kart");if(k){k.classList.remove("anim");void k.offsetWidth;k.classList.toggle("dondu",C.cevrik);k.classList.add("anim");}
+  if(C.mod==="tekrar"&&C.cevrik)cizC(true); else if(C.mod!=="tekrar"){const b=$("#calt [data-cevir]");if(b)b.textContent=C.cevrik?"Ön yüz":"Çevir";}}
+function cevap(x){const i=C.q.shift();puanla(KARTLAR[i].id,x);
+  if(x==="yok"){C.q.splice(Math.min(3,C.q.length),0,i);} else C.bitti++;
+  C.cevrik=false;cizC(true);}
+function adim(n){const y=C.pos+n;if(y<0||y>=KARTLAR.length)return;C.pos=y;C.cevrik=false;cizC(true);}
+
+/* kaydırma: gezme modunda sola/sağa */
+let tx=0,ty=0;
+$("#sahne").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+$("#sahne").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&C.mod==="gez")adim(dx<0?1:-1);},{passive:true});
+
+/* ---------- alt panel ---------- */
+let yigin=[];
+function sheet(it,ekle=true){if(ekle)yigin.push(it);const sh=$("#sheet");
+  sh.innerHTML=`<div class="tut"></div><div class="ustp">${yigin.length>1?`<button data-geri="1">‹ Geri</button>`:"<span></span>"}<button data-skapat="1">Kapat</button></div>`+(it.t==="k"?kisiHTML(it.id):yerHTML(it.id));
+  sh.classList.add("on");$("#perde").classList.add("on");sh.setAttribute("aria-hidden","false");sh.scrollTop=0;}
+function sKapat(){yigin=[];$("#sheet").classList.remove("on");$("#perde").classList.remove("on");$("#sheet").setAttribute("aria-hidden","true");}
+function kartListe(cs){return cs.length?`<div class="et" style="margin-top:18px">Geçtiği kartlar · ${cs.length}</div><div class="kl">${cs.map(([c,i])=>`<button data-gez="${i}"><i>${iki(i+1)}</i><span style="color:${renk(i)};margin-right:6px">●</span>${esc(c.baslik)}</button>`).join("")}</div>`:"";}
+function kisiHTML(id){const p=K[id],up=zincir(id).reverse(),kids=cocuk(id);
+  let h=`<h3>${esc(p.ad)}</h3><div class="ref">${esc(refTxt(p.ref))}</div>`;
+  if(p.ozet)h+=`<p>${link(p.ozet)}</p>`;
+  if(p.disi)h+=`<div class="ek cik"><span class="kod">Kitap dışı</span>${esc(p.disi)}</div>`;
+  if(up.length)h+=`<div class="et" style="margin-top:16px">Şecere · ${up.length} kuşak</div><div class="secere">${up.map(a=>`<button data-k="${a}">${esc(K[a].ad)}</button><span class="ok">›</span>`).join("")}<button class="ort">${esc(p.ad)}</button></div>`;
+  if(p.anne&&K[p.anne])h+=`<div class="et" style="margin-top:14px">Annesi</div><div class="secere"><button data-k="${p.anne}">${esc(K[p.anne].ad)}</button></div>`;
+  if(kids.length)h+=`<div class="et" style="margin-top:14px">Çocukları</div><div class="secere">${kids.map(k=>`<button data-k="${k}">${esc(K[k].ad)}</button>`).join("")}</div>`;
+  if(id==="abdulmuttalib")h+=`<p style="font-size:14px;color:#555">Kitaptaki tam liste (Cilt 1, s. 99) · Amcalar: Hamza, Abbas, Ebû Tâlib (Abdümenâf), Ebû Leheb (Abdüluzzâ), Zübeyr, Abdülkâbe, Mukavvim, Dırâr, Kusem, Muğîre (Hacel), Gaydâk; bazıları Avvâm'ı ekler. Halalar: Safiyye, Âtike, Berra, Ervâ, Ümeyme, Ümmü Hakîm el-Beyzâ.</p>`;
+  return h+kartListe(kartlarda("k",id));}
+function yerHTML(id){const p=Y[id];let h=`<h3>${esc(p.ad)}</h3><div class="ref">${esc(refTxt(p.ref))}</div><p>${link(p.ozet)}</p>`;
+  if(p.disi)h+=`<div class="ek cik"><span class="kod">Kitap dışı</span>${esc(p.disi)}</div>`;return h+kartListe(kartlarda("y",id));}
+
+/* ---------- olaylar ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target;let b;
+  if((b=t.closest("[data-k]"))&&!b.classList.contains("ort")){sheet({t:"k",id:b.dataset.k});return;}
+  if((b=t.closest("[data-y]"))){sheet({t:"y",id:b.dataset.y});return;}
+  if(t.closest("[data-skapat]")||t.id==="perde"){sKapat();return;}
+  if(t.closest("[data-geri]")){yigin.pop();sheet(yigin[yigin.length-1],false);return;}
+  if((b=t.closest("[data-gez]"))){sKapat();ac("gez",[],+b.dataset.gez);return;}
+  if(t.closest("[data-kapat]")){kapatC();return;}
+  if(t.closest("[data-cevir]")){cevir();return;}
+  if((b=t.closest("[data-cevap]"))){cevap(b.dataset.cevap);return;}
+  if((b=t.closest("[data-adim]"))){adim(+b.dataset.adim);return;}
+  if(t.closest("#kart")&&!t.closest("details,summary,a,.ic")){cevir();return;}
+  if(t.closest("#kart .ic")&&!C.cevrik){cevir();return;}
+  if((b=t.closest(".menu [data-v]"))){git(b.dataset.v);return;}
+  if(t.closest("[data-basla]")){const q=kuyruk();if(q.length)ac("tekrar",q);return;}
+  if((b=t.closest("[data-donem]"))){const q=kuyruk(b.dataset.donem);ac(q.length?"tekrar":"gez",q,DON[b.dataset.donem].kartlar[0]);return;}
+  if((b=t.closest("[data-on]"))){D.ayar.on=b.dataset.on;kaydet();ciz();return;}
+  if(t.closest("[data-sifirla]")){if(b=t.closest("[data-sifirla]"),b.dataset.emin){const eski=Object.keys(D.kart);D.kart={};kaydet();eski.forEach(bulutYaz);ciz();}else{b.dataset.emin="1";b.textContent="Emin misin? Tekrar dokun";}return;}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){if($("#sheet").classList.contains("on"))sKapat();else if($("#calis").classList.contains("on"))kapatC();return;}
+  if(!$("#calis").classList.contains("on")||$("#sheet").classList.contains("on"))return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();cevir();}
+  else if(C.mod==="gez"&&e.key==="ArrowRight")adim(1);else if(C.mod==="gez"&&e.key==="ArrowLeft")adim(-1);
+  else if(C.mod==="tekrar"&&C.cevrik&&["1","2","3"].includes(e.key))cevap({1:"yok",2:"zor",3:"bil"}[e.key]);
+});
+ciz();
+</script>
+</body>
+</html>

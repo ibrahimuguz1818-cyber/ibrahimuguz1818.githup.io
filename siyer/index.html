@@ -68,16 +68,20 @@ h1{font:400 34px/1 var(--f-disp);text-transform:uppercase;margin:20px 0 4px;lett
 .kut i.on{background:var(--c)}
 .bos{padding:30px 4px;color:var(--muted)}
 /* çalışma ekranı */
-.calis{position:fixed;inset:0;z-index:30;background:#fff;display:none;flex-direction:column;height:100dvh}
+.calis{position:fixed;inset:0;z-index:30;background:var(--c,#111);color:#fff;transition:background .25s;display:none;flex-direction:column;height:100dvh}
 .calis.on{display:flex}
 .c-ust{display:flex;align-items:center;gap:12px;padding:12px 16px 8px;max-width:560px;width:100%;margin:0 auto}
-.c-ust .x{border:0;background:var(--soft);border-radius:50%;width:38px;height:38px;font-size:18px;flex:none}
-.ilerle{flex:1;height:6px;border-radius:9px;background:#EEE;overflow:hidden}
-.ilerle i{display:block;height:100%;background:var(--c);transition:width .3s}
-.c-ust .sy{font:500 12px var(--f-mono);color:var(--muted);flex:none}
-.sahne{flex:1;min-height:0;padding:6px 16px 10px;max-width:560px;width:100%;margin:0 auto}
+.c-ust .x{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;width:38px;height:38px;font-size:18px;flex:none}
+.ilerle{flex:1;height:6px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
+.ilerle i{display:block;height:100%;background:#fff;transition:width .3s}
+.c-ust .sy{font:500 12px var(--f-mono);color:rgba(255,255,255,.85);flex:none}
+.sahne{flex:1;min-height:0;padding:0;max-width:640px;width:100%;margin:0 auto}
 .kart{height:100%;position:relative}
-.yuz{position:absolute;inset:0;border-radius:26px;overflow:hidden}
+.yuz{position:absolute;inset:0;border-radius:0;overflow:hidden}
+@media(min-width:700px){.yuz{border-radius:26px}.sahne{padding:4px 16px}}
+.c-alt .b-cevir{background:#fff;color:var(--c)}
+.c-alt .b-gez{background:rgba(255,255,255,.2);color:#fff}.c-alt .b-gez:disabled{opacity:.4}
+.bitti p{color:rgba(255,255,255,.85)!important}
 .kart .arka{display:none}.kart.dondu .on-y{display:none}.kart.dondu .arka{display:flex}
 .kart.anim .yuz{animation:cev .28s ease}
 @keyframes cev{from{transform:perspective(1200px) rotateY(80deg);opacity:.4}to{transform:none;opacity:1}}
@@ -91,7 +95,7 @@ h1{font:400 34px/1 var(--f-disp);text-transform:uppercase;margin:20px 0 4px;lett
 .tagler em{font-style:normal;opacity:.7;font:500 10px var(--f-mono);text-transform:uppercase;margin-right:5px;letter-spacing:.05em}
 .on-y .ipucu{text-align:center;font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .on-y .konu{display:inline-block;background:#fff;color:var(--c);border-radius:99px;padding:3px 9px;font:500 10px var(--f-mono);margin-bottom:10px;letter-spacing:.06em}
-.arka{background:#fff;border:2px solid var(--c);display:flex;flex-direction:column}
+.arka{background:#fff;color:#111;border:0;display:flex;flex-direction:column}
 .arka .bant{background:var(--c);color:#fff;padding:14px 18px 12px;flex:none}
 .arka .bant small{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .arka .bant h3{margin:4px 0 0;font:400 24px/1.02 var(--f-disp);text-transform:uppercase;letter-spacing:.01em}
@@ -1188,8 +1192,10 @@ function arkaYuz(i){
 
 /* ---------- çalışma / gezme ekranı ---------- */
 const C={mod:"tekrar",q:[],pos:0,cevrik:false,toplam:0,bitti:0};
-function ac(mod,q,pos=0){C.mod=mod;C.q=q.slice();C.pos=pos;C.cevrik=false;C.toplam=q.length;C.bitti=0;$("#calis").classList.add("on");document.body.style.overflow="hidden";cizC();}
-function kapatC(){$("#calis").classList.remove("on");document.body.style.overflow="";ciz();}
+function tamEkran(ac){try{if(ac){const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen)e.requestFullscreen().catch(()=>{});}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}}
+const TEMA=document.querySelector('meta[name="theme-color"]');
+function ac(mod,q,pos=0){tamEkran(true);C.mod=mod;C.q=q.slice();C.pos=pos;C.cevrik=false;C.toplam=q.length;C.bitti=0;$("#calis").classList.add("on");document.body.style.overflow="hidden";cizC();}
+function kapatC(){tamEkran(false);if(TEMA)TEMA.content="#ffffff";$("#calis").classList.remove("on");document.body.style.overflow="";ciz();}
 function cizC(yok){
   const sahne=$("#sahne"),alt=$("#calt");
   if(C.mod==="tekrar"&&!C.q.length){
@@ -1197,7 +1203,7 @@ function cizC(yok){
     sahne.innerHTML=`<div class="bitti"><b>Tamam</b><p>Bu tur bitti. ${C.toplam} kart gözden geçti.<br>Tekrarı gelen kartlar zamanı gelince yine çıkacak.</p></div>`;
     alt.innerHTML=`<button class="b-cevir" data-kapat="1">Kapat</button>`;return;}
   const i=C.mod==="tekrar"?C.q[0]:C.pos; const c=KARTLAR[i];
-  $("#calis").style.setProperty("--c",renk(i));
+  $("#calis").style.setProperty("--c",renk(i));if(TEMA)TEMA.content=renk(i);
   if(C.mod==="tekrar"){$("#ilerle").style.width=(C.bitti/Math.max(C.toplam,1)*100)+"%";$("#sy").textContent=`${C.q.length} kaldı`;}
   else{$("#ilerle").style.width=((i+1)/KARTLAR.length*100)+"%";$("#sy").textContent=`${i+1}/${KARTLAR.length}`;}
   sahne.innerHTML=`<div class="kart ${C.cevrik?"dondu":""} ${yok?"anim":""}" id="kart" style="--c:${renk(i)}">${onYuz(i,C.mod==="tekrar"?D.ayar.on:"baslik")}${arkaYuz(i)}</div>`;

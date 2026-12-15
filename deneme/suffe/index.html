@@ -1302,9 +1302,12 @@ body{letter-spacing:-.01em}
 .pn-gost button.on span,.pn-gost:hover button span{opacity:1;transform:none}
 .pn-gost button:focus-visible{outline:2px solid #111;outline-offset:4px}
 #lib .links .grp button.pn-on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-#lib .links button{transition:filter .4s ease,opacity .4s ease,background .2s,color .2s}
-#lib .links[data-bulanik] button:not(.pn-on){filter:blur(1.4px);opacity:.45}
-#lib .links:hover button,#lib .links:focus-within button{filter:none!important;opacity:1!important}
+#lib .links button{transition:opacity .4s ease,text-shadow .4s ease,color .4s ease,background .2s}
+/* bulanıklık yalnız yazıda (filter Safari/iPad'de kenarlarda renkli çizgi bırakıyor) */
+#lib .links[data-bulanik] .grp button:not(.pn-on){color:transparent;text-shadow:0 0 5px rgba(40,40,40,.6)}
+#lib .links[data-bulanik] > button:not(.pn-on){opacity:.4;color:transparent;text-shadow:0 0 5px rgba(255,255,255,.85)}
+@media (hover:hover){#lib .links:hover .grp button{color:#333;text-shadow:none}#lib .links:hover > button{opacity:1;color:#fff;text-shadow:none}}
+#lib .links:has(:focus-visible) .grp button{color:#333;text-shadow:none}#lib .links:has(:focus-visible) > button{opacity:1;color:#fff;text-shadow:none}
 /* 3) karşılamadaki Okumaya devam et: Hizâne'deki kitap rengi */
 #lib .hero .f7 .pill.fill{background:var(--vz-k,var(--f-koyu,#111))!important;border-color:var(--vz-k,var(--f-koyu,#111))!important;color:#fff}
 #lib .hero .f7 .pill.fill:hover{filter:brightness(.92)}

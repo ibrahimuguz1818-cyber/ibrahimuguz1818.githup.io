@@ -3866,12 +3866,12 @@ function bookStat(b){
     });
     gb.globalAlpha = 1;
     // el yazısıyla imza: karalamanın tam ortasında, altında; şerit açılınca görünür
-    const ix = W * BOL() * .56, iy = H * .5, fs = Math.round(30 * Math.min(1.15, o));
+    const ix = W * BOL() * .56, iy = H * .5, fs = Math.round(13 * Math.min(1.1, o));
     gb.save(); gb.translate(ix, iy); gb.rotate(-.08);
     gb.font = `600 ${fs}px Caveat, "Segoe Script", "Bradley Hand", cursive`; gb.textAlign = 'center'; gb.textBaseline = 'middle';
     const iw = gb.measureText('by İ. Uğuz').width;
-    gb.clearRect(-iw / 2 - 10, -fs * .62, iw + 20, fs * 1.24);
-    gb.fillStyle = '#1F1D1A'; gb.fillText('by İ. Uğuz', 0, 0); gb.restore();
+    gb.clearRect(-iw / 2 - 6, -fs * .6, iw + 12, fs * 1.2);
+    gb.globalAlpha = .38; gb.fillStyle = '#5A5650'; gb.fillText('by İ. Uğuz', 0, 0); gb.restore();
     yazi();
   }
   function kare(t){
@@ -3917,7 +3917,7 @@ function bookStat(b){
   document.addEventListener('visibilitychange', () => { gorunur = !document.hidden; sur(); });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(cv.clientWidth - W) > 2) basla(); }, 200); });
   if (document.readyState === 'complete') basla(); else addEventListener('load', basla);
-  if (document.fonts) { document.fonts.ready.then(() => { if (cizgiler.length) satirlar(); }); if (document.fonts.load) document.fonts.load('600 30px Caveat', 'by İ. Uğuz').then(() => { if (cizgiler.length) satirlar(); }, () => {}); }
+  if (document.fonts) { document.fonts.ready.then(() => { if (cizgiler.length) satirlar(); }); if (document.fonts.load) document.fonts.load('600 13px Caveat', 'by İ. Uğuz').then(() => { if (cizgiler.length) satirlar(); }, () => {}); }
   setTimeout(() => { if (!cizgiler.length) basla(); }, 400);
   window.__h9Doldur = () => {
     try {

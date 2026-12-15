@@ -1454,7 +1454,6 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
         <div class="h9-sahne">
           <div class="h9-kw" id="h9Kw">
             <canvas class="h9-kara" id="h9Kara" aria-hidden="true"></canvas>
-            <span class="h9-imza">by İ. Uğuz</span>
             <div class="h9-cz" id="h9Cz" aria-hidden="true"><b></b><i></i></div>
             <div class="h9-rozet" id="h9Rozet" aria-hidden="true"><div class="lb" id="h9Lb">Hizâne · işlenen</div><div class="hz-pill"><span class="n" id="h9N">0</span><span class="p" id="h9P">%0 işlendi</span></div></div>
           </div>
@@ -3862,6 +3861,7 @@ function bookStat(b){
     const SN = W * BOL() - Math.max(10, W * .015);
     cizgiler.filter(c => !c.ince).forEach((c, i, a) => {
       tohumla(c.tohum + 3);
+      if (i === a.length - 1){ gb.globalAlpha = .85; gb.font = 'italic 400 ' + Math.round(12 * Math.min(1.1, o)) + 'px "Source Serif 4", Georgia, serif'; gb.fillStyle = '#6E6A63'; gb.textBaseline = 'middle'; gb.fillText('by İ. Uğuz', c.sol, c.y + c.egim * .5); gb.textBaseline = 'alphabetic'; gb.fillStyle = '#1C1C1E'; return; }   // imza: son satırın yerinde, karalamanın altında; şerit açılınca görünür
       const y = c.y + c.egim * .5, h = Math.max(1.6, Math.min(4, c.kal * .32)), son = Math.min(SN, i === a.length - 1 ? c.sol + (c.sag - c.sol) * .55 : c.sag);
       for (let x = c.sol; x < son; ){ const l = Math.min(rnd(10, 46) * o, son - x); gb.globalAlpha = rnd(.78, .95); gb.fillRect(x, y - h / 2, l, h); x += l + rnd(4, 8) * o; }
     });

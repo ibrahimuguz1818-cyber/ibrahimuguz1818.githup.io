@@ -747,6 +747,9 @@ body{letter-spacing:-.01em}
 #lib .nav{background:rgba(255,255,255,.94);border-bottom:0;box-shadow:none}
 #lib .nav .wrap{height:auto;min-height:76px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:12px}
 #lib .logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#111;margin-right:14px}
+#lib .logo.amblem{width:48px;height:48px;border-radius:14px;background:#111;color:#fff;display:inline-grid;place-items:center;flex:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#lib .logo.amblem:hover{transform:rotate(-4deg)}
+#lib .logo.amblem svg{width:19px;height:29px;fill:currentColor}
 #lib .logo .wm{font:600 15px/1 var(--f-ui);letter-spacing:.16em}
 #lib .logo .sep{width:1px;height:18px;background:#111;opacity:.35}
 #lib .logo .ar{font:700 22px/1 "Amiri","Noto Naskh Arabic","Times New Roman",serif;letter-spacing:0;transform:translateY(-1px)}
@@ -1428,7 +1431,7 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
 <!-- ===================== KÜTÜPHANE ===================== -->
 <div id="lib">
   <header class="nav"><div class="wrap">
-    <a class="logo" href="#kutuphane" aria-label="Darülfünun Suffe"><span class="wm">DARÜLFÜNUN</span><span class="sep" aria-hidden="true"></span><span class="ar" lang="ar" dir="rtl">الصُّفَّة</span></a>
+    <a class="logo amblem" href="#kutuphane" aria-label="Darülfünun Suffe" title="Darülfünun Suffe"><svg viewBox="0 0 24 36" aria-hidden="true"><rect x="1" y="1" width="22" height="3.4" rx=".6"/><rect x="1" y="7.6" width="22" height="3.4" rx=".6"/><rect x="1" y="14.2" width="13" height="3.4" rx=".6"/><circle cx="12" cy="27.6" r="6.4" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="12" cy="27.6" r="1.7"/></svg></a>
     <nav class="links" aria-label="Bölümler">
       <button class="on" data-go="top"><i aria-hidden="true"></i>Suffe</button>
       <span class="grp"><button data-go="raf">Hizâne</button><button data-go="mucem">Mu'cem</button><button data-go="oku">Kıraat</button></span>

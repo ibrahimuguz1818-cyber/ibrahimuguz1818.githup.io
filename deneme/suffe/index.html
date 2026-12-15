@@ -6,7 +6,7 @@
 <title>Deneme · Suffe yazı · Darülfünun Suffesi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Amiri:wght@400;700&family=Anton&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Amiri:wght@400;700&family=Anton&family=Caveat:wght@500;600&display=swap">
 <style>
 /* Kütüphane: sıcak krem zemin, pas rengi vurgular, dar kalın başlıklar, vazo ve mumlu sahne.
    Okuma: iPad Kitaplar gibi sade, kâğıt renkli iki sayfa; sağda panel. */
@@ -3861,11 +3861,17 @@ function bookStat(b){
     const SN = W * BOL() - Math.max(10, W * .015);
     cizgiler.filter(c => !c.ince).forEach((c, i, a) => {
       tohumla(c.tohum + 3);
-      if (i === a.length - 1){ gb.globalAlpha = .85; gb.font = 'italic 400 ' + Math.round(12 * Math.min(1.1, o)) + 'px "Source Serif 4", Georgia, serif'; gb.fillStyle = '#6E6A63'; gb.textBaseline = 'middle'; gb.fillText('by İ. Uğuz', c.sol, c.y + c.egim * .5); gb.textBaseline = 'alphabetic'; gb.fillStyle = '#1C1C1E'; return; }   // imza: son satırın yerinde, karalamanın altında; şerit açılınca görünür
       const y = c.y + c.egim * .5, h = Math.max(1.6, Math.min(4, c.kal * .32)), son = Math.min(SN, i === a.length - 1 ? c.sol + (c.sag - c.sol) * .55 : c.sag);
       for (let x = c.sol; x < son; ){ const l = Math.min(rnd(10, 46) * o, son - x); gb.globalAlpha = rnd(.78, .95); gb.fillRect(x, y - h / 2, l, h); x += l + rnd(4, 8) * o; }
     });
     gb.globalAlpha = 1;
+    // el yazısıyla imza: karalamanın tam ortasında, altında; şerit açılınca görünür
+    const ix = W * BOL() * .56, iy = H * .5, fs = Math.round(30 * Math.min(1.15, o));
+    gb.save(); gb.translate(ix, iy); gb.rotate(-.08);
+    gb.font = `600 ${fs}px Caveat, "Segoe Script", "Bradley Hand", cursive`; gb.textAlign = 'center'; gb.textBaseline = 'middle';
+    const iw = gb.measureText('by İ. Uğuz').width;
+    gb.clearRect(-iw / 2 - 10, -fs * .62, iw + 20, fs * 1.24);
+    gb.fillStyle = '#1F1D1A'; gb.fillText('by İ. Uğuz', 0, 0); gb.restore();
     yazi();
   }
   function kare(t){
@@ -3911,7 +3917,7 @@ function bookStat(b){
   document.addEventListener('visibilitychange', () => { gorunur = !document.hidden; sur(); });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(cv.clientWidth - W) > 2) basla(); }, 200); });
   if (document.readyState === 'complete') basla(); else addEventListener('load', basla);
-  if (document.fonts) document.fonts.ready.then(() => { if (cizgiler.length) satirlar(); });
+  if (document.fonts) { document.fonts.ready.then(() => { if (cizgiler.length) satirlar(); }); if (document.fonts.load) document.fonts.load('600 30px Caveat', 'by İ. Uğuz').then(() => { if (cizgiler.length) satirlar(); }, () => {}); }
   setTimeout(() => { if (!cizgiler.length) basla(); }, 400);
   window.__h9Doldur = () => {
     try {

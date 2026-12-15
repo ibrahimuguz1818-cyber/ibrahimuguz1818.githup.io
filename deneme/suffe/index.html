@@ -747,9 +747,6 @@ body{letter-spacing:-.01em}
 #lib .nav{background:rgba(255,255,255,.94);border-bottom:0;box-shadow:none}
 #lib .nav .wrap{height:auto;min-height:76px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:12px}
 #lib .logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#111;margin-right:14px}
-#lib .logo.amblem{width:48px;height:48px;border-radius:12px;background:#111;color:#fff;display:inline-grid;place-items:center;flex:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-#lib .logo.amblem:hover{transform:rotate(-4deg)}
-#lib .logo.amblem svg{width:23px;height:32px}
 #lib .logo .wm{font:600 15px/1 var(--f-ui);letter-spacing:.16em}
 #lib .logo .sep{width:1px;height:18px;background:#111;opacity:.35}
 #lib .logo .ar{font:700 22px/1 "Amiri","Noto Naskh Arabic","Times New Roman",serif;letter-spacing:0;transform:translateY(-1px)}
@@ -1175,7 +1172,7 @@ body{letter-spacing:-.01em}
 #lib .hero h1.h8 .gz{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @keyframes h8Gel{from{opacity:0;transform:translateY(5%);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 #lib .h7.don h1.h8{animation:h8Gel 1.1s cubic-bezier(.16,1,.3,1) .05s both}
-#lib .sechead h2,#lib .mc-bas h2{font:400 clamp(44px,5vw,76px)/.92 var(--f-disp);letter-spacing:.005em;text-transform:uppercase;color:#111}
+#lib .sechead h2,#lib .mc-bas h2{font:600 clamp(44px,5vw,76px)/.92 var(--f-ui);letter-spacing:-.035em;text-transform:uppercase;color:#232323}
 #lib .feature h2{font-family:var(--f-disp);font-weight:400;letter-spacing:.005em;text-transform:uppercase;line-height:.98}
 #lib .mc-k1 h3{font:400 clamp(40px,4.6vw,68px)/.95 var(--f-disp);letter-spacing:.005em;text-transform:uppercase}
 .hz-ttl{font:400 38px/.96 var(--f-disp);letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
@@ -1289,7 +1286,7 @@ body{letter-spacing:-.01em}
 #top > .pn > *:not(.pn-perde){flex-shrink:0;align-self:stretch}
 #top > .pn > .wrap{width:100%;box-sizing:border-box}
 #top > .pn .sechead h2 .pn-m,#top > .pn .sechead h2 .pn-m > span{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;margin-top:0}
-#top > .pn .sechead h2 .pn-m{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.04em;margin-bottom:-.04em}
+#top > .pn .sechead h2 .pn-m{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.04em;margin-bottom:-.04em;padding-top:.2em;margin-top:-.2em}
 #top > .pn .sechead h2 .pn-m > span{display:inline-block}
 .pn-gost{position:fixed;left:max(18px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:6px;
   font:500 10.5px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;text-transform:uppercase}
@@ -1302,6 +1299,13 @@ body{letter-spacing:-.01em}
 .pn-gost button.on span,.pn-gost:hover button span{opacity:1;transform:none}
 .pn-gost button:focus-visible{outline:2px solid #111;outline-offset:4px}
 #lib .links .grp button.pn-on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#lib .links button{transition:filter .4s ease,opacity .4s ease,background .2s,color .2s}
+#lib .links[data-bulanik] button:not(.pn-on){filter:blur(1.4px);opacity:.45}
+#lib .links:hover button,#lib .links:focus-within button{filter:none!important;opacity:1!important}
+/* 3) karşılamadaki Okumaya devam et: Hizâne'deki kitap rengi */
+#lib .hero .f7 .pill.fill{background:var(--vz-k,var(--f-koyu,#111))!important;border-color:var(--vz-k,var(--f-koyu,#111))!important;color:#fff}
+#lib .hero .f7 .pill.fill:hover{filter:brightness(.92)}
+
 @media (max-width:900px),(hover:none){.pn-gost{display:none}}
 @media (prefers-reduced-motion:reduce){#top > .pn{transform:none!important}}
 /* ===== sabit sayfalar, dipnotlar ve kenar notları ===== */
@@ -1431,7 +1435,7 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
 <!-- ===================== KÜTÜPHANE ===================== -->
 <div id="lib">
   <header class="nav"><div class="wrap">
-    <a class="logo amblem" href="#kutuphane" aria-label="Darülfünun Suffe" title="Darülfünun Suffe"><svg viewBox="-1.5 -1.5 26 36.2" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><path d="M10,1.3 H3.9 A2.6,2.6 0 0 0 3.9,6.5 H6.1 A2.6,2.6 0 0 1 6.1,11.7 H0"/><path d="M14.3,0 V6.7 A3.7,3.7 0 0 0 21.7,6.7 V0"/><path d="M0,22.3 H10 M1.3,21 V33 M0,27.4 H8"/><path d="M13,22.3 H23 M13,27.5 H23 M13,32.7 H23"/><path d="M1.2,14.2 V16.4 A1.9,1.9 0 0 0 5,16.4 V15.2 M5,16.4 A1.9,1.9 0 0 0 8.8,16.4 V14.2" stroke-width="1.6"/></g></svg></a>
+    
     <nav class="links" aria-label="Bölümler">
       <button class="on" data-go="top"><i aria-hidden="true"></i>Suffe</button>
       <span class="grp"><button data-go="raf">Hizâne</button><button data-go="mucem">Mu'cem</button><button data-go="oku">Kıraat</button></span>
@@ -3876,6 +3880,9 @@ function bookStat(b){
       document.getElementById('h9N').textContent = isl.toLocaleString('tr-TR') + ' / ' + top.toLocaleString('tr-TR');
       document.getElementById('h9P').textContent = '%' + Math.max(1, Math.round(100 * isl / top)) + ' işlendi';
       const p = store.get('page', BK.start), ch = chapterOf(p)[1].replace(/:.*/, '');
+      const KR = {tarih:'#C0644E', felsefe:'#7E95C4', islam:'#5BA88A', bilim:'#9AA4B1', edebiyat:'#CFA552', siyaset:'#A88078'}, VR = {ad:'felsefe', hs:'tarih', mb:'islam'};
+      const kn = KR[BK.konu] ? BK.konu : (VR[BK.cover && BK.cover.cls] || VR[BK.key] || 'bilim');
+      document.getElementById('lib').style.setProperty('--vz-k', KR[kn]);
       document.getElementById('h9Bu').innerHTML = `${esc(BK.title)}<small>bu ay · ${esc(ch)} · s. ${p}</small>`;
     } catch (err) { console.warn('h9', err); }
   };
@@ -6509,6 +6516,8 @@ const KARA = [[239,355,240,355,241,356,242,356,242,355,241,355,242,355,243,355,2
     if (gost) for (const b of gost.children) b.classList.toggle('on', +b.dataset.i === aktif);
     const ad = P[aktif]?.dataset.ad;
     document.querySelectorAll('#lib .links .grp button').forEach(b => b.classList.toggle('pn-on', b.textContent.trim() === ad));
+    const sf = document.querySelector('#lib .links > [data-go="top"]'), ln = document.querySelector('#lib .links');
+    if (sf) sf.classList.toggle('pn-on', ad === 'Suffe'); if (ln && ad) ln.setAttribute('data-bulanik', '');
   }
 
   // sayfaya girince: başlık maskeden yükselir, bloklar hafifçe yukarı kayar

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Darülfünun Suffesi · Giriş denemesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Amiri:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#F7F3EE; --ink:#1F1A16; --muted:#6F665D; --faint:#A1978C; --line:#E6DDD1;
+  --rust:#8A4A22; --rust-2:#A55A2A; --cream:#EBDDBF;
+  --f-d:"Inter Tight","Inter",system-ui,sans-serif;
+  --f-u:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-m:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-s:"Source Serif 4",Georgia,serif;
+  --f-a:"Amiri","Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-u);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* üst şerit: örnekteki "Find inspiration → View Collections" */
+.ust{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;padding-top:34px;font-size:clamp(14px,1.4vw,19px);color:var(--muted)}
+.ust a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:1px}
+.ust .ok{font-size:1.2em;color:var(--ink)}
+
+/* dev kelime-marka */
+.giris{text-align:center;padding-top:clamp(70px,14vh,170px);padding-bottom:clamp(40px,7vh,80px)}
+.eyebrow{font-size:clamp(13px,1.1vw,16px);color:var(--ink);letter-spacing:.01em}
+.marka{position:relative;display:inline-block;margin:clamp(14px,2vw,28px) 0 0;font-family:var(--f-d);font-weight:900;letter-spacing:-.045em;line-height:.86;font-size:clamp(46px,12.6vw,200px);color:#222;white-space:nowrap}
+.marka .h{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.marka .h:hover{transform:translateY(-.06em)}
+.marka .nok{color:var(--rust)}
+/* örnekteki emoji yerine: dönen yazılı Suffe mührü, fareye bakar */
+.muhur{position:absolute;right:-.36em;bottom:-.12em;width:.66em;height:.66em;letter-spacing:0;pointer-events:auto}
+.muhur .gov{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#B86A36,#8A4A22 55%,#6A3517);box-shadow:0 .03em .08em rgba(60,30,10,.35),inset 0 -.02em .04em rgba(0,0,0,.25)}
+.muhur svg.halka{position:absolute;inset:0;width:100%;height:100%;animation:don 22s linear infinite}
+.muhur .ic{position:absolute;inset:22%;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(235,221,191,.45);transition:transform .25s ease-out}
+.muhur .ic b{font-family:var(--f-a);font-weight:700;font-size:.135em;color:var(--cream);line-height:1;transform:translateY(.06em)}
+@keyframes don{to{transform:rotate(360deg)}}
+.alt{margin-top:clamp(22px,3vw,40px);font-size:clamp(17px,2vw,28px);letter-spacing:-.01em;color:#2a2622}
+.alt i{font-style:normal;color:var(--rust)}
+
+/* kitap kartları: örnekteki koyu kartlar */
+.rafbas{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}
+.rafbas h2{margin:0;font-family:var(--f-d);font-weight:800;font-size:clamp(26px,3vw,40px);letter-spacing:-.03em}
+.rafbas span{font-family:var(--f-m);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.raf{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(20px,calc((100vw - 1320px)/2)) 30px;scrollbar-width:none;cursor:grab}
+.raf::-webkit-scrollbar{display:none}
+.raf.tut{cursor:grabbing;scroll-snap-type:none}
+.kart{--k:#3A1410;--k2:#7A2A1F;flex:none;width:min(620px,86vw);min-height:min(520px,118vw);scroll-snap-align:center;border-radius:14px;background:var(--k);color:#F3EADB;padding:clamp(22px,3.4vw,44px) clamp(22px,3.4vw,44px) 26px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.kart:hover{transform:translateY(-6px)}
+.kart::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 100% 0,color-mix(in srgb,var(--k2) 55%,transparent),transparent 70%);pointer-events:none}
+.kart>*{position:relative;z-index:1}
+.k-ust{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.mono{width:clamp(56px,6vw,78px);aspect-ratio:1;border-radius:50%;background:#F3EADB;color:var(--k);display:grid;place-items:center;font-family:var(--f-s);font-weight:600;font-size:clamp(22px,2.4vw,30px)}
+.mono.ar{font-family:var(--f-a);font-size:clamp(26px,2.8vw,36px);padding-bottom:.1em}
+/* sağ üstte örnekteki ekran görüntüsünün yerine kapak */
+.kapak{width:clamp(120px,15vw,190px);aspect-ratio:.68;border-radius:3px 9px 9px 3px;background:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 8%),linear-gradient(165deg,var(--k2),var(--k) 75%);box-shadow:0 18px 30px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.06) inset;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;color:var(--cream);transform:rotate(3deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.kart:hover .kapak{transform:rotate(0) translateY(-4px)}
+.kapak .ct{font-family:var(--f-d);font-weight:800;font-size:clamp(13px,1.35vw,18px);line-height:1.02;letter-spacing:-.01em}
+.kapak .cs{font-size:9.5px;opacity:.75;margin-top:6px;line-height:1.3}
+.kapak .ca{font-family:var(--f-m);font-size:8.5px;letter-spacing:.12em;opacity:.8}
+.k-durum{margin-top:auto;padding-top:34px;font-size:clamp(15px,1.5vw,19px);display:flex;align-items:center;gap:10px}
+.k-durum i{width:8px;height:8px;border-radius:50%;background:#E9B872;box-shadow:0 0 0 4px rgba(233,184,114,.18)}
+.k-durum.sira i{background:transparent;border:1.5px solid #E9B872;box-shadow:none}
+.k-alt{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-top:8px}
+.k-ad{margin:0;font-family:var(--f-d);font-weight:800;letter-spacing:-.04em;line-height:.95;font-size:clamp(34px,5vw,64px);text-wrap:balance;min-width:0}
+.sayac{flex:none;border:1px solid rgba(243,234,219,.28);border-radius:10px;padding:8px 14px 6px;text-align:center;line-height:1}
+.sayac small{display:block;font-size:12.5px;opacity:.85;margin-bottom:5px}
+.sayac b{font-family:var(--f-d);font-weight:800;font-size:clamp(26px,2.8vw,36px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.k-yazar{margin-top:14px;font-family:var(--f-m);font-size:11.5px;letter-spacing:.04em;opacity:.7}
+.k-iz{display:flex;gap:5px;margin-top:20px}
+.k-iz span{flex:1;max-width:26px;min-width:3px;height:4px;border-radius:2px;background:rgba(243,234,219,.18)}
+.k-iz span.d{background:#E9B872}
+.k-iz span.s{background:rgba(233,184,114,.45)}
+.kart.ekle{background:transparent;color:var(--ink);border:1.5px dashed #CDBFAE;justify-content:center;align-items:center;text-align:center;gap:14px}
+.kart.ekle::after{display:none}
+.kart.ekle .arti{width:74px;height:74px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:34px;font-weight:300}
+.kart.ekle p{margin:0;color:var(--muted);max-width:30ch}
+
+/* bu ay halkada */
+.bu-ay{padding-top:clamp(70px,10vh,120px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(30px,5vw,80px)}
+.bu-ay .sol small{font-family:var(--f-m);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+.bu-ay h3{margin:12px 0 0;font-family:var(--f-d);font-weight:800;letter-spacing:-.04em;line-height:.95;font-size:clamp(38px,5.4vw,78px);text-wrap:balance}
+.bu-ay .tarih{margin-top:18px;font-family:var(--f-m);font-size:13px;color:var(--muted)}
+.bu-ay .sag p{margin:0 0 16px;font-family:var(--f-s);font-size:clamp(17px,1.45vw,20px);line-height:1.6;color:#2f2a25;max-width:62ch}
+.roller{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.roller li{border:1px solid var(--line);background:#FFFDF9;border-radius:999px;padding:7px 14px 7px 8px;display:flex;align-items:center;gap:9px;font-size:13.5px}
+.roller li b{font-weight:600}
+.roller li i{width:22px;height:22px;border-radius:50%;background:#2F4F6E;color:#fff;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:600}
+.olaylar{margin-top:34px;border-top:1px solid var(--ink)}
+.olaylar div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .25s}
+.olaylar div:hover{padding-left:8px}
+.olaylar span{font-family:var(--f-m);font-size:12px;color:var(--rust)}
+
+/* Mu'cem sayıları */
+.sayilar{margin-top:clamp(80px,12vh,140px);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sayilar div{padding:22px 18px 30px 0;border-right:1px solid var(--line)}
+.sayilar div:last-child{border-right:0}
+.sayilar b{display:block;font-family:var(--f-d);font-weight:800;letter-spacing:-.05em;font-size:clamp(40px,6.2vw,96px);line-height:.95;font-variant-numeric:tabular-nums}
+.sayilar span{display:block;margin-top:10px;color:var(--muted);font-size:14px;max-width:24ch}
+.son{padding-top:70px;padding-bottom:150px;color:var(--faint);font-size:13px}.son p{margin:0;max-width:80ch}
+
+/* yüzen alt menü: örnekteki hap şeklindeki çubuk */
+.yuzen{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px)}
+.yuzen .logo{flex:none;width:58px;height:58px;border-radius:12px;background:#1F1C1A;color:var(--cream);display:grid;place-items:center;font-family:var(--f-a);font-size:26px;font-weight:700;padding-bottom:4px}
+.yuzen nav{display:flex;gap:6px;padding:6px;border-radius:14px;background:#1F1C1A;overflow-x:auto;scrollbar-width:none;box-shadow:0 14px 40px rgba(30,20,10,.22)}
+.yuzen nav::-webkit-scrollbar{display:none}
+.yuzen nav button{flex:none;padding:12px 18px;border-radius:9px;background:#2C2825;color:#D9D0C3;font-size:15px;transition:background .2s,color .2s}
+.yuzen nav button:hover{background:#3A3531;color:#fff}
+.yuzen nav button.on{background:#3A3531;color:#fff}
+.yuzen nav button.ana{background:#F3EADB;color:#1F1C1A;font-weight:600}
+.yuzen nav button.ana:hover{background:#fff}
+.yuzen .ks{display:none}
+.yukari{position:fixed;left:max(22px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;border-radius:12px;background:#1F1C1A;color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.yukari.gor{opacity:1;pointer-events:auto}
+
+.not{position:fixed;top:14px;right:16px;z-index:30;font-family:var(--f-m);font-size:11px;letter-spacing:.06em;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;text-transform:uppercase}
+
+@media (max-width:860px){
+  .bu-ay{grid-template-columns:minmax(0,1fr)}
+  .sayilar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sayilar div:nth-child(2){border-right:0}
+  .sayilar div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .yuzen nav button.ikinci{display:none}
+  .yukari{display:none}
+}
+@media (max-width:520px){
+  .ust{padding-top:62px}
+  .marka{font-size:11.3vw}
+  .yuzen nav button.mgizle{display:none}
+  .yuzen .uz{display:none}.yuzen .ks{display:inline}
+  .yuzen{gap:6px}
+  .yuzen .logo{width:50px;height:50px}
+  .yuzen nav button{padding:11px 13px;font-size:14px}
+  .k-alt{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.muhur svg.halka{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<span class="not">Deneme · giriş sayfası</span>
+
+<div class="wrap ust">Bu ay halkada: Hazin Savaş, 6. Bölüm <span class="ok" aria-hidden="true">→</span><a href="#bu-ay">Kaldığın yerden devam et</a></div>
+
+<header class="wrap giris" id="ust">
+  <div class="eyebrow">Okuma halkası</div>
+  <h1 class="marka" id="marka" aria-label="Darülfünun">
+    <span class="h">D</span><span class="h">A</span><span class="h">R</span><span class="h">Ü</span><span class="h">L</span><span class="h">F</span><span class="h">Ü</span><span class="h">N</span><span class="h">U</span><span class="h">N</span>
+    <span class="muhur" id="muhur" aria-hidden="true">
+      <span class="gov"></span>
+      <svg class="halka" viewBox="0 0 100 100"><defs><path id="cember" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+        <text font-family="JetBrains Mono, monospace" font-size="8.6" letter-spacing="2.1" fill="#EBDDBF"><textPath href="#cember">OKU · BAĞLA · ŞERH ET · SUFFE ·</textPath></text></svg>
+      <span class="ic" id="muhurIc"><b>الصُّفَّة</b></span>
+    </span>
+  </h1>
+  <p class="alt">Birlikte okuyan bir halka. Kitaplar, <i>insanları, yerleri ve olaylarıyla</i> aynı rafta.</p>
+</header>
+
+<section aria-label="Hizâne">
+  <div class="wrap rafbas"><h2>Hizâne</h2><span>4 kitap · sürükle</span></div>
+  <div class="raf" id="raf"></div>
+</section>
+
+<section class="wrap bu-ay" id="bu-ay" aria-label="Bu ay halkada">
+  <div class="sol">
+    <small>Bu ay halkada · Hazin Savaş</small>
+    <h3>İnsanlığın Son Günleri</h3>
+    <div class="tarih">6. Bölüm · s. 199–232 · 28 Haziran–4 Ağustos 1914</div>
+  </div>
+  <div class="sag">
+    <p>Kitabın kalbindeki bölüm: Saraybosna suikastından Britanya'nın savaşa girdiği 4 Ağustos gecesine kadar Temmuz Krizi. Ferguson önce “Niçin Bosna?” diye sorar: 1914, Doğu Sorunu'nun en şiddetli çözümüydü.</p>
+    <p>1914'te farkı yaratan, Almanya'nın Avusturya'ya verdiği “açık çek”tir. Bölümün ikinci yarısı Britanya'ya odaklanır: Grey'in “hesaplı muğlaklığı” herkesi yanılttı.</p>
+    <ul class="roller" id="roller"></ul>
+    <div class="olaylar" id="olaylar"></div>
+  </div>
+</section>
+
+<section class="wrap sayilar" aria-label="Mu'cem">
+  <div><b data-n="2321">0</b><span>ad Mu'cem'de: kişiler, yerler, olaylar, kavramlar</span></div>
+  <div><b data-n="1457">0</b><span>bağlantı, her biri kitaptaki sayfasıyla</span></div>
+  <div><b data-n="452">0</b><span>sayfa işlendi, okuma metni ve dipnotlarıyla</span></div>
+  <div><b data-n="4">0</b><span>kitap hizânede; Zâdü'l-Meâd altı cilt olacak</span></div>
+</section>
+
+<footer class="wrap son"><p><b>Darülfünun Suffesi</b> · Kitap sayfaları yalnız halka üyelerine açıktır ve cihazında saklanır; vurgular, notlar ve hâşiyeler halkayla anında paylaşılır.</p></footer>
+
+<button class="yukari" id="yukari" aria-label="Başa dön"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+<div class="yuzen">
+  <div class="logo" aria-hidden="true">ص</div>
+  <nav aria-label="Bölümler">
+    <button class="on mgizle">Suffe</button>
+    <button>Hizâne</button>
+    <button>Mu'cem</button>
+    <button class="ikinci">Kıraat</button>
+    <button class="ikinci">Halka</button>
+    <button class="ana"><span class="uz">Okumaya devam</span><span class="ks">Devam et</span></button>
+  </nav>
+</div>
+
+<script>
+const KITAP = [
+  {ad:'Hazin Savaş', ct:'HAZİN<br>SAVAŞ', cs:'1914–1918', yz:'Niall Ferguson', mono:'HS', k:'#2A0F0C', k2:'#7A2A1F', durum:'Okunuyor · 6. Bölüm', sayfa:216, top:624, bol:16, isl:7},
+  {ad:'Alman Dehası', ct:'ALMAN<br>DEHASI', cs:"Avrupa'nın Üçüncü Rönesansı", yz:'Peter Watson', mono:'AD', k:'#1B2530', k2:'#3E5C76', durum:'Rafta · 2. Bölüm', sayfa:77, top:809, bol:44, isl:4},
+  {ad:'Müslümanlar ve Batı Medeniyeti', ct:'MÜSLÜMANLAR<br>VE BATI<br>MEDENİYETİ', cs:'1. Cilt', yz:'Sefer el-Havâlî', mono:'م', ar:1, k:'#0A2620', k2:'#1F5C4A', durum:'Rafta · I. Kısım', sayfa:105, top:512, bol:12, isl:1},
+  {ad:"Zâdü'l-Meâd", ct:"ZÂDÜ'L-<br>MEÂD", cs:'1. Cilt · 6 cilt', yz:'İbn Kayyim el-Cevziyye', mono:'ز', ar:1, k:'#2B2410', k2:'#8A6A2A', durum:'Sırada · 1. Bölüm', sayfa:54, top:509, bol:12, isl:2, sira:1},
+];
+const raf = document.getElementById('raf');
+raf.innerHTML = KITAP.map(b => `
+  <article class="kart" style="--k:${b.k};--k2:${b.k2}">
+    <div class="k-ust"><div class="mono${b.ar ? ' ar' : ''}">${b.mono}</div>
+      <div class="kapak"><div><div class="ct">${b.ct}</div><div class="cs">${b.cs}</div></div><div class="ca">${b.yz.toUpperCase()}</div></div></div>
+    <div class="k-durum${b.sira ? ' sira' : ''}"><i></i>${b.durum}</div>
+    <div class="k-alt"><h3 class="k-ad">${b.ad}</h3><div class="sayac"><small>Sayfa</small><b>${String(b.sayfa).padStart(3, '0')}</b></div></div>
+    <div class="k-yazar">${b.yz} · ${b.top} sayfanın ${b.sayfa}'i işlendi</div>
+    <div class="k-iz" aria-hidden="true">${Array.from({length: b.bol}, (_, i) => `<span class="${i < b.isl - 1 ? 'd' : i === b.isl - 1 ? 's' : ''}"></span>`).join('')}</div>
+  </article>`).join('') + `
+  <article class="kart ekle"><div class="arti">+</div><h3 style="margin:0;font-family:var(--f-d);font-size:28px;letter-spacing:-.03em">Yeni kitap</h3><p>PDF'ini gönder; sayfaları, adları ve bölüm özetleriyle hazırlanıp rafa eklenir.</p></article>`;
+
+// sürükleyerek kaydırma
+let surukle = null;
+raf.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; surukle = {x: e.clientX, s: raf.scrollLeft}; raf.classList.add('tut'); });
+addEventListener('pointermove', e => { if (surukle) raf.scrollLeft = surukle.s - (e.clientX - surukle.x); });
+addEventListener('pointerup', () => { if (surukle){ surukle = null; raf.classList.remove('tut'); } });
+
+// bu ayın başrolleri ve olayları (Hazin Savaş 6. Bölüm özetinden)
+const ROL = [['Gavrilo Princip', 'Krizi başlatan suikastçı'], ['Bethmann Hollweg', "'Hesaplanmış risk' kumarı"], ['Moltke', 'Önleyici savaşı dayatan'], ['II. Wilhelm', 'Açık çeki veren Kayzer'], ['Sazonov', 'Rus seferberliği'], ['Sir Edward Grey', 'Hesaplı muğlaklık']];
+document.getElementById('roller').innerHTML = ROL.map(([a, r]) => `<li><i>${a.split(' ').map(x => x[0]).join('').slice(0, 2)}</i><b>${a}</b><span style="color:var(--muted)">${r}</span></li>`).join('');
+const OLAY = [[202, 'Saraybosna suikastı · 28 Haziran'], [204, "“Açık çek”: Alman desteği güvencesi · 5–6 Temmuz"], [212, "Avusturya'nın Sırbistan'a ültimatomu · 23 Temmuz"], [214, 'Rus seferberliği · 29–31 Temmuz'], [222, "Britanya'nın savaşa girişi · 4 Ağustos, 23.00"]];
+document.getElementById('olaylar').innerHTML = OLAY.map(([s, x]) => `<div><span>s. ${s}</span>${x}</div>`).join('');
+
+// mühür fareye bakar
+const muhur = document.getElementById('muhur'), ic = document.getElementById('muhurIc');
+addEventListener('pointermove', e => {
+  const r = muhur.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 400) * r.width * .07;
+  ic.style.transform = `translate(${dx / d * m}px,${dy / d * m}px)`;
+});
+
+// sayılar görününce sayar
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return; io.unobserve(en.target);
+  const b = en.target, n = +b.dataset.n, t0 = performance.now();
+  const adim = t => { const k = Math.min(1, (t - t0) / 1400), v = Math.round(n * (1 - Math.pow(1 - k, 3))); b.textContent = v.toLocaleString('tr-TR'); if (k < 1) requestAnimationFrame(adim); };
+  requestAnimationFrame(adim);
+}), {threshold: .4});
+document.querySelectorAll('[data-n]').forEach(b => io.observe(b));
+
+const yk = document.getElementById('yukari');
+addEventListener('scroll', () => yk.classList.toggle('gor', scrollY > 500), {passive: true});
+yk.onclick = () => scrollTo({top: 0, behavior: 'smooth'});
+</script>
+</body>
+</html>

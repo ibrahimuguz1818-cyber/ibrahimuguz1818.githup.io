@@ -1201,60 +1201,15 @@ body{letter-spacing:-.01em}
 #lib .h7-cizgi circle{fill:#fff;stroke:var(--f-acik,#1F3A78);stroke-width:1.2}
 @media (max-width:899px){ #lib .h7-not,#lib .h7-cizgi{display:none} }
 
-/* Suffe karşılaması: afiş düzeni (sade yazı yığını, tek vurgu rengi, tek imge) */
-#lib .h9{--v:var(--f-acik,#1F3A78);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:24px;min-height:min(640px,calc(100svh - 230px));padding-block:40px 28px;padding-left:clamp(0px,9vw,150px)}
-#lib .h9-sol{position:relative;z-index:2}
-#lib .hero h1.h9-b{margin:0;font:500 clamp(50px,6.6vw,108px)/.98 var(--f-ui);letter-spacing:-.045em;color:#0E0E10;text-align:left;text-transform:none}
-#lib .hero h1.h9-b span{color:#0E0E10}
-#lib .hero h1.h9-b span.v{color:var(--v)}
-#lib .h9-b>span{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-#lib .h9-b>span>b{display:inline-block;font-weight:inherit;animation:h9Yuk 1.1s cubic-bezier(.16,1,.3,1) both}
-#lib .h9-b>span:nth-child(2)>b{animation-delay:.1s}
-#lib .h9-b>span.v>b{animation-delay:.2s;transition:color .4s}
-@keyframes h9Yuk{from{transform:translateY(105%)}to{transform:none}}
-#lib .h9-cz{display:block;width:34px;height:2px;background:var(--v);margin:clamp(26px,3.4vw,44px) 0 22px;transform-origin:left;animation:h9Ciz .9s cubic-bezier(.16,1,.3,1) .45s both}
-@keyframes h9Ciz{from{transform:scaleX(0)}}
-#lib .h9-k{margin:0;font:400 12.5px/1.75 var(--f-ui);letter-spacing:.28em;text-transform:uppercase;color:#77777C;animation:h9Bel .9s ease .6s both}
+/* Suffe karşılaması: sade; fırça karalaması + küçük etiket, dev ad, tek satır */
+#lib .h9{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:clamp(28px,5vh,56px) clamp(30px,6vh,64px);min-height:min(640px,calc(100svh - 260px));justify-content:center}
+#lib .h9-kara{width:min(340px,62vw);aspect-ratio:1.2;display:block;cursor:pointer;margin-bottom:clamp(18px,3vh,34px)}
+#lib .h9-et{font:400 15px var(--f-ui);color:#222;letter-spacing:-.005em;animation:h9Bel .8s ease .9s both}
+#lib .hero h1.h9-ad{margin:.2em 0 0;font:600 clamp(48px,12.8vw,196px)/.92 var(--f-ui);letter-spacing:-.035em;color:#232323;white-space:nowrap;text-transform:none;animation:h9Yuk 1.1s cubic-bezier(.16,1,.3,1) .75s both}
+#lib .h9-alt{margin:clamp(14px,2vw,26px) 0 0;font:400 clamp(17px,1.7vw,24px) var(--f-ui);letter-spacing:-.015em;color:#2A2A2A;animation:h9Bel .8s ease 1.1s both}
 @keyframes h9Bel{from{opacity:0}}
-#lib .h9-sag{position:relative;height:min(560px,62vw);min-height:380px}
-#lib .h9-gun{position:absolute;left:4%;top:8%;width:min(330px,24vw);aspect-ratio:1;border-radius:50%;background:var(--v);transition:background .4s;animation:h9Gun 1.2s cubic-bezier(.16,1,.3,1) .15s both}
-@keyframes h9Gun{from{transform:scale(.6);opacity:0}}
-#lib .h9-harf{position:absolute;left:3%;top:4%;font:700 min(330px,24vw)/1 "Amiri","Times New Roman",serif;color:#0E0E10;transform:translate(var(--hx,0),var(--hy,0));transition:transform .6s cubic-bezier(.2,.8,.2,1);animation:h9Bel 1.2s ease .35s both}
-#lib .h9-dik{position:absolute;left:var(--dx,60%);top:2%;bottom:6%;width:1px;background:#3A3A3E;transform-origin:top;animation:h9Dik 1.3s cubic-bezier(.16,1,.3,1) .3s both}
-#lib .h9-dik i{position:absolute;left:-2.5px;width:6px;height:6px;border-radius:50%;background:#0E0E10}
-#lib .h9-dik i:first-child{top:-3px}#lib .h9-dik i:last-child{bottom:-3px}
-@keyframes h9Dik{from{transform:scaleY(0)}}
-#lib .h9-not{position:absolute;left:calc(var(--dx,60%) + 16px);right:0;top:22%;max-width:270px;color:#1A1A1D;animation:h9Bel 1s ease .8s both}
-#lib .h9-cilt{font:500 11px var(--f-ui);letter-spacing:.06em}
-#lib .h9-cilt i{font:italic 400 17px "Source Serif 4",Georgia,serif}
-#lib .h9-bas{margin:24px 0 18px;font:400 21px/1.2 "Source Serif 4",Georgia,serif;letter-spacing:-.01em}
-#lib .h9-bas span{font:500 15px var(--f-ui);letter-spacing:.02em}
-#lib .h9-bas em{color:#8A8378}
-#lib .h9-not p{margin:0;font:400 13px/1.45 var(--f-ui);color:#2A2A2E}
-#lib .h9-yil{margin-top:18px;font:400 12.5px var(--f-ui);color:#6E6E73}
-#lib .h9-bag{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#lib .h9-bag .yol{fill:none;stroke:#0E0E10;stroke-width:1.2}
-#lib .h9-bag .kol{fill:none;stroke:var(--v);stroke-width:.8;stroke-dasharray:3 3;opacity:.7}
-#lib .h9-bag .n{fill:#0E0E10}
-#lib .h9-bag .tut{fill:#fff;stroke:#0E0E10;stroke-width:1.2}
-#lib .h9-bag .cp{fill:var(--v)}
-#lib .h9-ad{position:absolute;font:500 11px var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#0E0E10;white-space:nowrap;transition:opacity .4s}
-#lib .h9-ad small{display:block;margin-top:3px;font:400 10px var(--f-mono);letter-spacing:.06em;color:#8A8A8F;text-transform:none}
-#lib .h9-rel{position:absolute;font:italic 400 14px "Source Serif 4",Georgia,serif;color:var(--v);white-space:nowrap;transform:translate(-50%,-150%);transition:opacity .4s}
-#lib .h9-kose{position:absolute;right:0;top:34px;text-align:right;font:500 10.5px/1.8 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:#6E6E73}
-#lib .h9-kose::after{content:"";display:block;width:12px;height:1.5px;background:#0E0E10;margin:8px 0 0 auto}
-@media (max-width:899px){
-  #lib .h9{grid-template-columns:minmax(0,1fr);padding-left:0;padding-top:28px;gap:10px}
-  #lib .h9-sag{height:auto;min-height:0;aspect-ratio:1.15}
-  #lib .hero h1.h9-b{font-size:clamp(46px,14vw,90px)}
-  #lib .h9-gun{width:36vw;left:0}
-  #lib .h9-harf{font-size:36vw;left:-1%}
-  #lib .h9-not{top:10%}
-  #lib .h9-kose{display:none}
-  #lib .h9-not p{display:none}
-  #lib .h9-bas{margin:14px 0 10px;font-size:18px}
-  #lib .h9-kose{top:22px}
-}
+@keyframes h9Yuk{from{opacity:0;transform:translateY(18px)}}
+@media (max-width:767px){ #lib .hero h1.h9-ad{font-size:12.4vw} #lib .h9{min-height:0} }
 @media (prefers-reduced-motion:reduce){#lib .h9 *{animation:none!important}}
 #lib .hero .f7 .pill.fill{background:var(--f-koyu,#111);border-color:var(--f-koyu,#111);color:#fff}
 #lib .hero .f7 .facts b{color:var(--f-acik,#111)}
@@ -1458,25 +1413,10 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
     <div class="pn" data-pn="0" data-ad="Suffe"><div class="pn-perde" aria-hidden="true"></div>
     <section class="hero wrap">
       <div class="h9" id="h9">
-        <div class="h9-sol">
-          <h1 class="h9-b"><span><b>Oku.</b></span><span><b>Bağla.</b></span><span class="v"><b>Şerh et.</b></span></h1>
-          <i class="h9-cz" aria-hidden="true"></i>
-          <p class="h9-k">Bir kitap<br>bin ad<br>tek halka</p>
-        </div>
-        <div class="h9-sag" id="h9Sag" aria-hidden="true">
-          <span class="h9-gun"></span>
-          <b class="h9-harf" lang="ar">ص</b>
-          <span class="h9-dik"><i></i><i></i></span>
-          <div class="h9-not">
-            <div class="h9-cilt">HALKA . <i>I</i></div>
-            <div class="h9-bas">bizim <span>KÜÇÜK</span> okuma <em>köşemiz</em></div>
-            <p>Suffe, Mescid-i Nebevî'nin gölgelikli köşesinde ilim öğrenen sahâbîlerin yeriydi. Bu halkada kitaplar birlikte okunur; geçen her ad Mu'cem'e, her not hâşiyeye yazılır.</p>
-            <div class="h9-yil">iki bin yirmi altı</div>
-          </div>
-          <svg class="h9-bag" id="h9Bag"><path class="kol" id="h9Kol"/><path class="yol" id="h9Yol"/><circle class="n" id="h9N1" r="5"/><circle class="n" id="h9N2" r="5"/><rect class="cp" id="h9Cp" width="8" height="8"/></svg>
-          <div class="h9-ad a1" id="h9A1"></div><div class="h9-ad a2" id="h9A2"></div><div class="h9-rel" id="h9Rel"></div>
-        </div>
-        <div class="h9-kose" id="h9Kose" aria-hidden="true"></div>
+        <canvas class="h9-kara" id="h9Kara" aria-hidden="true"></canvas>
+        <div class="h9-et">Suffe</div>
+        <h1 class="h9-ad">DARÜLFÜNUN</h1>
+        <p class="h9-alt">Oku, bağla, şerh et.</p>
       </div>
       <div class="f7">
         <div class="t"><small>Darülfünun okuma halkası</small><p class="lead">Kitaplar, içlerindeki insanlar, yerler ve olaylarla aynı rafta; birlikte okumak için.</p>
@@ -3792,81 +3732,62 @@ function bookStat(b){
   return {page, notes, ch, pct: Math.max(1, Math.round(100 * page / b.pages))};
 }
 
-// ---------- Suffe karşılaması: kitaptan iki ad ve aralarındaki bağ, kalem aracının eğrisiyle ----------
+// ---------- Suffe karşılaması: kuru fırça karalaması (her açılışta yeniden, dokununca bir daha) ----------
 (() => {
-  const sag = document.getElementById('h9Sag'); if (!sag) return;
-  const $i = id => document.getElementById(id);
-  const yol = $i('h9Yol'), kol = $i('h9Kol'), cp = $i('h9Cp'), n1 = $i('h9N1'), n2 = $i('h9N2'), a1 = $i('h9A1'), a2 = $i('h9A2'), rel = $i('h9Rel');
-  let ciftler = [], sira = 0, P = null, hedef = null, simdi = null, cizK = 0, cizT0 = 0, zam = null;
-  const ad = e => (e.ad || '').replace(/\s*\(.*?\)\s*/g, ' ').trim();
-  function doldur(){
-    try {
-      const k = document.getElementById('h9Kose');
-      if (k && window.BK) {}
-      const ch = (typeof chapterOf === 'function' && typeof store !== 'undefined') ? chapterOf(store.get('page', BK.start))[1].replace(/:.*/, '') : '';
-      if (k) k.innerHTML = `Bu ay<br>${esc(BK.title)}<br>${esc(ch)}`;
-      const kisi = D.varliklar.filter(e => e.t === 'kisi' && e.bag.length).sort((a, b) => b.bag.length - a.bag.length).slice(0, 14);
-      ciftler = [];
-      kisi.forEach(e => {
-        const r = e.bag.find(r => r.s !== 'g' && r.yon === 1 && E[r.o] && E[r.o].id !== e.id && ad(E[r.o]).length < 26 && r.l.length < 34);
-        if (r) ciftler.push([e, E[r.o], r]);
-      });
-      if (ciftler.length) { sira = 0; goster(); clearInterval(zam); zam = setInterval(() => { sira = (sira + 1) % ciftler.length; goster(); }, 7000); }
-    } catch (err) { console.warn('h9', err); }
+  const cv = document.getElementById('h9Kara'); if (!cv) return;
+  const g = cv.getContext('2d');
+  let W = 0, H = 0, cizgiler = [], t0 = 0, rafId = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function olc(){ const d = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); }
+  function uret(){
+    cizgiler = [];
+    const n = 24, ust = H * .08, alt = H * .92;
+    for (let i = 0; i < n; i++){
+      const k = i / (n - 1), y = ust + (alt - ust) * k + rnd(-4, 4);
+      const sol = W * rnd(.08, .2) + (k > .8 ? W * .06 : 0), sag = W * rnd(.78, .96) - (k > .75 ? W * rnd(.05, .18) : 0) + (k < .12 ? W * .04 : 0);
+      const egim = -H * .05 * (1 - k) + rnd(-3, 3);           // üstte sağa doğru hafif yükselen
+      const o = W / 300, kal = (k < .7 ? rnd(7, 15) : rnd(2.5, 9)) * o;             // üst satırlar kalın, alt satırlar seyrelir
+      const kuru = k > .55 ? rnd(.35, .8) : rnd(.05, .3);     // kuru fırça boşlukları
+      cizgiler.push({sol, sag, y, egim, kal, kuru, ters: Math.random() < .3, kil: Math.random() < .25, d: i * .045 + rnd(0, .03), s: rnd(.25, .4), tohum: Math.random() * 1000});
+      if (Math.random() < .35) cizgiler.push({sol: sol + rnd(-10, 30), sag: sag + rnd(-30, 20), y: y + rnd(3, 8), egim: egim + rnd(-4, 4), kal: .7, kuru: 0, ters: false, kil: true, d: i * .045 + .05, s: .35, tohum: Math.random() * 1000});
+    }
   }
-  window.__h9Doldur = doldur;
-  const harf = sag.querySelector('.h9-harf');
-  function yerles(){ sag.style.setProperty('--dx', Math.min(sag.clientWidth * .62, harf.offsetLeft + harf.offsetWidth + 22) + 'px'); }
-  if (document.fonts) document.fonts.ready.then(() => { yerles(); if (ciftler.length) { P = noktalar(); goster(); } });
-  function noktalar(){
-    yerles();
-    const w = sag.clientWidth, h = sag.clientHeight, dik = sag.querySelector('.h9-dik');
-    const x0 = dik.offsetLeft, y0 = dik.offsetTop + dik.offsetHeight;
-    return {x0, y0, A: [w * .02, h * .84], B: [x0, y0], w, h};
+  function ciz(c, p){
+    // p: 0..1, satırın ne kadarı çizildi
+    const L = c.sag - c.sol, son = c.sol + L * p, kil = Math.max(1, Math.round(c.kal * 2.2));
+    for (let b = 0; b < kil; b++){
+      const off = (b / kil - .5) * c.kal, a = c.kil ? .8 : rnd(.75, 1);
+      g.globalAlpha = a; g.lineWidth = c.kil ? .8 : rnd(1, 2.2);
+      g.beginPath();
+      let bas = c.sol + Math.abs(off) * rnd(.5, 2.5) * (c.ters ? -1 : 1);
+      for (let x = bas, ilk = true; x <= son; x += 6){
+        const u = (x - c.sol) / L, ince = 1 - Math.pow(Math.abs(u - .45) * 2, 6) * .7;   // uçlara doğru incelir
+        const y = c.y + c.egim * u + off * ince + Math.sin(c.tohum + x * .03 + b) * .6;
+        if (c.kuru && Math.sin(c.tohum + b * 7.1 + x * .05) > 1 - c.kuru * 1.4 && !ilk){ g.stroke(); g.beginPath(); ilk = true; continue; }   // kuru fırça boşluğu
+        if (ilk){ g.moveTo(x, y); ilk = false; } else g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    // sol uçta geri dönen ince ilmek (örnekteki "<" uçları)
+    if (c.ters && p > .02){ g.globalAlpha = .7; g.lineWidth = 1; g.beginPath(); g.moveTo(c.sol + 18, c.y - c.kal * .6); g.lineTo(c.sol - 4, c.y + 1); g.lineTo(c.sol + 22, c.y + c.kal * .7); g.stroke(); }
+    g.globalAlpha = 1;
   }
-  function goster(){
-    const [e, o, r] = ciftler[sira];
-    P = noktalar();
-    a1.style.opacity = a2.style.opacity = rel.style.opacity = 0;
-    setTimeout(() => {
-      a1.innerHTML = `${esc(ad(e))}<small>${esc(e.y || '')}</small>`; a2.innerHTML = `${esc(ad(o))}<small>s. ${r.s}</small>`; rel.textContent = r.l;
-      a1.style.left = P.A[0] + 'px'; a1.style.top = (P.A[1] - 44) + 'px';
-      a2.style.left = (P.B[0] + 16) + 'px'; a2.style.top = (P.B[1] - 9) + 'px';
-      a1.style.opacity = a2.style.opacity = rel.style.opacity = 1;
-      cizK = 0; cizT0 = performance.now();
-    }, 380);
-  }
-  function egri(c){
-    const {A, B} = P, m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
-    return {d: `M${A[0]},${A[1]} Q${c[0]},${c[1]} ${B[0]},${B[1]}`, m: [(A[0] + 2 * c[0] + B[0]) / 4, (A[1] + 2 * c[1] + B[1]) / 4]};
-  }
-  sag.parentElement.addEventListener('pointermove', ev => { const sr = sag.getBoundingClientRect(); hedef = [ev.clientX - sr.left, ev.clientY - sr.top]; }, {passive: true});
-  sag.parentElement.addEventListener('pointerleave', () => { hedef = null; });
-  addEventListener('resize', () => { if (ciftler.length) { P = noktalar(); goster(); } });
   function kare(t){
-    requestAnimationFrame(kare);
-    if (!P) return;
-    const dinlen = [(P.A[0] + P.B[0]) * .42 + Math.sin(t / 1900) * 14, P.h * 1.1 + Math.cos(t / 2300) * 8];
-    let h = dinlen;
-    if (hedef) h = [dinlen[0] + (hedef[0] - dinlen[0]) * .55, dinlen[1] + (hedef[1] - dinlen[1]) * .55];
-    simdi = simdi ? [simdi[0] + (h[0] - simdi[0]) * .08, simdi[1] + (h[1] - simdi[1]) * .08] : h;
-    const g = egri(simdi);
-    yol.setAttribute('d', g.d);
-    cizK = Math.min(1, (t - cizT0) / 1300); const L = yol.getTotalLength(); const k = 1 - Math.pow(1 - cizK, 3);
-    yol.style.strokeDasharray = L; yol.style.strokeDashoffset = L * (1 - k);
-    kol.setAttribute('d', `M${P.A[0]},${P.A[1]} L${simdi[0]},${simdi[1]} L${P.B[0]},${P.B[1]}`);
-    kol.style.opacity = .7 * k;
-    cp.setAttribute('x', simdi[0] - 4); cp.setAttribute('y', simdi[1] - 4);
-    n1.setAttribute('cx', P.A[0]); n1.setAttribute('cy', P.A[1]); n2.setAttribute('cx', P.B[0]); n2.setAttribute('cy', P.B[1]);
-    rel.style.left = g.m[0] + 'px'; rel.style.top = g.m[1] + 'px';
-    // harf fareye doğru hafifçe kayar
-    if (hedef) { sag.style.setProperty('--hx', ((hedef[0] / P.w) - .5) * 10 + 'px'); sag.style.setProperty('--hy', ((hedef[1] / P.h) - .5) * 8 + 'px'); }
+    const z = (t - t0) / 1000; g.clearRect(0, 0, W, H); g.strokeStyle = '#111'; g.lineCap = 'round';
+    let bitti = true;
+    cizgiler.forEach(c => { const p = Math.min(1, Math.max(0, (z - c.d) / c.s)); if (p < 1) bitti = false; if (p > 0){ Math.random = sabit(c.tohum); ciz(c, 1 - Math.pow(1 - p, 2)); Math.random = asil; } });
+    if (!bitti) rafId = requestAnimationFrame(kare);
   }
-  requestAnimationFrame(kare);
+  const asil = Math.random;
+  const sabit = s => { let x = Math.floor(s * 997) || 1; return () => (x = (x * 16807) % 2147483647) / 2147483647; };   // her karede aynı fırça dokusu
+  function basla(){ cancelAnimationFrame(rafId); olc(); uret(); t0 = performance.now(); rafId = requestAnimationFrame(kare); }
+  cv.addEventListener('click', basla);
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const w = W; olc(); if (Math.abs(W - w) > 2) basla(); else kare(t0 + 1e6); }, 200); });
+  if (document.readyState === 'complete') basla(); else addEventListener('load', basla);
+  setTimeout(() => { if (!cizgiler.length) basla(); }, 400);
 })();
 
 function libRefresh(){
-  if (window.__h9Doldur) setTimeout(window.__h9Doldur, 0);
   const last = store.get('page', BK.start);
   const ch = chapterOf(last)[1];
   const pct = Math.max(1, Math.round(100 * last / D.kitap.sayfa));

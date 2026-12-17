@@ -1824,7 +1824,12 @@ window.BULUT = (() => {
     const db = await pdbAc();
     if (db){
       const r = await idbGet(db, key, 15000);
-      if (r && typeof r.txt === 'string'){ try { return {surum: r.surum, paket: JSON.parse(r.txt)}; } catch (e){ console.warn('paket bozuk', e); return null; } }
+      if (r && typeof r.txt === 'string'){
+        let paket; try { paket = JSON.parse(r.txt); } catch (e){ console.warn('paket bozuk', e); return null; }
+        // eski biçim: sayfa görselleri metinle birlikte saklanmış; bir kez ayır, sonraki açılışlar hafif olsun
+        if (!r.ayrik && paket && paket.i) setTimeout(() => paketBol(key, r.surum, paket).catch(() => {}), 4000);
+        return {surum: r.surum, paket};
+      }
       if (r) return r;
     }
     const eski = await pdbEskiAc(); if (!eski) return null;
@@ -1833,10 +1838,28 @@ window.BULUT = (() => {
     paketYaz(key, r).then(ok => { if (ok) idbIs(eski, 'readwrite', (os, tx, son) => { os.delete(key); tx.oncomplete = () => son(true); tx.onerror = () => son(false); }, 8000); });
     return r;
   }
+  // Sayfa görselleri (paketin ~%90'ı) ayrı kayıtlarda tutulur: açılışta yalnız metin/veri ayrıştırılır,
+  // görsel ancak asıl sayfa açılınca okunur. iPad Safari'de büyük ayrıştırmalar sekmeyi yeniden başlatıyordu.
+  const IMGK = (key, p) => 'img:' + key + ':' + p;
+  async function paketBol(key, surum, p){
+    const db = await pdbAc(); if (!db || !p) return false;
+    const i = p.i || {}, sayfalar = Object.keys(i);
+    if (sayfalar.length){
+      const ok = await idbIs(db, 'readwrite', (os, tx, son) => { for (const sf of sayfalar) os.put(i[sf], IMGK(key, sf)); tx.oncomplete = () => son(true); tx.onerror = () => son(false); }, 60000);
+      if (ok !== true) return false;
+    }
+    const k = Object.assign({}, p); delete k.i; k.iler = sayfalar.map(Number);
+    let txt; try { txt = JSON.stringify(k); } catch { return false; }
+    return paketYaz(key, {surum, txt, ayrik: 1});
+  }
+  B.gorselOku = async (key, p) => { const db = await pdbAc(); if (!db) return null; const r = await idbGet(db, IMGK(key, p), 8000); return typeof r === 'string' ? r : null; };
+  // kaydın sürümünü, içeriği ayrıştırmadan öğren
+  async function paketSurum(key){ const db = await pdbAc(); if (!db) return null; const r = await idbGet(db, key, 15000); return r ? (r.surum ?? null) : null; }
   async function paketYaz(key, v){
     const db = await pdbAc(); if (!db) return false;
     let deger = v;
     if (v && v.paket){ try { deger = {surum: v.surum, txt: v.txt || JSON.stringify(v.paket)}; } catch { return false; } }
+    else if (v && typeof v.txt === 'string') deger = {surum: v.surum, txt: v.txt, ayrik: v.ayrik || 0};
     const ok = await idbIs(db, 'readwrite', (os, tx, son) => { os.put(deger, key); tx.oncomplete = () => son(true); tx.onerror = () => son(false); }, 30000);
     return ok === true;
   }
@@ -1849,10 +1872,11 @@ window.BULUT = (() => {
     if (r.body && r.body.getReader){
       const rd = r.body.getReader(), parts = []; let n = 0;
       for (;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; if (ilerleme) ilerleme(n, top); }
-      txt = await new Blob(parts).text();
+      txt = await new Blob(parts).text(); parts.length = 0;
     } else txt = await r.text();
-    const p = JSON.parse(txt); if (p.tur !== 'suffe-paket' || p.key !== row.key) throw new Error('paket bozuk');
-    await paketYaz(row.key, {surum: row.surum, paket: p, txt});
+    const p = JSON.parse(txt); txt = null; if (p.tur !== 'suffe-paket' || p.key !== row.key) throw new Error('paket bozuk');
+    if (!(await paketBol(row.key, row.surum, p))) await paketYaz(row.key, {surum: row.surum, paket: p});
+    try { await paketYaz('mucem:' + row.key, {surum: row.surum, mi: mucemCikar(p, row.surum)}); } catch {}
     return p;
   }
 
@@ -1872,7 +1896,7 @@ window.BULUT = (() => {
     const {error} = await B.sb.from('kitaplar').upsert({key: p.key, meta: p.meta, surum, dosya: yol, boyut: file.size, sira});
     if (error) throw error;
     if (eski && eski.dosya) B.sb.storage.from('kitaplar').remove([eski.dosya]).catch(() => {});
-    await paketYaz(p.key, {surum, paket: p});
+    if (!(await paketBol(p.key, surum, p))) await paketYaz(p.key, {surum, paket: p});
     try { const mi = mucemCikar(p, surum); await mucemYolla(mi); await paketYaz('mucem:' + p.key, {surum, mi}); } catch (e){ console.warn('mucem dizini', e); }
     durum(`“${p.meta.title}” yüklendi (sürüm ${surum}). Grup üyeleri uygulamayı açınca yeni hali gelir.`);
     return {key: p.key, surum};
@@ -1943,7 +1967,7 @@ window.BULUT = (() => {
       }
     }
     window.__BOOKS = B.katalog.map(r => Object.assign({}, r.meta, {key: r.key, prefix: r.meta.prefix || r.key + '.', surum: r.surum}));
-    window.__PACK = paket;
+    window.__PACK = paket; window.__PACK_SURUM = row.surum;
     try { localStorage.setItem('lib.current', row.key); } catch {}
     if (ekran) ekran.hidden = true;
     B.adim = 'kitap açılıyor'; B.acildi = true; clearTimeout(B.bekci);
@@ -1977,9 +2001,13 @@ window.BULUT = (() => {
       const ck = 'mucem:' + row.key, c = await paketOku(ck);
       if (c && c.surum === row.surum && c.mi){ out.push(c.mi); continue; }
       let mi = null;
-      const kp = await paketOku(row.key);
-      if (kp && kp.paket && kp.surum === row.surum){ mi = mucemCikar(kp.paket, row.surum); if (B.yonetici() && !B.cevrimdisi) mucemYolla(mi).catch(e => console.warn('mucem yolla', e)); }
-      else if (!B.cevrimdisi){ try { const j = await mucemIndir(row.key + '/mucem.json'); if (j && j.tur === 'suffe-mucem') mi = j; } catch {} }
+      const acik = window.__PACK && window.__PACK.key === row.key && window.__PACK_SURUM === row.surum ? window.__PACK : null;
+      if (acik) mi = mucemCikar(acik, row.surum);
+      if (!mi && !B.cevrimdisi){ try { const j = await mucemIndir(row.key + '/mucem.json'); if (j && j.tur === 'suffe-mucem' && j.surum === row.surum) mi = j; } catch {} }
+      if (!mi && (await paketSurum(row.key)) === row.surum){
+        const kp = await paketOku(row.key);
+        if (kp && kp.paket && kp.surum === row.surum){ mi = mucemCikar(kp.paket, row.surum); if (B.yonetici() && !B.cevrimdisi) mucemYolla(mi).catch(e => console.warn('mucem yolla', e)); }
+      }
       if (mi){ out.push(mi); if (mi.surum === row.surum) await paketYaz(ck, {surum: row.surum, mi}); }
       else if (c && c.mi) out.push(c.mi);
       else eksik.push(row.key);
@@ -2050,8 +2078,12 @@ window.__START = () => {
 const BOOKS = window.__BOOKS;
 const BK = BOOKS.find(b => b.key === window.__PACK.key) || BOOKS[0];
 function switchBook(k, read){ try { localStorage.setItem('lib.current', k); } catch {} location.hash = (read ? '#oku-' : '#kitap-') + k; location.reload(); }
-const D = window.__PACK.d, FLOW = window.__PACK.f, IMG = window.__PACK.i;
+const D = window.__PACK.d, FLOW = window.__PACK.f, IMG = window.__PACK.i || Object.fromEntries((window.__PACK.iler || []).map(p => [p, 1]));
 const IMGSRC = p => `data:image/${BK.mime};base64,${IMG[p]}`;
+const imgYerlestir = (img, p) => {   // görsel cihazdaki ayrı kayıttan, gerektiğinde okunur
+  if (typeof IMG[p] === 'string'){ img.src = IMGSRC(p); return; }
+  if (window.BULUT && window.BULUT.gorselOku) window.BULUT.gorselOku(BK.key, p).then(b => { if (b){ IMG[p] = b; img.src = IMGSRC(p); } });
+};
 const AR = window.__PACK.a || {};
 document.title = BK.title + ' · Darülfünun Suffesi';
 addEventListener('hashchange', () => { const k = (location.hash.match(/^#(?:oku|kitap)-(\w+)/) || [])[1]; if (k && k !== BK.key && BOOKS.some(b => b.key === k)) { try { localStorage.setItem('lib.current', k); } catch {} location.reload(); } });
@@ -3009,7 +3041,8 @@ openDetail = function(id, push = true){ if (reader.classList.contains('nopanel')
 // asıl sayfa
 $('#rOrig').onclick = () => {
   const ps = visible.filter(p => IMG[p]);
-  $('#origBox').innerHTML = ps.map(p => `<img alt="Asıl sayfa ${p}" src="${IMGSRC(p)}">`).join('') + `<div class="cap">Taranmış asıl sayfa: s. ${ps.join(', ')}</div>`;
+  $('#origBox').innerHTML = ps.map(p => `<img alt="Asıl sayfa ${p}" data-p="${p}">`).join('') + `<div class="cap">Taranmış asıl sayfa: s. ${ps.join(', ')}</div>`;
+  $('#origBox').querySelectorAll('img[data-p]').forEach(im => imgYerlestir(im, +im.dataset.p));
   $('#origModal').hidden = false;
 };
 $('#origModal').onclick = ev => { if (ev.target.closest('.x') || ev.target === $('#origModal')) $('#origModal').hidden = true; };
@@ -3956,7 +3989,7 @@ function libRefresh(){
   if ($('#sWhere')) $('#sWhere').textContent = `${ch.replace(/:.*/, '')} · s. ${last}`;
   if ($('#sPct')) $('#sPct').textContent = `%${pct} okundu`;
   const thumbP = IMG[last] ? last : BK.start;
-  if ($('#thumb')) $('#thumb').innerHTML = `<img alt="" src="${IMGSRC(thumbP)}" style="width:100%;height:100%;object-fit:cover;object-position:top">`;
+  if ($('#thumb') && $('#thumb').dataset.p != thumbP){ $('#thumb').dataset.p = thumbP; $('#thumb').innerHTML = `<img alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">`; imgYerlestir($('#thumb').firstChild, thumbP); }
   // raf: güncel kitap önce
   const order = [BK, ...BOOKS.filter(b => b !== BK)];
   $('#shelfN').textContent = BOOKS.length + ' kitap';
@@ -5244,7 +5277,8 @@ syncDirty = SYNC.kirli || (() => {});
     const sub = document.getElementById('adlarSub'); if (sub) sub.textContent = `Kitaplar arası sözlük · ${K.length} kitap · ${fmt(G.length)} ad · ${fmt(G.filter(g => g.kit.length > 1).length)} ortak ad · dokununca açılır`;
   }
   const _lr = libRefresh; libRefresh = function(){ _lr.apply(this, arguments); if (G.length) cats(); };
-  yukle().then(() => { cats(); }).catch(e => console.warn('mucem', e));
+  // kitaplar arası dizin açılıştan sonra, sayfa çizildikten ve boşta kalınca kurulur
+  setTimeout(() => (window.requestIdleCallback || (f => f()))(() => yukle().then(() => { cats(); }).catch(e => console.warn('mucem', e)), {timeout: 3000}), 1200);
 
   // açılışta: başka kitaptan "kitapta aç" ile gelindiyse, ya da adres #mucem ise
   const git = LSG('mucem.git', null);

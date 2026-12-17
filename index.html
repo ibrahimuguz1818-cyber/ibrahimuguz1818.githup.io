@@ -2774,6 +2774,7 @@ const LASTP = BL.reduce((m, b) => { for (const t of b.c) if (t[2] > m) m = t[2];
 let fs = store.get('fs', 18), ff = store.get('ff', 'sans'), rt = store.get('rt', 'beyaz');
 const FONTS = {sans:'"Inter Tight",-apple-system,"Segoe UI",sans-serif', serif:'"Source Serif 4",Georgia,"Times New Roman",serif'};
 let pagesRec = [], flip = null, landscape = true, curIdx = 0, posKey = store.get('pos', null); // posKey = [blok, token]
+let sonOlcu = null;   // kitabın en son kurulduğu sahne boyutu
 const PRINTED_TOTAL = D.kitap.sayfa;
 
 // Türkçe hece kurallarıyla yumuşak tire (tarayıcı Türkçe tirelemeyi bilmiyor)
@@ -2896,24 +2897,58 @@ function paginate(){
   }
   // 2) seçili boyutta sayfaları kur. Her sayfanın ölçeği bu ekran ve yazı ayarı için saklanır;
   // sonraki açılışlarda ölçüm yapılmaz (ölçüm sayfa başına birkaç ms, 150 sayfada saniyeler eder).
+  // Sayfa içerikleri ekran boyutundan bağımsızdır: bir kez üretilip bellekte tutulur (döndürmede yeniden kurulmaz).
+  const hm = window.__pgHtml || (window.__pgHtml = {a: null, m: new Map()}), hA = BK.key + ':' + BL.length;
+  if (hm.a !== hA || !window.__boyutYeniden){ hm.a = hA; hm.m.clear(); }
+  window.__boyutYeniden = false;
+  const htmlOf = p => { if (!hm.m.has(p)){ kur(p); hm.m.set(p, body.innerHTML); } return hm.m.get(p); };
+  const kIle = (html, k) => html.replace('<div class="pbs">', `<div class="pbs" style="--k: ${k.toFixed(3)};">`);
   const recs = [], sAnah = `KS:${pw}x${ph}:${ff}:${reader.style.getPropertyValue('--rfs')}:${K.toFixed(4)}:${BL.length}`;
   const yaziHazir = !document.fonts || document.fonts.status === 'loaded';   // yazı tipi inmeden ölçülen değer saklanmaz
-  const sakli = yaziHazir ? store.get('ks', null) : null, ks0 = sakli && sakli.a === sAnah ? sakli.k : {}, ksYeni = {};
+  const ksHepsi = store.get('ks2', {}), ks0 = (yaziHazir && ksHepsi[sAnah]) ? ksHepsi[sAnah].k : {}, ksYeni = {};
+  // Bu ekran için ölçülmemiş sayfalardan yalnız açık sayfanın yakınındakiler hemen ölçülür; kalanı ortak ölçekle
+  // açılır ve kitap açıldıktan sonra boşta ölçülüp düzeltilir (iPad'i döndürünce beklememek için).
+  const curP = +store.get('page', sayfalar[0]) || sayfalar[0], kuyruk = [];
   for (const p of sayfalar){
-    const sar = kur(p), parca = seg.get(p);
+    const parca = seg.get(p), html = htmlOf(p);
     let k, tasar = false;
-    if (ks0[p] != null){ k = Math.abs(ks0[p]); tasar = ks0[p] < 0; }
-    else { k = enBuyuk(sar, K * .8, K); if (k == null){ k = K * .8; tasar = true; } }
-    ksYeni[p] = +(tasar ? -k : k).toFixed(4);
-    sar.style.setProperty('--k', k.toFixed(3));
-    recs.push({start: [parca[0][0], parca[0][1]], pages: [p], first: p, no: p, html: body.innerHTML, k, tasar});
+    if (ks0[p] != null){ k = Math.abs(ks0[p]); tasar = ks0[p] < 0; ksYeni[p] = ks0[p]; }
+    else if (Math.abs(p - curP) <= 8 || sayfalar.length <= 40){
+      const sar = kur(p); k = enBuyuk(sar, K * .8, K); if (k == null){ k = K * .8; tasar = true; }
+      ksYeni[p] = +(tasar ? -k : k).toFixed(4);
+    } else { k = K; kuyruk.push(p); }
+    recs.push({start: [parca[0][0], parca[0][1]], pages: [p], first: p, no: p, html: kIle(html, k), k, tasar});
   }
-  meas.remove();
-  if (yaziHazir) store.set('ks', {a: sAnah, k: ksYeni});
-  return {recs, pw, ph};
+  const kaydet = () => {
+    if (!yaziHazir) return;
+    ksHepsi[sAnah] = {k: ksYeni, t: Date.now()};
+    const anahtarlar = Object.keys(ksHepsi).sort((a, b) => ksHepsi[b].t - ksHepsi[a].t);
+    anahtarlar.slice(6).forEach(a => delete ksHepsi[a]);
+    try { store.set('ks2', ksHepsi); } catch { store.set('ks2', {[sAnah]: ksHepsi[sAnah]}); }
+  };
+  if (!kuyruk.length){ meas.remove(); kaydet(); return {recs, pw, ph}; }
+  const nesil = window.__olcNesil = (window.__olcNesil || 0) + 1;
+  const devam = () => {
+    const bosta = window.requestIdleCallback || (f => setTimeout(() => f({timeRemaining: () => 12}), 30));
+    const adim = dl => {
+      if (nesil !== window.__olcNesil){ meas.remove(); kaydet(); return; }   // kitap yeniden kuruldu: ölçülenler saklanır
+      const bitis = performance.now() + Math.max(8, Math.min(30, dl && dl.timeRemaining ? dl.timeRemaining() : 12));
+      while (kuyruk.length && performance.now() < bitis){
+        const p = kuyruk.shift(); let k = enBuyuk(kur(p), K * .8, K), tasar = false;
+        if (k == null){ k = K * .8; tasar = true; }
+        ksYeni[p] = +(tasar ? -k : k).toFixed(4);
+        const i = recs.findIndex(r => r.no === p); if (i < 0) continue;
+        const el = host.querySelector(`.rpg[data-ri="${i}"] .pb`);
+        if (el){ const sr = el.querySelector('.pbs'); if (sr) sr.style.setProperty('--k', k.toFixed(3)); el.classList.toggle('tasar', tasar); }
+      }
+      if (kuyruk.length) bosta(adim, {timeout: 400}); else { meas.remove(); kaydet(); }
+    };
+    bosta(adim, {timeout: 400});
+  };
+  return {recs, pw, ph, devam};
 }
 function buildBook(){
-  const {recs, pw, ph} = paginate();
+  const {recs, pw, ph, devam} = paginate();
   pagesRec = recs;
   if (flip){ try { flip.destroy(); } catch {} }
   host.innerHTML = '<div id="book"></div>';
@@ -2946,6 +2981,8 @@ function buildBook(){
   flip.turnToPage(target);
   onFlip(flip.getCurrentPageIndex(), true);
   $('#paging').hidden = true;
+  sonOlcu = {w: stage.clientWidth, h: stage.clientHeight};
+  if (devam) devam();
   if (window.__tts) window.__tts.rebuilt();
   if (window.__kenarCiz) window.__kenarCiz();
 }
@@ -3127,7 +3164,29 @@ function secimMenusu(){
     selpop.querySelector('[data-a="kop"]').onclick = async () => { try { await navigator.clipboard.writeText(txt); } catch {} hidePop(); };
   }, 10);
 }
-addEventListener('resize', () => { if (!reader.hidden) repaginate(); });
+// iPad: döndürme sırasında Safari ara boyutlar bildirir, araç çubuğu açılıp kapanınca da 'resize' gelir.
+// Boyut iki ölçümde sabitlenene kadar beklenir; yalnız genişlik ya da yön değişince (ya da yükseklik belirgin
+// değişince) kitap yeniden kurulur. Çevirme animasyonu sürerken kurulmaz.
+let olcuT = null;
+const olcuAl = () => ({w: stage.clientWidth, h: stage.clientHeight});
+const boyutDegisti = () => {
+  if (reader.hidden) return;
+  clearTimeout(olcuT);
+  let once = olcuAl();
+  const bekle = () => {
+    olcuT = setTimeout(() => {
+      const simdi = olcuAl();
+      if (simdi.w !== once.w || simdi.h !== once.h){ once = simdi; return bekle(); }   // hâlâ dönüyor
+      if (flip && flip.getState && flip.getState() !== 'read'){ return bekle(); }      // sayfa çevriliyor
+      const s0 = sonOlcu || simdi; sonOlcu = simdi;
+      const yon = (simdi.w >= 860) !== landscape;
+      if (yon || Math.abs(simdi.w - s0.w) > 2 || Math.abs(simdi.h - s0.h) > 70){ window.__boyutYeniden = true; repaginate(); }
+    }, 180);
+  };
+  bekle();
+};
+addEventListener('resize', boyutDegisti);
+addEventListener('orientationchange', boyutDegisti);
 
 // ======================= VURGULAR VE NOTLAR =======================
 const COLORS = ['sari', 'yesil', 'mavi', 'pembe', 'mor'];

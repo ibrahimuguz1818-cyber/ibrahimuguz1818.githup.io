@@ -6,7 +6,7 @@
 <title>Darülfünun Suffesi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Amiri:wght@400;700&family=Anton&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Amiri:wght@400;700&family=Anton&display=swap">
 <style>
 /* Kütüphane: sıcak krem zemin, pas rengi vurgular, dar kalın başlıklar, vazo ve mumlu sahne.
    Okuma: iPad Kitaplar gibi sade, kâğıt renkli iki sayfa; sağda panel. */
@@ -1465,8 +1465,8 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
             <div class="h9-rozet" id="h9Rozet" aria-hidden="true"><div class="lb" id="h9Lb">Hizâne · işlenen</div><div class="hz-pill"><span class="n" id="h9N">0</span><span class="p" id="h9P">%0 işlendi</span></div></div>
           </div>
           <aside class="h9-not h9-gizli" aria-label="Suffe">
-            <div class="h9-cilt">HALKA . <i>I</i></div>
-            <div class="h9-bas">bizim <span>KÜÇÜK</span> okuma <em>köşemiz</em></div>
+            <div class="h9-cilt">MÜSLİM . ZİKİR <i>38</i></div>
+            <div class="h9-bas">…Allah'ın <span>KİTABINI</span> okuyup <em>aralarında müzâkere eden…</em></div>
             <p>Suffe, Mescid-i Nebevî'nin gölgelikli köşesinde ilim öğrenen sahâbîlerin yeriydi.</p>
             <div class="h9-yil">iki bin yirmi altı</div>
             <div class="h9-bu" id="h9Bu"></div>
@@ -3935,10 +3935,10 @@ function bookStat(b){
     gb.textBaseline = 'alphabetic'; if (!dene) gb.globalAlpha = 1;
     const ust = dene ? 0 : 1; let y = H * .14 + 11 * k;
     gb.fillStyle = '#1A1A1D'; gb.font = F('500', 11 * k, SANS); try { gb.letterSpacing = '.06em'; } catch {}
-    gb.fillText('HALKA . ', x0, y); const hw = gb.measureText('HALKA . ').width; try { gb.letterSpacing = '0px'; } catch {}
-    gb.font = F('italic 400', 17 * k, SERIF); gb.fillText('I', x0 + hw, y + 1);
+    gb.fillText('MÜSLİM . ZİKİR ', x0, y); const hw = gb.measureText('MÜSLİM . ZİKİR ').width; try { gb.letterSpacing = '0px'; } catch {}
+    gb.font = F('italic 400', 17 * k, SERIF); gb.fillText('38', x0 + hw, y + 1);
     y += 42 * k;
-    const parca = [['bizim ', F('400', 21 * k, SERIF), '#1A1A1D'], ['KÜÇÜK', F('500', 15 * k, SANS), '#1A1A1D'], [' okuma ', F('400', 21 * k, SERIF), '#1A1A1D'], ['köşemiz', F('italic 400', 21 * k, SERIF), '#8A8378']];
+    const parca = [["…Allah'ın ", F('400', 21 * k, SERIF), '#1A1A1D'], ['KİTABINI ', F('500', 15 * k, SANS), '#1A1A1D'], ['okuyup ', F('400', 21 * k, SERIF), '#1A1A1D'], ['aralarında ', F('italic 400', 21 * k, SERIF), '#8A8378'], ['müzâkere ', F('italic 400', 21 * k, SERIF), '#8A8378'], ['eden…', F('italic 400', 21 * k, SERIF), '#8A8378']];
     let x = x0; parca.forEach(([t, f, c], i) => { gb.font = f; const w = gb.measureText(t).width; if (x + w > x0 + gen && x > x0){ x = x0; y += 26 * k; } gb.fillStyle = c; gb.fillText(t, x, y); x += w; });
     y += 30 * k;
     gb.font = F('400', 13 * k, SANS); gb.fillStyle = '#2A2A2E';
@@ -3964,13 +3964,6 @@ function bookStat(b){
       for (let x = c.sol; x < son; ){ const l = Math.min(rnd(10, 46) * o, son - x); gb.globalAlpha = rnd(.78, .95); gb.fillRect(x, y - h / 2, l, h); x += l + rnd(4, 8) * o; }
     });
     gb.globalAlpha = 1;
-    // el yazısıyla imza: karalamanın tam ortasında, altında; şerit açılınca görünür
-    const ix = W * BOL() * .56, iy = H * .5, fs = Math.round(30 * Math.min(1.15, o));
-    gb.save(); gb.translate(ix, iy); gb.rotate(-.08);
-    gb.font = `600 ${fs}px Caveat, "Segoe Script", "Bradley Hand", cursive`; gb.textAlign = 'center'; gb.textBaseline = 'middle';
-    const iw = gb.measureText('by İ. Uğuz').width;
-    gb.clearRect(-iw / 2 - 10, -fs * .62, iw + 20, fs * 1.24);
-    gb.fillStyle = '#1F1D1A'; gb.fillText('by İ. Uğuz', 0, 0); gb.restore();
     yazi();
   }
   function kare(t){
@@ -4017,7 +4010,7 @@ function bookStat(b){
   document.addEventListener('visibilitychange', () => { gorunur = !document.hidden; sur(); });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(cv.clientWidth - W) > 2) basla(); }, 200); });
   if (document.readyState === 'complete') basla(); else addEventListener('load', basla);
-  if (document.fonts) { document.fonts.ready.then(() => { if (cizgiler.length){ satirlar(); sur(); } }); if (document.fonts.load) document.fonts.load('600 30px Caveat', 'by İ. Uğuz').then(() => { if (cizgiler.length){ satirlar(); sur(); } }, () => {}); }
+  if (document.fonts) { document.fonts.ready.then(() => { if (cizgiler.length){ satirlar(); sur(); } }); }
   setTimeout(() => { if (!cizgiler.length) basla(); }, 400);
   window.__h9Doldur = () => {
     try {

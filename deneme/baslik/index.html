@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Başlık denemeleri · Darülfünun</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mr+Dafoe&family=Kaushan+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Mr+Dafoe&family=Kaushan+Script&display=swap">
 <style>
 :root{--bg:#fff;--fg:#232323;--soluk:#8A8A8F;--cizgi:#E6E4DF;--ui:Inter,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
@@ -16,54 +16,36 @@ button{font:500 13px var(--ui);border:1px solid #1A1A1D;background:#1A1A1D;color
 .ad{display:block;width:min(100%,1100px);margin:.2em auto 0;height:auto;overflow:visible}
 .alt{margin-top:clamp(6px,1.2vw,14px);font:400 clamp(40px,5.6vw,76px)/1 "Mr Dafoe",cursive;color:#1F1D1A;display:inline-block;transform:rotate(-4deg);opacity:0;animation:belir .8s ease .3s forwards}
 .alt.kirmizi{color:#F03A32}
+.alt3{margin-top:clamp(10px,1.6vw,20px);font:300 clamp(17px,1.7vw,24px)/1 var(--ui);letter-spacing:-.01em;color:#2A2A2A;display:inline-flex;align-items:baseline;opacity:0;animation:belir2 .8s ease .35s forwards}
+.alt3 svg.bagla{font-size:clamp(17px,1.7vw,24px);overflow:visible;margin:0 -.12em 0 .24em;transform:translateY(.78em);display:inline-block}
 .alt2{display:block;width:min(86%,620px);margin:clamp(4px,1vw,12px) auto 0;overflow:visible;opacity:0;animation:belir2 .8s ease .35s forwards}
 @keyframes belir2{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
 @keyframes belir{from{opacity:0;transform:translateY(6px) rotate(-4deg)}to{opacity:1;transform:rotate(-4deg)}}
 .ad .p{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 </style></head><body>
-<div class="ust"><div><h1>DARÜLFÜNUN · kesik harfler + el yazısı</h1><p>Başlık tek sırada; harfler GRAPHIC DIALOGUE afişindeki gibi düz çizgilerle kesilip kaydırılmış, yer yer birbirine binmiş. Altındaki satır kırmızı afişteki fırça el yazısıyla.</p></div><button onclick="location.reload()">Yeniden oynat</button></div>
+<div class="ust"><div><h1>DARÜLFÜNUN · kesik harfler + el yazısı</h1><p>Başlık tek sırada; dört harf tek bir 45° açıyla kesilmiş, kesilen alt parçalar aynı miktarda kaymış. Alt satır küçük ve ince; yalnız "bağla" kırmızı afişteki fırça el yazısıyla.</p></div><button onclick="location.reload()">Yeniden oynat</button></div>
 <div id="liste"></div>
 <script>
 const NS = 'http://www.w3.org/2000/svg', HARF = [...'DARÜLFÜNUN'];
 // işlemler: kes = {h: harf sırası, aci: derece (0 yatay), k: kesim yüksekliği 0–1 (taban→tepe), dx, dy (em), taraf: 'ust'|'alt' kayan parça}
 //           bin = {h, dx: em (eksi = soldakinin üstüne biner)}
+const KES45 = [1, 4, 6, 9].map(h => ({kes: {h, aci: 45, k: .5, dx: -.075, dy: .075, taraf: 'alt'}}));   // dört harf, tek açı (45°), tek kayma
 const SURUM = [
-  {ad: 'A · HAFİF', ac: 'Üç harf kesik, bir bindirme; site ağırlığında (600)', ag: 600, kirmizi: false, islem: [
-    {kes: {h: 2, aci: 0, k: .42, dx: .07, dy: 0, taraf: 'alt'}},
-    {kes: {h: 6, aci: 0, k: .5, dx: -.09, dy: 0, taraf: 'alt'}},
-    {kes: {h: 8, aci: -38, k: .55, dx: 0, dy: -.08, taraf: 'ust'}},
-    {bin: {h: 5, dx: -.07}}]},
-  {ad: 'B · BELİRGİN', ac: "Afişe en yakın: kalın (800), dört kesik, iki bindirme", ag: 800, kirmizi: false, islem: [
-    {kes: {h: 1, aci: 32, k: .5, dx: .06, dy: .05, taraf: 'alt'}},
-    {bin: {h: 5, dx: -.07}},
-    {kes: {h: 6, aci: 0, k: .38, dx: .1, dy: 0, taraf: 'alt'}},
-    {kes: {h: 7, aci: -40, k: .5, dx: 0, dy: .1, taraf: 'alt'}},
-    {bin: {h: 8, dx: -.12}},
-    {kes: {h: 9, aci: 0, k: .55, dx: -.08, dy: 0, taraf: 'ust'}}]},
-  {ad: 'C · KAYAN SATIR', ac: 'Kesikler bir hat boyunca: harflerin üst yarıları sağa kayar', ag: 700, kirmizi: false, islem: [
-    ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((h, i) => ({kes: {h, aci: 0, k: .48, dx: [.0, .03, .06, .02, .08, .04, .1, .03, .07, .02][i], dy: 0, taraf: 'ust'}})),
-    {bin: {h: 3, dx: -.05}}]},
-  {ad: 'B · KIRMIZI EL YAZISI', ac: 'B ile aynı; el yazısı afişteki gibi kırmızı', ag: 800, kirmizi: true, islem: null},
+  {ad: 'A · SİTE KALINLIĞI', ac: 'A, L, Ü, N: 45° kesik, alt parçalar aynı miktarda kayar; başlık sitedeki kalınlıkta (600)', ag: 600, renk: '#1F1D1A', islem: KES45},
+  {ad: 'B · KALIN', ac: 'Aynı kesikler, daha kalın başlık (800)', ag: 800, renk: '#1F1D1A', islem: KES45},
+  {ad: 'C · KIRMIZI "bağla"', ac: 'A ile aynı; el yazısı kırmızı', ag: 600, renk: '#F03A32', islem: KES45},
 ];
-SURUM[3].islem = SURUM[1].islem;
-SURUM.push({ad: 'B · KAUSHAN', ac: 'Aynı başlık; el yazısı Türkçe harfleri hazır olan başka bir fırça yazısı', ag: 800, kirmizi: false, yazi: 'kaushan', islem: SURUM[1].islem});
-
 function elYazisi(svg, s){
-  const fs = 100, renk = s.kirmizi ? '#F03A32' : '#1F1D1A', yazi = s.yazi || 'dafoe'; svg.innerHTML = '';
+  const fs = 100, renk = s.renk; svg.innerHTML = '';
   const g = document.createElementNS(NS, 'g'); svg.appendChild(g);
   const t = document.createElementNS(NS, 'text'); t.setAttribute('x', 0); t.setAttribute('y', 0); t.setAttribute('fill', renk);
-  const metin = yazi === 'dafoe' ? 'Oku, bagla, serh et.' : 'Oku, bağla, şerh et.';
-  t.setAttribute('style', yazi === 'dafoe' ? `font:400 ${fs}px "Mr Dafoe",cursive` : `font:400 ${fs * .78}px "Kaushan Script",cursive`); t.textContent = metin; g.appendChild(t);
-  if (yazi === 'dafoe'){
-    // ğ: g'nin üstüne kısa fırça kavisi; ş: s'nin altına kanca
-    const isaret = (i, d, w) => { const x0 = i ? t.getSubStringLength(0, i) : 0, cw = t.getSubStringLength(i, 1), p = document.createElementNS(NS, 'path');
-      const x = x0 + cw * (d === 'ust' ? .55 : .45), y = d === 'ust' ? -fs * .5 : fs * .04;
-      p.setAttribute('d', d === 'ust' ? `M${x - 9} ${y - 6} q ${9} ${11} ${22} -3` : `M${x - 2} ${y} q ${9} ${3} ${3} ${10} q -4 ${4} -11 ${2}`);
-      p.setAttribute('fill', 'none'); p.setAttribute('stroke', renk); p.setAttribute('stroke-width', w); p.setAttribute('stroke-linecap', 'round'); g.appendChild(p); };
-    isaret(metin.indexOf('g'), 'ust', 4.2); isaret(metin.indexOf('serh'), 'alt', 3.4);
-  }
-  g.setAttribute('transform', 'rotate(-5)');
-  const bb = g.getBBox(); svg.setAttribute('viewBox', `${bb.x - 20} ${bb.y - 40} ${bb.width + 40} ${bb.height + 70}`);
+  t.setAttribute('style', `font:400 ${fs}px "Mr Dafoe",cursive`); t.textContent = 'bagla'; g.appendChild(t);
+  // Mr Dafoe'da ğ yok: g'nin üstüne aynı fırçayla kısa kavis
+  const x0 = t.getSubStringLength(0, 2), cw = t.getSubStringLength(2, 1), x = x0 + cw * .55, y = -fs * .5, p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', `M${x - 9} ${y - 6} q 9 11 22 -3`); p.setAttribute('fill', 'none'); p.setAttribute('stroke', renk); p.setAttribute('stroke-width', 4.2); p.setAttribute('stroke-linecap', 'round'); g.appendChild(p);
+  g.setAttribute('transform', 'rotate(-6)');
+  const bb = g.getBBox(); svg.setAttribute('viewBox', `${bb.x - 4} ${bb.y - 4} ${bb.width + 8} ${bb.height + 8}`);
+  svg.style.width = (bb.width + 8) / fs * 1.9 + 'em'; svg.style.height = (bb.height + 8) / fs * 1.9 + 'em';
 }
 function baslik(svg, s){
   const fs = 200; svg.innerHTML = '';
@@ -104,8 +86,8 @@ function baslik(svg, s){
 const liste = document.getElementById('liste');
 SURUM.forEach(s => {
   const sec = document.createElement('section'); sec.className = 'sec';
-  sec.innerHTML = `<div class="et">${s.ad}<span>${s.ac}</span></div><div class="suffe">Suffe</div><svg class="ad" aria-label="DARÜLFÜNUN"></svg><svg class="alt2" aria-label="Oku, bağla, şerh et."></svg>`;
-  liste.appendChild(sec); s.svg = sec.querySelector('svg.ad'); s.el = sec.querySelector('svg.alt2');
+  sec.innerHTML = `<div class="et">${s.ad}<span>${s.ac}</span></div><div class="suffe">Suffe</div><svg class="ad" aria-label="DARÜLFÜNUN"></svg><div class="alt3" aria-label="Oku, bağla, şerh et."><span>Oku,</span><svg class="bagla" aria-hidden="true"></svg><span>, şerh et.</span></div>`;
+  liste.appendChild(sec); s.svg = sec.querySelector('svg.ad'); s.el = sec.querySelector('svg.bagla');
 });
 (document.fonts ? Promise.all([document.fonts.load('600 40px Inter'), document.fonts.load('800 40px Inter'), document.fonts.load('700 40px Inter'), document.fonts.load('40px "Mr Dafoe"', 'Oku bagla serh'), document.fonts.load('40px "Kaushan Script"', 'bağla şerh')]).catch(() => {}) : Promise.resolve())
   .then(() => SURUM.forEach(s => { baslik(s.svg, s); elYazisi(s.el, s); }));

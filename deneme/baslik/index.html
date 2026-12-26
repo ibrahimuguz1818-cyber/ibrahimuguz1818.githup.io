@@ -23,15 +23,16 @@ button{font:500 13px var(--ui);border:1px solid #1A1A1D;background:#1A1A1D;color
 @keyframes belir{from{opacity:0;transform:translateY(6px) rotate(-4deg)}to{opacity:1;transform:rotate(-4deg)}}
 .ad .p{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 </style></head><body>
-<div class="ust"><div><h1>DARÜLFÜNUN · kesik harfler + el yazısı</h1><p>Başlık tek sırada; dört harf tek bir 45° açıyla kesilmiş, kesilen alt parçalar aynı miktarda kaymış. Alt satır küçük ve ince; yalnız "bağla" kırmızı afişteki fırça el yazısıyla.</p></div><button onclick="location.reload()">Yeniden oynat</button></div>
+<div class="ust"><div><h1>DARÜLFÜNUN · kesik harfler + el yazısı</h1><p>Başlık tek sırada; dört harfin köşesi tek bir 45° çizgiyle, harf yüksekliğinin yaklaşık dörtte biri kadar kesilip atılmış. Alt satır küçük ve ince; yalnız "bağla" kırmızı afişteki fırça el yazısıyla.</p></div><button onclick="location.reload()">Yeniden oynat</button></div>
 <div id="liste"></div>
 <script>
 const NS = 'http://www.w3.org/2000/svg', HARF = [...'DARÜLFÜNUN'];
 // işlemler: kes = {h: harf sırası, aci: derece (0 yatay), k: kesim yüksekliği 0–1 (taban→tepe), dx, dy (em), taraf: 'ust'|'alt' kayan parça}
 //           bin = {h, dx: em (eksi = soldakinin üstüne biner)}
-const KES45 = [1, 4, 6, 9].map(h => ({kes: {h, aci: 45, k: .5, dx: -.075, dy: .075, taraf: 'alt'}}));   // dört harf, tek açı (45°), tek kayma
+// dört harf: tek 45° açı ('/' yönünde), köşenin harf alanının ~dörtte biri kadarı kesilip atılır
+const KES45 = [{sil: {h: 0, kose: 'alt-sol'}}, {sil: {h: 2, kose: 'ust-sag'}}, {sil: {h: 6, kose: 'alt-sol'}}, {sil: {h: 9, kose: 'ust-sag'}}];
 const SURUM = [
-  {ad: 'A · SİTE KALINLIĞI', ac: 'A, L, Ü, N: 45° kesik, alt parçalar aynı miktarda kayar; başlık sitedeki kalınlıkta (600)', ag: 600, renk: '#1F1D1A', islem: KES45},
+  {ad: 'A · SİTE KALINLIĞI', ac: 'D, R, Ü, N: köşeleri tek 45° çizgiyle kesilip atılmış; başlık sitedeki kalınlıkta (600)', ag: 600, renk: '#1F1D1A', islem: KES45},
   {ad: 'B · KALIN', ac: 'Aynı kesikler, daha kalın başlık (800)', ag: 800, renk: '#1F1D1A', islem: KES45},
   {ad: 'C · KIRMIZI "bağla"', ac: 'A ile aynı; el yazısı kırmızı', ag: 600, renk: '#F03A32', islem: KES45},
 ];
@@ -57,6 +58,7 @@ function baslik(svg, s){
   const ara = -fs * .035;   // sitedeki -0.035em harf aralığı
   const bin = {}; (s.islem || []).forEach(o => o.bin && (bin[o.bin.h] = o.bin.dx));
   const kes = {}; (s.islem || []).forEach(o => o.kes && (kes[o.kes.h] = o.kes));
+  const sil = {}; (s.islem || []).forEach(o => o.sil && (sil[o.sil.h] = o.sil));
   let x = 0; const X = HARF.map((h, i) => { if (bin[i]) x += bin[i] * fs; const v = x; x += olc[i] + ara; return v; });
   const top = fs * .98, alt = fs * .02, defs = document.createElementNS(NS, 'defs'); svg.appendChild(defs);
   HARF.forEach((h, i) => {
@@ -67,6 +69,18 @@ function baslik(svg, s){
         const gg = document.createElementNS(NS, 'g'); gg.setAttribute('clip-path', `url(#${id})`); gg.appendChild(e);
         const kap = document.createElementNS(NS, 'g'); kap.setAttribute('class', 'p'); kap.dataset.t = `translate(${dx}px,${dy}px)`; kap.appendChild(gg); g.appendChild(kap); return; }
       g.appendChild(e); };
+    const sl = sil[i];
+    if (sl){
+      // büyük harf yüksekliği (Inter ≈ 0.727em); köşeden kesilen üçgenin alanı harf kutusunun dörtte biri
+      const capH = fs * .727, L = capH * (sl.oran || .3), B = fs * 3;   // köşeden harf yüksekliğinin ~dörtte biri kadar
+      // kesim doğrusu (1,1) yönünde ('\\'); köşe: alt-sol → (x0, -L) noktasından, üst-sağ → (x0+w-L, -capH) noktasından geçer
+      const p0 = sl.kose === 'alt-sol' ? [x0, -L] : [x0 + w - L, -capH], d = [Math.SQRT1_2, Math.SQRT1_2];
+      let n = [-d[1], d[0]];   // normal
+      const merkez = [x0 + w / 2, -capH / 2]; if ((merkez[0] - p0[0]) * n[0] + (merkez[1] - p0[1]) * n[1] < 0) n = [-n[0], -n[1]];   // harfin ortası hep kalan tarafta
+      const A1 = [p0[0] - d[0] * B, p0[1] - d[1] * B], A2 = [p0[0] + d[0] * B, p0[1] + d[1] * B];
+      const P = [A1, A2, [A2[0] + n[0] * B, A2[1] + n[1] * B], [A1[0] + n[0] * B, A1[1] + n[1] * B]];
+      parca(P, 0, 0); return;
+    }
     const k = kes[i];
     if (!k){ parca(null); return; }
     // kesim çizgisi: (cx, cy) noktasından geçen, 'aci' eğimli doğru; iki yarı düzlem

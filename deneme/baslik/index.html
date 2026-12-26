@@ -29,10 +29,10 @@ button{font:500 13px var(--ui);border:1px solid #1A1A1D;background:#1A1A1D;color
 const NS = 'http://www.w3.org/2000/svg', HARF = [...'DARÜLFÜNUN'];
 // işlemler: kes = {h: harf sırası, aci: derece (0 yatay), k: kesim yüksekliği 0–1 (taban→tepe), dx, dy (em), taraf: 'ust'|'alt' kayan parça}
 //           bin = {h, dx: em (eksi = soldakinin üstüne biner)}
-// dört harf: tek 45° açı ('/' yönünde), köşenin harf alanının ~dörtte biri kadarı kesilip atılır
-const KES45 = [{sil: {h: 0, kose: 'alt-sol'}}, {sil: {h: 2, kose: 'ust-sag'}}, {sil: {h: 6, kose: 'alt-sol'}}, {sil: {h: 9, kose: 'ust-sag'}}];
+// iki çift (dört harf): soldaki harfin sağ üst köşesinden giren tek 45° çizgi, sağdaki harfin sol alt köşesinden çıkar (iki köşeden eşit pay)
+const KES45 = [{cift: {h: 2, oran: .3}}, {cift: {h: 7, oran: .3}}];
 const SURUM = [
-  {ad: 'A · SİTE KALINLIĞI', ac: 'D, R, Ü, N: köşeleri tek 45° çizgiyle kesilip atılmış; başlık sitedeki kalınlıkta (600)', ag: 600, renk: '#1F1D1A', islem: KES45},
+  {ad: 'A · SİTE KALINLIĞI', ac: 'R–Ü ve N–U: aynı 45° çizgi iki harften birden geçer, kesilen parçalar atılır; sitedeki kalınlık (600)', ag: 600, renk: '#1F1D1A', islem: KES45},
   {ad: 'B · KALIN', ac: 'Aynı kesikler, daha kalın başlık (800)', ag: 800, renk: '#1F1D1A', islem: KES45},
   {ad: 'C · KIRMIZI "bağla"', ac: 'A ile aynı; el yazısı kırmızı', ag: 600, renk: '#F03A32', islem: KES45},
 ];
@@ -59,6 +59,7 @@ function baslik(svg, s){
   const bin = {}; (s.islem || []).forEach(o => o.bin && (bin[o.bin.h] = o.bin.dx));
   const kes = {}; (s.islem || []).forEach(o => o.kes && (kes[o.kes.h] = o.kes));
   const sil = {}; (s.islem || []).forEach(o => o.sil && (sil[o.sil.h] = o.sil));
+  const cizgi = {}; (s.islem || []).forEach(o => { if (o.cift){ cizgi[o.cift.h] = o.cift; cizgi[o.cift.h + 1] = o.cift; } });
   let x = 0; const X = HARF.map((h, i) => { if (bin[i]) x += bin[i] * fs; const v = x; x += olc[i] + ara; return v; });
   const top = fs * .98, alt = fs * .02, defs = document.createElementNS(NS, 'defs'); svg.appendChild(defs);
   HARF.forEach((h, i) => {
@@ -69,6 +70,15 @@ function baslik(svg, s){
         const gg = document.createElementNS(NS, 'g'); gg.setAttribute('clip-path', `url(#${id})`); gg.appendChild(e);
         const kap = document.createElementNS(NS, 'g'); kap.setAttribute('class', 'p'); kap.dataset.t = `translate(${dx}px,${dy}px)`; kap.appendChild(gg); g.appendChild(kap); return; }
       g.appendChild(e); };
+    const cf = cizgi[i];
+    if (cf){
+      // ortak çizgi: soldaki harfin (cf.h) sağ üst köşesinden, (1,1) yönünde; her harf kendi merkezinin bulunduğu tarafı korur
+      const capH = fs * .727, B = fs * 3, sx = X[cf.h] + olc[cf.h], xs = X[cf.h + 1], p0 = [(sx + xs - capH) / 2, -capH], d = [Math.SQRT1_2, Math.SQRT1_2];   // iki köşeden eşit pay alacak biçimde
+      let n = [-d[1], d[0]]; const merkez = [x0 + w / 2, -capH / 2];
+      if ((merkez[0] - p0[0]) * n[0] + (merkez[1] - p0[1]) * n[1] < 0) n = [-n[0], -n[1]];
+      const A1 = [p0[0] - d[0] * B, p0[1] - d[1] * B], A2 = [p0[0] + d[0] * B, p0[1] + d[1] * B];
+      parca([A1, A2, [A2[0] + n[0] * B, A2[1] + n[1] * B], [A1[0] + n[0] * B, A1[1] + n[1] * B]], 0, 0); return;
+    }
     const sl = sil[i];
     if (sl){
       // büyük harf yüksekliği (Inter ≈ 0.727em); köşeden kesilen üçgenin alanı harf kutusunun dörtte biri

@@ -1245,13 +1245,13 @@ body{letter-spacing:-.01em}
 #lib .hero .f7 .pill.fill{background:var(--f-koyu,#111);border-color:var(--f-koyu,#111);color:#fff}
 #lib .hero .f7 .facts b{color:var(--f-acik,#111)}
 
-/* Kaldığın yer: zemin, gösterilen kitabın kapak renginden (yoksa lacivert) */
-#lib .feature{background:linear-gradient(115deg,var(--f-acik,var(--lacivert)) 0%,var(--f-koyu,var(--lacivert)) 100%);color:#fff;transition:background .4s}
+/* Kaldığın yer: zemin, kitabın konu rengi (Hizâne'deki TAR/FEL/İSL renkleriyle aynı) */
+#lib .feature{background:linear-gradient(115deg,color-mix(in srgb,var(--vz-k,#7E95C4) 80%,#141518) 0%,color-mix(in srgb,var(--vz-k,#7E95C4) 46%,#141518) 100%);color:#fff;transition:background .4s}
 #lib .feature small{color:rgba(255,255,255,.7)}
 #lib .feature h2{color:#fff}
 #lib .feature p{color:rgba(255,255,255,.78)}
-#lib .feature .pill.fill{background:#fff;color:var(--f-koyu,var(--lacivert));border-color:#fff}
-#lib .feature .pill.fill:hover{background:#F3F1EC;border-color:#F3F1EC;color:var(--f-koyu,var(--lacivert))}
+#lib .feature .pill.fill{background:#fff;color:color-mix(in srgb,var(--vz-k,#7E95C4) 55%,#141518);border-color:#fff}
+#lib .feature .pill.fill:hover{background:#F3F1EC;border-color:#F3F1EC;color:color-mix(in srgb,var(--vz-k,#7E95C4) 55%,#141518)}
 /* Mu'cem ve ana sayfa kartlarında tür renkleri kısık */
 #lib .mc,#lib .cats{--t-kisi:#5B6F9E;--t-yer:#5E8C78;--t-olay:#A8665A;--t-kavram:#A88A55;--t-eser:#7D6A92;--t-kurum:#6E737B}
 /* ===== Hizâne: Mürekkep — tek zemin, renk yalnız konuyu söyler ===== */

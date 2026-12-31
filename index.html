@@ -2316,7 +2316,11 @@ const processed = Object.keys(PAGES).map(Number).sort((a,b)=>a-b);
 const chapterOf = p => { let c = D.bolumler[0]; for (const b of D.bolumler) if (b[0] <= p) c = b; return c; };
 let visible = [BK.start], tab = store.get('tab','sayfa'), selected = null, gMode = 'sayfa', mMode = 'sayfa', mView = 'avrupa';
 $('#cntAll').textContent = D.varliklar.length;
-$('#foot').innerHTML = `Okuma metni kitabın sayfalarından çıkarıldı; şüphelendiğin yerde üstteki sayfa simgesiyle asıl sayfaya bakabilirsin. <span style="font-family:var(--f-mono)">Kesikli</span> bağlantılar kitapta geçmeyen genel bilgilerdir.`;
+const GORSEL_VAR = Object.keys(IMG).length > 0;
+if (!GORSEL_VAR && $('#rOrig')) $('#rOrig').style.display = 'none';
+$('#foot').innerHTML = GORSEL_VAR
+  ? `Okuma metni kitabın sayfalarından çıkarıldı; şüphelendiğin yerde üstteki sayfa simgesiyle asıl sayfaya bakabilirsin. <span style="font-family:var(--f-mono)">Kesikli</span> bağlantılar kitapta geçmeyen genel bilgilerdir.`
+  : `Okuma metni kitabın sayfalarından çıkarıldı. <span style="font-family:var(--f-mono)">Kesikli</span> bağlantılar kitapta geçmeyen genel bilgilerdir.`;
 function hasPlace(e){ return e.k || e.bag.some(r => E[r.o].k); }
 const scrollPanel = () => {};
 function hidePop(){ $('#pop').hidden = true; $('#selpop').hidden = true; document.querySelectorAll('.pb span.e.on').forEach(s => s.classList.remove('on')); }

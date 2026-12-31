@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Deneme · Suffe yazı · Darülfünun Suffesi</title>
+<title>Darülfünun Suffesi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Amiri:wght@400;700&family=Anton&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Mr+Dafoe&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Amiri:wght@400;700&family=Anton&display=swap">
 <style>
 /* Kütüphane: sıcak krem zemin, pas rengi vurgular, dar kalın başlıklar, vazo ve mumlu sahne.
    Okuma: iPad Kitaplar gibi sade, kâğıt renkli iki sayfa; sağda panel. */
@@ -744,7 +744,7 @@ body{letter-spacing:-.01em}
 #lib{background:#FFFFFF;color:#111}
 #lib .wrap{max-width:none;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 /* üst çubuk */
-#lib .nav{background:rgba(255,255,255,.94);border-bottom:0;box-shadow:none}
+#lib .nav{background:#fff;border-bottom:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 #lib .nav .wrap{height:auto;min-height:76px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:12px}
 #lib .logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#111;margin-right:14px}
 #lib .logo .wm{font:600 15px/1 var(--f-ui);letter-spacing:.16em}
@@ -1209,7 +1209,7 @@ body{letter-spacing:-.01em}
 #lib .h9-not.h9-gizli{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);padding:0;margin:0;opacity:1}
 #lib .h9-cz{position:absolute;top:58px;bottom:-8px;left:0;width:0;pointer-events:none;opacity:0;transition:opacity .5s}
 #lib .h9-cz i{position:absolute;left:-2px;top:0;bottom:0;width:4px;border-radius:4px;background:#111;box-shadow:0 0 8px 1px rgba(17,17,17,.28),0 0 26px 6px rgba(17,17,17,.12)}
-#lib .h9-cz b{position:absolute;left:0;top:4%;bottom:4%;width:42px;background:linear-gradient(90deg,rgba(17,17,17,.16),transparent);filter:blur(6px)}
+#lib .h9-cz b{position:absolute;left:0;top:4%;bottom:4%;width:48px;background:linear-gradient(90deg,rgba(17,17,17,.13),rgba(17,17,17,.05) 40%,transparent)}
 #lib .h9-rozet{position:absolute;top:0;left:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;opacity:0;transition:opacity .5s}
 #lib .h9-rozet .lb{font:400 11.5px var(--f-ui);color:#6E6E6E;white-space:nowrap}
 #lib .h9.hazir .h9-cz,#lib .h9.hazir .h9-rozet{opacity:1}
@@ -1230,8 +1230,16 @@ body{letter-spacing:-.01em}
 #lib .h9-bu small{display:block;margin-top:3px;font:400 10px var(--f-mono);letter-spacing:.04em;color:#8A8A8F;text-transform:none}
 #lib .h9-bu::before{content:"";position:absolute;left:-23px;top:3px;width:9px;height:9px;border-radius:50%;background:#111}
 #lib .h9-et{font:400 15px var(--f-ui);color:#222}
-#lib .hero h1.h9-ad{margin:.2em 0 0;font:600 clamp(48px,12.8vw,196px)/.92 var(--f-ui);letter-spacing:-.035em;color:#232323;white-space:nowrap;text-transform:none}
-#lib .h9-alt{margin:clamp(14px,2vw,24px) 0 0;font:400 clamp(17px,1.7vw,24px) var(--f-ui);letter-spacing:-.015em;color:#2A2A2A}
+#lib .hero h1.h9-ad{margin:.2em 0 0;font:800 clamp(48px,12.8vw,196px)/.92 var(--f-ui);letter-spacing:-.035em;color:#232323;white-space:nowrap;text-transform:none}
+/* başlık: R–Ü ve N–U çiftlerinden tek 45° çizgi geçer, kesilen parçalar atılır (SVG; yazı tipi yüklenince kurulur) */
+#lib .h9-ad .h9-ad-s{display:none;margin:0 auto;overflow:visible}
+#lib .h9-ad.kesik .h9-ad-s{display:block}
+#lib .h9-ad.kesik .h9-ad-y{display:none}
+#lib .h9-alt{margin:clamp(14px,2vw,24px) 0 0;font:300 clamp(17px,1.7vw,24px) var(--f-ui);letter-spacing:-.01em;color:#2A2A2A;display:flex;justify-content:center;align-items:baseline}
+/* yalnız "bağla" fırça el yazısıyla; rengi okunan kitabın konu rengi */
+#lib .h9-alt .h9-bagla{display:inline-block;overflow:visible;margin:-1.6em -.12em 0 .24em;transform:translateY(.78em)}   /* üst pay satır yüksekliğini büyütmesin */
+#lib .h9-alt .h9-bagla-y{margin:0 .25em;font-family:"Mr Dafoe",cursive;font-size:1.6em;line-height:.6;color:var(--vz-k,#1F1D1A)}
+#lib .h9-alt.el .h9-bagla-y{display:none}
 @media (max-width:1180px){
   #lib .h9-sahne{display:contents}
   #lib .h9-kw{order:1;margin-bottom:clamp(22px,3.4vh,38px)}
@@ -1245,13 +1253,13 @@ body{letter-spacing:-.01em}
 #lib .hero .f7 .pill.fill{background:var(--f-koyu,#111);border-color:var(--f-koyu,#111);color:#fff}
 #lib .hero .f7 .facts b{color:var(--f-acik,#111)}
 
-/* Kaldığın yer: zemin, gösterilen kitabın kapak renginden (yoksa lacivert) */
-#lib .feature{background:linear-gradient(115deg,var(--f-acik,var(--lacivert)) 0%,var(--f-koyu,var(--lacivert)) 100%);color:#fff;transition:background .4s}
+/* Kaldığın yer: zemin, kitabın konu rengi (Hizâne'deki TAR/FEL/İSL renkleriyle aynı) */
+#lib .feature{background:linear-gradient(115deg,color-mix(in srgb,var(--vz-k,#7E95C4) 80%,#141518) 0%,color-mix(in srgb,var(--vz-k,#7E95C4) 46%,#141518) 100%);color:#fff;transition:background .4s}
 #lib .feature small{color:rgba(255,255,255,.7)}
 #lib .feature h2{color:#fff}
 #lib .feature p{color:rgba(255,255,255,.78)}
-#lib .feature .pill.fill{background:#fff;color:var(--f-koyu,var(--lacivert));border-color:#fff}
-#lib .feature .pill.fill:hover{background:#F3F1EC;border-color:#F3F1EC;color:var(--f-koyu,var(--lacivert))}
+#lib .feature .pill.fill{background:#fff;color:color-mix(in srgb,var(--vz-k,#7E95C4) 55%,#141518);border-color:#fff}
+#lib .feature .pill.fill:hover{background:#F3F1EC;border-color:#F3F1EC;color:color-mix(in srgb,var(--vz-k,#7E95C4) 55%,#141518)}
 /* Mu'cem ve ana sayfa kartlarında tür renkleri kısık */
 #lib .mc,#lib .cats{--t-kisi:#5B6F9E;--t-yer:#5E8C78;--t-olay:#A8665A;--t-kavram:#A88A55;--t-eser:#7D6A92;--t-kurum:#6E737B}
 /* ===== Hizâne: Mürekkep — tek zemin, renk yalnız konuyu söyler ===== */
@@ -1304,8 +1312,12 @@ body{letter-spacing:-.01em}
 #lib .links .grp button.pn-on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #lib .links button{transition:opacity .4s ease,text-shadow .4s ease,color .4s ease,background .2s}
 /* bulanıklık yalnız yazıda (filter Safari/iPad'de kenarlarda renkli çizgi bırakıyor) */
+@media (hover:hover) and (pointer:fine){
 #lib .links[data-bulanik] .grp button:not(.pn-on){color:transparent;text-shadow:0 0 5px rgba(40,40,40,.6)}
-#lib .links[data-bulanik] > button:not(.pn-on){opacity:.4;color:transparent;text-shadow:0 0 5px rgba(255,255,255,.85)}
+#lib .links[data-bulanik] > button:not(.pn-on){opacity:.4;color:transparent;text-shadow:0 0 5px rgba(255,255,255,.85)}}
+@media (hover:none),(pointer:coarse){
+#lib .links[data-bulanik] .grp button:not(.pn-on){color:#B4B4B4}
+#lib .links[data-bulanik] > button:not(.pn-on){opacity:.35}}
 @media (hover:hover){#lib .links:hover .grp button{color:#333;text-shadow:none}#lib .links:hover > button{opacity:1;color:#fff;text-shadow:none}}
 #lib .links:has(:focus-visible) .grp button{color:#333;text-shadow:none}#lib .links:has(:focus-visible) > button{opacity:1;color:#fff;text-shadow:none}
 /* 3) karşılamadaki Okumaya devam et: Hizâne'deki kitap rengi */
@@ -1461,16 +1473,16 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
             <div class="h9-rozet" id="h9Rozet" aria-hidden="true"><div class="lb" id="h9Lb">Hizâne · işlenen</div><div class="hz-pill"><span class="n" id="h9N">0</span><span class="p" id="h9P">%0 işlendi</span></div></div>
           </div>
           <aside class="h9-not h9-gizli" aria-label="Suffe">
-            <div class="h9-cilt">HALKA . <i>I</i></div>
-            <div class="h9-bas">bizim <span>KÜÇÜK</span> okuma <em>köşemiz</em></div>
+            <div class="h9-cilt">MÜSLİM . ZİKİR <i>38</i></div>
+            <div class="h9-bas">…Allah'ın <span>KİTABINI</span> okuyup <em>aralarında müzâkere eden…</em></div>
             <p>Suffe, Mescid-i Nebevî'nin gölgelikli köşesinde ilim öğrenen sahâbîlerin yeriydi.</p>
             <div class="h9-yil">iki bin yirmi altı</div>
             <div class="h9-bu" id="h9Bu"></div>
           </aside>
         </div>
         <div class="h9-et">Suffe</div>
-        <h1 class="h9-ad">DARÜLFÜNUN</h1>
-        <p class="h9-alt">Oku, bağla, şerh et.</p>
+        <h1 class="h9-ad" id="h9Ad" aria-label="DARÜLFÜNUN"><span class="h9-ad-y" aria-hidden="true">DARÜLFÜNUN</span><svg class="h9-ad-s" id="h9AdS" aria-hidden="true"></svg></h1>
+        <p class="h9-alt" id="h9Alt" aria-label="Oku, bağla, şerh et."><span aria-hidden="true">Oku,</span><span class="h9-bagla-y" aria-hidden="true">bağla</span><svg class="h9-bagla" id="h9Bagla" aria-hidden="true"></svg><span aria-hidden="true">, şerh et.</span></p>
       </div>
       <div class="f7">
         <div class="t"><small>Darülfünun okuma halkası</small><p class="lead">Kitaplar, içlerindeki insanlar, yerler ve olaylarla aynı rafta; birlikte okumak için.</p>
@@ -1820,7 +1832,12 @@ window.BULUT = (() => {
     const db = await pdbAc();
     if (db){
       const r = await idbGet(db, key, 15000);
-      if (r && typeof r.txt === 'string'){ try { return {surum: r.surum, paket: JSON.parse(r.txt)}; } catch (e){ console.warn('paket bozuk', e); return null; } }
+      if (r && typeof r.txt === 'string'){
+        let paket; try { paket = JSON.parse(r.txt); } catch (e){ console.warn('paket bozuk', e); return null; }
+        // eski biçim: sayfa görselleri metinle birlikte saklanmış; bir kez ayır, sonraki açılışlar hafif olsun
+        if (!r.ayrik && paket && paket.i) setTimeout(() => paketBol(key, r.surum, paket).catch(() => {}), 4000);
+        return {surum: r.surum, paket};
+      }
       if (r) return r;
     }
     const eski = await pdbEskiAc(); if (!eski) return null;
@@ -1829,10 +1846,28 @@ window.BULUT = (() => {
     paketYaz(key, r).then(ok => { if (ok) idbIs(eski, 'readwrite', (os, tx, son) => { os.delete(key); tx.oncomplete = () => son(true); tx.onerror = () => son(false); }, 8000); });
     return r;
   }
+  // Sayfa görselleri (paketin ~%90'ı) ayrı kayıtlarda tutulur: açılışta yalnız metin/veri ayrıştırılır,
+  // görsel ancak asıl sayfa açılınca okunur. iPad Safari'de büyük ayrıştırmalar sekmeyi yeniden başlatıyordu.
+  const IMGK = (key, p) => 'img:' + key + ':' + p;
+  async function paketBol(key, surum, p){
+    const db = await pdbAc(); if (!db || !p) return false;
+    const i = p.i || {}, sayfalar = Object.keys(i);
+    if (sayfalar.length){
+      const ok = await idbIs(db, 'readwrite', (os, tx, son) => { for (const sf of sayfalar) os.put(i[sf], IMGK(key, sf)); tx.oncomplete = () => son(true); tx.onerror = () => son(false); }, 60000);
+      if (ok !== true) return false;
+    }
+    const k = Object.assign({}, p); delete k.i; k.iler = sayfalar.map(Number);
+    let txt; try { txt = JSON.stringify(k); } catch { return false; }
+    return paketYaz(key, {surum, txt, ayrik: 1});
+  }
+  B.gorselOku = async (key, p) => { const db = await pdbAc(); if (!db) return null; const r = await idbGet(db, IMGK(key, p), 8000); return typeof r === 'string' ? r : null; };
+  // kaydın sürümünü, içeriği ayrıştırmadan öğren
+  async function paketSurum(key){ const db = await pdbAc(); if (!db) return null; const r = await idbGet(db, key, 15000); return r ? (r.surum ?? null) : null; }
   async function paketYaz(key, v){
     const db = await pdbAc(); if (!db) return false;
     let deger = v;
     if (v && v.paket){ try { deger = {surum: v.surum, txt: v.txt || JSON.stringify(v.paket)}; } catch { return false; } }
+    else if (v && typeof v.txt === 'string') deger = {surum: v.surum, txt: v.txt, ayrik: v.ayrik || 0};
     const ok = await idbIs(db, 'readwrite', (os, tx, son) => { os.put(deger, key); tx.oncomplete = () => son(true); tx.onerror = () => son(false); }, 30000);
     return ok === true;
   }
@@ -1845,10 +1880,11 @@ window.BULUT = (() => {
     if (r.body && r.body.getReader){
       const rd = r.body.getReader(), parts = []; let n = 0;
       for (;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; if (ilerleme) ilerleme(n, top); }
-      txt = await new Blob(parts).text();
+      txt = await new Blob(parts).text(); parts.length = 0;
     } else txt = await r.text();
-    const p = JSON.parse(txt); if (p.tur !== 'suffe-paket' || p.key !== row.key) throw new Error('paket bozuk');
-    await paketYaz(row.key, {surum: row.surum, paket: p, txt});
+    const p = JSON.parse(txt); txt = null; if (p.tur !== 'suffe-paket' || p.key !== row.key) throw new Error('paket bozuk');
+    if (!(await paketBol(row.key, row.surum, p))) await paketYaz(row.key, {surum: row.surum, paket: p});
+    try { await paketYaz('mucem:' + row.key, {surum: row.surum, mi: mucemCikar(p, row.surum)}); } catch {}
     return p;
   }
 
@@ -1868,7 +1904,7 @@ window.BULUT = (() => {
     const {error} = await B.sb.from('kitaplar').upsert({key: p.key, meta: p.meta, surum, dosya: yol, boyut: file.size, sira});
     if (error) throw error;
     if (eski && eski.dosya) B.sb.storage.from('kitaplar').remove([eski.dosya]).catch(() => {});
-    await paketYaz(p.key, {surum, paket: p});
+    if (!(await paketBol(p.key, surum, p))) await paketYaz(p.key, {surum, paket: p});
     try { const mi = mucemCikar(p, surum); await mucemYolla(mi); await paketYaz('mucem:' + p.key, {surum, mi}); } catch (e){ console.warn('mucem dizini', e); }
     durum(`“${p.meta.title}” yüklendi (sürüm ${surum}). Grup üyeleri uygulamayı açınca yeni hali gelir.`);
     return {key: p.key, surum};
@@ -1939,7 +1975,7 @@ window.BULUT = (() => {
       }
     }
     window.__BOOKS = B.katalog.map(r => Object.assign({}, r.meta, {key: r.key, prefix: r.meta.prefix || r.key + '.', surum: r.surum}));
-    window.__PACK = paket;
+    window.__PACK = paket; window.__PACK_SURUM = row.surum;
     try { localStorage.setItem('lib.current', row.key); } catch {}
     if (ekran) ekran.hidden = true;
     B.adim = 'kitap açılıyor'; B.acildi = true; clearTimeout(B.bekci);
@@ -1973,9 +2009,13 @@ window.BULUT = (() => {
       const ck = 'mucem:' + row.key, c = await paketOku(ck);
       if (c && c.surum === row.surum && c.mi){ out.push(c.mi); continue; }
       let mi = null;
-      const kp = await paketOku(row.key);
-      if (kp && kp.paket && kp.surum === row.surum){ mi = mucemCikar(kp.paket, row.surum); if (B.yonetici() && !B.cevrimdisi) mucemYolla(mi).catch(e => console.warn('mucem yolla', e)); }
-      else if (!B.cevrimdisi){ try { const j = await mucemIndir(row.key + '/mucem.json'); if (j && j.tur === 'suffe-mucem') mi = j; } catch {} }
+      const acik = window.__PACK && window.__PACK.key === row.key && window.__PACK_SURUM === row.surum ? window.__PACK : null;
+      if (acik) mi = mucemCikar(acik, row.surum);
+      if (!mi && !B.cevrimdisi){ try { const j = await mucemIndir(row.key + '/mucem.json'); if (j && j.tur === 'suffe-mucem' && j.surum === row.surum) mi = j; } catch {} }
+      if (!mi && (await paketSurum(row.key)) === row.surum){
+        const kp = await paketOku(row.key);
+        if (kp && kp.paket && kp.surum === row.surum){ mi = mucemCikar(kp.paket, row.surum); if (B.yonetici() && !B.cevrimdisi) mucemYolla(mi).catch(e => console.warn('mucem yolla', e)); }
+      }
       if (mi){ out.push(mi); if (mi.surum === row.surum) await paketYaz(ck, {surum: row.surum, mi}); }
       else if (c && c.mi) out.push(c.mi);
       else eksik.push(row.key);
@@ -2046,8 +2086,12 @@ window.__START = () => {
 const BOOKS = window.__BOOKS;
 const BK = BOOKS.find(b => b.key === window.__PACK.key) || BOOKS[0];
 function switchBook(k, read){ try { localStorage.setItem('lib.current', k); } catch {} location.hash = (read ? '#oku-' : '#kitap-') + k; location.reload(); }
-const D = window.__PACK.d, FLOW = window.__PACK.f, IMG = window.__PACK.i;
+const D = window.__PACK.d, FLOW = window.__PACK.f, IMG = window.__PACK.i || Object.fromEntries((window.__PACK.iler || []).map(p => [p, 1]));
 const IMGSRC = p => `data:image/${BK.mime};base64,${IMG[p]}`;
+const imgYerlestir = (img, p) => {   // görsel cihazdaki ayrı kayıttan, gerektiğinde okunur
+  if (typeof IMG[p] === 'string'){ img.src = IMGSRC(p); return; }
+  if (window.BULUT && window.BULUT.gorselOku) window.BULUT.gorselOku(BK.key, p).then(b => { if (b){ IMG[p] = b; img.src = IMGSRC(p); } });
+};
 const AR = window.__PACK.a || {};
 document.title = BK.title + ' · Darülfünun Suffesi';
 addEventListener('hashchange', () => { const k = (location.hash.match(/^#(?:oku|kitap)-(\w+)/) || [])[1]; if (k && k !== BK.key && BOOKS.some(b => b.key === k)) { try { localStorage.setItem('lib.current', k); } catch {} location.reload(); } });
@@ -2272,7 +2316,11 @@ const processed = Object.keys(PAGES).map(Number).sort((a,b)=>a-b);
 const chapterOf = p => { let c = D.bolumler[0]; for (const b of D.bolumler) if (b[0] <= p) c = b; return c; };
 let visible = [BK.start], tab = store.get('tab','sayfa'), selected = null, gMode = 'sayfa', mMode = 'sayfa', mView = 'avrupa';
 $('#cntAll').textContent = D.varliklar.length;
-$('#foot').innerHTML = `Okuma metni kitabın sayfalarından çıkarıldı; şüphelendiğin yerde üstteki sayfa simgesiyle asıl sayfaya bakabilirsin. <span style="font-family:var(--f-mono)">Kesikli</span> bağlantılar kitapta geçmeyen genel bilgilerdir.`;
+const GORSEL_VAR = Object.keys(IMG).length > 0;
+if (!GORSEL_VAR && $('#rOrig')) $('#rOrig').style.display = 'none';
+$('#foot').innerHTML = GORSEL_VAR
+  ? `Okuma metni kitabın sayfalarından çıkarıldı; şüphelendiğin yerde üstteki sayfa simgesiyle asıl sayfaya bakabilirsin. <span style="font-family:var(--f-mono)">Kesikli</span> bağlantılar kitapta geçmeyen genel bilgilerdir.`
+  : `Okuma metni kitabın sayfalarından çıkarıldı. <span style="font-family:var(--f-mono)">Kesikli</span> bağlantılar kitapta geçmeyen genel bilgilerdir.`;
 function hasPlace(e){ return e.k || e.bag.some(r => E[r.o].k); }
 const scrollPanel = () => {};
 function hidePop(){ $('#pop').hidden = true; $('#selpop').hidden = true; document.querySelectorAll('.pb span.e.on').forEach(s => s.classList.remove('on')); }
@@ -2738,6 +2786,7 @@ const LASTP = BL.reduce((m, b) => { for (const t of b.c) if (t[2] > m) m = t[2];
 let fs = store.get('fs', 18), ff = store.get('ff', 'sans'), rt = store.get('rt', 'beyaz');
 const FONTS = {sans:'"Inter Tight",-apple-system,"Segoe UI",sans-serif', serif:'"Source Serif 4",Georgia,"Times New Roman",serif'};
 let pagesRec = [], flip = null, landscape = true, curIdx = 0, posKey = store.get('pos', null); // posKey = [blok, token]
+let sonOlcu = null;   // kitabın en son kurulduğu sahne boyutu
 const PRINTED_TOTAL = D.kitap.sayfa;
 
 // Türkçe hece kurallarıyla yumuşak tire (tarayıcı Türkçe tirelemeyi bilmiyor)
@@ -2860,24 +2909,58 @@ function paginate(){
   }
   // 2) seçili boyutta sayfaları kur. Her sayfanın ölçeği bu ekran ve yazı ayarı için saklanır;
   // sonraki açılışlarda ölçüm yapılmaz (ölçüm sayfa başına birkaç ms, 150 sayfada saniyeler eder).
+  // Sayfa içerikleri ekran boyutundan bağımsızdır: bir kez üretilip bellekte tutulur (döndürmede yeniden kurulmaz).
+  const hm = window.__pgHtml || (window.__pgHtml = {a: null, m: new Map()}), hA = BK.key + ':' + BL.length;
+  if (hm.a !== hA || !window.__boyutYeniden){ hm.a = hA; hm.m.clear(); }
+  window.__boyutYeniden = false;
+  const htmlOf = p => { if (!hm.m.has(p)){ kur(p); hm.m.set(p, body.innerHTML); } return hm.m.get(p); };
+  const kIle = (html, k) => html.replace('<div class="pbs">', `<div class="pbs" style="--k: ${k.toFixed(3)};">`);
   const recs = [], sAnah = `KS:${pw}x${ph}:${ff}:${reader.style.getPropertyValue('--rfs')}:${K.toFixed(4)}:${BL.length}`;
   const yaziHazir = !document.fonts || document.fonts.status === 'loaded';   // yazı tipi inmeden ölçülen değer saklanmaz
-  const sakli = yaziHazir ? store.get('ks', null) : null, ks0 = sakli && sakli.a === sAnah ? sakli.k : {}, ksYeni = {};
+  const ksHepsi = store.get('ks2', {}), ks0 = (yaziHazir && ksHepsi[sAnah]) ? ksHepsi[sAnah].k : {}, ksYeni = {};
+  // Bu ekran için ölçülmemiş sayfalardan yalnız açık sayfanın yakınındakiler hemen ölçülür; kalanı ortak ölçekle
+  // açılır ve kitap açıldıktan sonra boşta ölçülüp düzeltilir (iPad'i döndürünce beklememek için).
+  const curP = +store.get('page', sayfalar[0]) || sayfalar[0], kuyruk = [];
   for (const p of sayfalar){
-    const sar = kur(p), parca = seg.get(p);
+    const parca = seg.get(p), html = htmlOf(p);
     let k, tasar = false;
-    if (ks0[p] != null){ k = Math.abs(ks0[p]); tasar = ks0[p] < 0; }
-    else { k = enBuyuk(sar, K * .8, K); if (k == null){ k = K * .8; tasar = true; } }
-    ksYeni[p] = +(tasar ? -k : k).toFixed(4);
-    sar.style.setProperty('--k', k.toFixed(3));
-    recs.push({start: [parca[0][0], parca[0][1]], pages: [p], first: p, no: p, html: body.innerHTML, k, tasar});
+    if (ks0[p] != null){ k = Math.abs(ks0[p]); tasar = ks0[p] < 0; ksYeni[p] = ks0[p]; }
+    else if (Math.abs(p - curP) <= 8 || sayfalar.length <= 40){
+      const sar = kur(p); k = enBuyuk(sar, K * .8, K); if (k == null){ k = K * .8; tasar = true; }
+      ksYeni[p] = +(tasar ? -k : k).toFixed(4);
+    } else { k = K; kuyruk.push(p); }
+    recs.push({start: [parca[0][0], parca[0][1]], pages: [p], first: p, no: p, html: kIle(html, k), k, tasar});
   }
-  meas.remove();
-  if (yaziHazir) store.set('ks', {a: sAnah, k: ksYeni});
-  return {recs, pw, ph};
+  const kaydet = () => {
+    if (!yaziHazir) return;
+    ksHepsi[sAnah] = {k: ksYeni, t: Date.now()};
+    const anahtarlar = Object.keys(ksHepsi).sort((a, b) => ksHepsi[b].t - ksHepsi[a].t);
+    anahtarlar.slice(6).forEach(a => delete ksHepsi[a]);
+    try { store.set('ks2', ksHepsi); } catch { store.set('ks2', {[sAnah]: ksHepsi[sAnah]}); }
+  };
+  if (!kuyruk.length){ meas.remove(); kaydet(); return {recs, pw, ph}; }
+  const nesil = window.__olcNesil = (window.__olcNesil || 0) + 1;
+  const devam = () => {
+    const bosta = window.requestIdleCallback || (f => setTimeout(() => f({timeRemaining: () => 12}), 30));
+    const adim = dl => {
+      if (nesil !== window.__olcNesil){ meas.remove(); kaydet(); return; }   // kitap yeniden kuruldu: ölçülenler saklanır
+      const bitis = performance.now() + Math.max(8, Math.min(30, dl && dl.timeRemaining ? dl.timeRemaining() : 12));
+      while (kuyruk.length && performance.now() < bitis){
+        const p = kuyruk.shift(); let k = enBuyuk(kur(p), K * .8, K), tasar = false;
+        if (k == null){ k = K * .8; tasar = true; }
+        ksYeni[p] = +(tasar ? -k : k).toFixed(4);
+        const i = recs.findIndex(r => r.no === p); if (i < 0) continue;
+        const el = host.querySelector(`.rpg[data-ri="${i}"] .pb`);
+        if (el){ const sr = el.querySelector('.pbs'); if (sr) sr.style.setProperty('--k', k.toFixed(3)); el.classList.toggle('tasar', tasar); }
+      }
+      if (kuyruk.length) bosta(adim, {timeout: 400}); else { meas.remove(); kaydet(); }
+    };
+    bosta(adim, {timeout: 400});
+  };
+  return {recs, pw, ph, devam};
 }
 function buildBook(){
-  const {recs, pw, ph} = paginate();
+  const {recs, pw, ph, devam} = paginate();
   pagesRec = recs;
   if (flip){ try { flip.destroy(); } catch {} }
   host.innerHTML = '<div id="book"></div>';
@@ -2910,6 +2993,8 @@ function buildBook(){
   flip.turnToPage(target);
   onFlip(flip.getCurrentPageIndex(), true);
   $('#paging').hidden = true;
+  sonOlcu = {w: stage.clientWidth, h: stage.clientHeight};
+  if (devam) devam();
   if (window.__tts) window.__tts.rebuilt();
   if (window.__kenarCiz) window.__kenarCiz();
 }
@@ -3005,7 +3090,8 @@ openDetail = function(id, push = true){ if (reader.classList.contains('nopanel')
 // asıl sayfa
 $('#rOrig').onclick = () => {
   const ps = visible.filter(p => IMG[p]);
-  $('#origBox').innerHTML = ps.map(p => `<img alt="Asıl sayfa ${p}" src="${IMGSRC(p)}">`).join('') + `<div class="cap">Taranmış asıl sayfa: s. ${ps.join(', ')}</div>`;
+  $('#origBox').innerHTML = ps.map(p => `<img alt="Asıl sayfa ${p}" data-p="${p}">`).join('') + `<div class="cap">Taranmış asıl sayfa: s. ${ps.join(', ')}</div>`;
+  $('#origBox').querySelectorAll('img[data-p]').forEach(im => imgYerlestir(im, +im.dataset.p));
   $('#origModal').hidden = false;
 };
 $('#origModal').onclick = ev => { if (ev.target.closest('.x') || ev.target === $('#origModal')) $('#origModal').hidden = true; };
@@ -3090,7 +3176,29 @@ function secimMenusu(){
     selpop.querySelector('[data-a="kop"]').onclick = async () => { try { await navigator.clipboard.writeText(txt); } catch {} hidePop(); };
   }, 10);
 }
-addEventListener('resize', () => { if (!reader.hidden) repaginate(); });
+// iPad: döndürme sırasında Safari ara boyutlar bildirir, araç çubuğu açılıp kapanınca da 'resize' gelir.
+// Boyut iki ölçümde sabitlenene kadar beklenir; yalnız genişlik ya da yön değişince (ya da yükseklik belirgin
+// değişince) kitap yeniden kurulur. Çevirme animasyonu sürerken kurulmaz.
+let olcuT = null;
+const olcuAl = () => ({w: stage.clientWidth, h: stage.clientHeight});
+const boyutDegisti = () => {
+  if (reader.hidden) return;
+  clearTimeout(olcuT);
+  let once = olcuAl();
+  const bekle = () => {
+    olcuT = setTimeout(() => {
+      const simdi = olcuAl();
+      if (simdi.w !== once.w || simdi.h !== once.h){ once = simdi; return bekle(); }   // hâlâ dönüyor
+      if (flip && flip.getState && flip.getState() !== 'read'){ return bekle(); }      // sayfa çevriliyor
+      const s0 = sonOlcu || simdi; sonOlcu = simdi;
+      const yon = (simdi.w >= 860) !== landscape;
+      if (yon || Math.abs(simdi.w - s0.w) > 2 || Math.abs(simdi.h - s0.h) > 70){ window.__boyutYeniden = true; repaginate(); }
+    }, 180);
+  };
+  bekle();
+};
+addEventListener('resize', boyutDegisti);
+addEventListener('orientationchange', boyutDegisti);
 
 // ======================= VURGULAR VE NOTLAR =======================
 const COLORS = ['sari', 'yesil', 'mavi', 'pembe', 'mor'];
@@ -3785,6 +3893,56 @@ function bookStat(b){
   let ch = b.bolumler[0][1]; for (const x of b.bolumler) if (x[0] <= page) ch = x[1];
   return {page, notes, ch, pct: Math.max(1, Math.round(100 * page / b.pages))};
 }
+// ---------- Suffe başlığı: DARÜLFÜNUN'da R–Ü ve N–U çiftlerinden tek 45° çizgi geçer; alt satırda "bağla" fırça el yazısı ----------
+(() => {
+  const NS = 'http://www.w3.org/2000/svg', h1 = document.getElementById('h9Ad'), sv = document.getElementById('h9AdS'), alt = document.getElementById('h9Alt'), bs = document.getElementById('h9Bagla');
+  if (!h1 || !sv) return;
+  const HARF = [...'DARÜLFÜNUN'], CIFT = [2, 7];   // R–Ü ve N–U: soldaki harfin sağ üst, sağdakinin sol alt köşesi aynı çizgiyle kesilir
+  function baslik(){
+    const fs = 200; sv.innerHTML = ''; h1.classList.add('kesik');
+    const g = document.createElementNS(NS, 'g'), defs = document.createElementNS(NS, 'defs'); sv.appendChild(defs); sv.appendChild(g);
+    const yaz = (t, x) => { const e = document.createElementNS(NS, 'text'); e.textContent = t; e.setAttribute('x', x); e.setAttribute('y', 0); e.setAttribute('fill', '#232323');
+      e.setAttribute('style', `font:800 ${fs}px Inter,system-ui,sans-serif;letter-spacing:0`); return e; };
+    const olc = HARF.map(h => { const e = yaz(h, 0); g.appendChild(e); const w = e.getComputedTextLength(); g.removeChild(e); return w; });
+    if (!olc[0]) { h1.classList.remove('kesik'); return false; }
+    let x = 0; const X = HARF.map((h, i) => { const v = x; x += olc[i] - fs * .035; return v; });
+    const capH = fs * .727, B = fs * 3, d = [Math.SQRT1_2, Math.SQRT1_2], cizgi = {};
+    CIFT.forEach(c => { const p0 = [(X[c] + olc[c] + X[c + 1] - capH) / 2, -capH]; cizgi[c] = cizgi[c + 1] = p0; });   // iki köşeden eşit pay
+    HARF.forEach((h, i) => {
+      const e = yaz(h, X[i]), p0 = cizgi[i];
+      if (!p0){ g.appendChild(e); return; }
+      let n = [-d[1], d[0]]; const m = [X[i] + olc[i] / 2, -capH / 2];
+      if ((m[0] - p0[0]) * n[0] + (m[1] - p0[1]) * n[1] < 0) n = [-n[0], -n[1]];   // harfin ortası kalan tarafta
+      const A1 = [p0[0] - d[0] * B, p0[1] - d[1] * B], A2 = [p0[0] + d[0] * B, p0[1] + d[1] * B];
+      const cp = document.createElementNS(NS, 'clipPath'), pg = document.createElementNS(NS, 'polygon'); cp.id = 'h9k' + i;
+      pg.setAttribute('points', [A1, A2, [A2[0] + n[0] * B, A2[1] + n[1] * B], [A1[0] + n[0] * B, A1[1] + n[1] * B]].map(p => p.join(',')).join(' '));
+      cp.appendChild(pg); defs.appendChild(cp); const gg = document.createElementNS(NS, 'g'); gg.setAttribute('clip-path', `url(#h9k${i})`); gg.appendChild(e); g.appendChild(gg);
+    });
+    const bb = g.getBBox(), pad = fs * .02;
+    sv.setAttribute('viewBox', `${bb.x - pad} ${bb.y - pad} ${bb.width + pad * 2} ${bb.height + pad * 2}`);
+    sv.style.width = (bb.width + pad * 2) / fs + 'em'; sv.style.height = (bb.height + pad * 2) / fs + 'em';
+    return true;
+  }
+  function bagla(){
+    if (!bs) return;
+    const fs = 100; bs.innerHTML = ''; alt.classList.add('el');
+    const g = document.createElementNS(NS, 'g'); bs.appendChild(g);
+    const t = document.createElementNS(NS, 'text'); t.setAttribute('x', 0); t.setAttribute('y', 0); t.setAttribute('style', `font:400 ${fs}px "Mr Dafoe",cursive;fill:var(--vz-k,#1F1D1A)`); t.textContent = 'bagla'; g.appendChild(t);
+    const x0 = t.getSubStringLength(0, 2), cw = t.getSubStringLength(2, 1);
+    if (!cw) { alt.classList.remove('el'); return; }
+    // Mr Dafoe'da ğ yok: g'nin üstüne aynı fırçayla kısa kavis
+    const x = x0 + cw * .55, y = -fs * .5, p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M${x - 9} ${y - 6} q 9 11 22 -3`); p.setAttribute('style', 'fill:none;stroke:var(--vz-k,#1F1D1A);stroke-width:4.2;stroke-linecap:round'); g.appendChild(p);
+    g.setAttribute('transform', 'rotate(-6)');
+    const bb = g.getBBox(); bs.setAttribute('viewBox', `${bb.x - 4} ${bb.y - 4} ${bb.width + 8} ${bb.height + 8}`);
+    bs.style.width = (bb.width + 8) / fs * 1.9 + 'em'; bs.style.height = (bb.height + 8) / fs * 1.9 + 'em';
+  }
+  const kur = () => { try { baslik(); } catch { h1.classList.remove('kesik'); } try { bagla(); } catch { alt.classList.remove('el'); } };
+  if (document.fonts && document.fonts.load){
+    Promise.all([document.fonts.load('800 100px Inter', 'DARÜLFÜNUN'), document.fonts.load('100px "Mr Dafoe"', 'bagla')]).then(kur, kur);
+  } else kur();
+})();
+
 // ---------- Suffe karşılaması: fırça karalaması işleme çizgisinden geçerek düzgün satıra döner ----------
 (() => {
   const kw = document.getElementById('h9Kw'), cv = document.getElementById('h9Kara'); if (!kw || !cv) return;
@@ -3794,7 +3952,7 @@ function bookStat(b){
   let R = Math.random; const tohumla = s => { let x = Math.floor(s * 997) % 2147483646 + 1; R = () => (x = (x * 16807) % 2147483647) / 2147483647; };
   const rnd = (a, b) => a + R() * (b - a);
   function olc(){
-    d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; o = Math.min(W, 440) / 300;
+    d = Math.min(1.5, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; o = Math.min(W, 440) / 300;
     [cv, A, Bt].forEach(c => { c.width = Math.round(W * d); c.height = Math.round(H * d); });
     [g, ga, gb].forEach(x => x.setTransform(d, 0, 0, d, 0, 0));
   }
@@ -3839,10 +3997,10 @@ function bookStat(b){
     gb.textBaseline = 'alphabetic'; if (!dene) gb.globalAlpha = 1;
     const ust = dene ? 0 : 1; let y = H * .14 + 11 * k;
     gb.fillStyle = '#1A1A1D'; gb.font = F('500', 11 * k, SANS); try { gb.letterSpacing = '.06em'; } catch {}
-    gb.fillText('HALKA . ', x0, y); const hw = gb.measureText('HALKA . ').width; try { gb.letterSpacing = '0px'; } catch {}
-    gb.font = F('italic 400', 17 * k, SERIF); gb.fillText('I', x0 + hw, y + 1);
+    gb.fillText('MÜSLİM . ZİKİR ', x0, y); const hw = gb.measureText('MÜSLİM . ZİKİR ').width; try { gb.letterSpacing = '0px'; } catch {}
+    gb.font = F('italic 400', 17 * k, SERIF); gb.fillText('38', x0 + hw, y + 1);
     y += 42 * k;
-    const parca = [['bizim ', F('400', 21 * k, SERIF), '#1A1A1D'], ['KÜÇÜK', F('500', 15 * k, SANS), '#1A1A1D'], [' okuma ', F('400', 21 * k, SERIF), '#1A1A1D'], ['köşemiz', F('italic 400', 21 * k, SERIF), '#8A8378']];
+    const parca = [["…Allah'ın ", F('400', 21 * k, SERIF), '#1A1A1D'], ['KİTABINI ', F('500', 15 * k, SANS), '#1A1A1D'], ['okuyup ', F('400', 21 * k, SERIF), '#1A1A1D'], ['aralarında ', F('italic 400', 21 * k, SERIF), '#8A8378'], ['müzâkere ', F('italic 400', 21 * k, SERIF), '#8A8378'], ['eden…', F('italic 400', 21 * k, SERIF), '#8A8378']];
     let x = x0; parca.forEach(([t, f, c], i) => { gb.font = f; const w = gb.measureText(t).width; if (x + w > x0 + gen && x > x0){ x = x0; y += 26 * k; } gb.fillStyle = c; gb.fillText(t, x, y); x += w; });
     y += 30 * k;
     gb.font = F('400', 13 * k, SANS); gb.fillStyle = '#2A2A2E';
@@ -3868,13 +4026,6 @@ function bookStat(b){
       for (let x = c.sol; x < son; ){ const l = Math.min(rnd(10, 46) * o, son - x); gb.globalAlpha = rnd(.78, .95); gb.fillRect(x, y - h / 2, l, h); x += l + rnd(4, 8) * o; }
     });
     gb.globalAlpha = 1;
-    // el yazısıyla imza: karalamanın tam ortasında, altında; şerit açılınca görünür
-    const ix = W * BOL() * .56, iy = H * .5, fs = Math.round(30 * Math.min(1.15, o));
-    gb.save(); gb.translate(ix, iy); gb.rotate(-.08);
-    gb.font = `600 ${fs}px Caveat, "Segoe Script", "Bradley Hand", cursive`; gb.textAlign = 'center'; gb.textBaseline = 'middle';
-    const iw = gb.measureText('by İ. Uğuz').width;
-    gb.clearRect(-iw / 2 - 10, -fs * .62, iw + 20, fs * 1.24);
-    gb.fillStyle = '#1F1D1A'; gb.fillText('by İ. Uğuz', 0, 0); gb.restore();
     yazi();
   }
   function kare(t){
@@ -3897,7 +4048,7 @@ function bookStat(b){
     if (bx < W) g.drawImage(Bt, bx * d, 0, Bt.width - bx * d, Bt.height, bx, 0, W - bx, H);
     // piksel tozu: çizginin iki yanında, çoğu ham tarafta
     if (faz !== 'karala'){
-      const n = faz === 'gec' ? 7 : 2;
+      const n = faz === 'gec' ? 7 : (tut || (barHedef != null && Math.abs(barHedef - bar) > .5)) ? 3 : 0;
       for (let i = 0; i < n; i++){ const sol = Math.random() < .75, u = Math.abs((Math.random() + Math.random() + Math.random() - 1.5)) * (sol ? 46 : 18) * o;
         toz.push({x: bx + (sol ? -u : u), y: H * (.08 + Math.random() * .86), s: (1.4 + Math.random() * 2.4) * Math.max(1, o * .8), a: .25 + Math.random() * .7, o: 1}); }
     }
@@ -3905,6 +4056,7 @@ function bookStat(b){
     toz.forEach(p => { g.globalAlpha = p.a * p.o; g.fillStyle = p.a > .7 ? '#111' : '#8C8C8C'; g.fillRect(p.x, p.y, p.s, p.s); });
     g.globalAlpha = 1;
     cz.style.left = bx + 'px'; rozet.style.left = bx + 'px';
+    if (faz === 'dur' && !tut && !toz.length && (barHedef == null || Math.abs(barHedef - bar) < .3)) return;   // boşta: çizim durur
     raf = requestAnimationFrame(kare);
   }
   const sur = () => { if (!raf && gorunur) raf = requestAnimationFrame(kare); };
@@ -3912,15 +4064,15 @@ function bookStat(b){
   // sürükle: işleme çizgisini sağa sola çek
   const xAl = e => { const r = cv.getBoundingClientRect(); return Math.max(W * .02, Math.min(W * .98, e.clientX - r.left)); };
   let tut = false;
-  kw.addEventListener('pointerdown', e => { if (faz === 'karala') return; tut = true; faz = 'dur'; barHedef = xAl(e); kw.setPointerCapture(e.pointerId); });
-  kw.addEventListener('pointermove', e => { if (tut) barHedef = xAl(e); });
+  kw.addEventListener('pointerdown', e => { if (faz === 'karala') return; tut = true; faz = 'dur'; barHedef = xAl(e); kw.setPointerCapture(e.pointerId); sur(); });
+  kw.addEventListener('pointermove', e => { if (tut){ barHedef = xAl(e); sur(); } });
   const birak = () => { tut = false; };
   kw.addEventListener('pointerup', birak); kw.addEventListener('pointercancel', birak);
   new IntersectionObserver(es => { gorunur = es[0].isIntersecting && !document.hidden; sur(); }).observe(kw);
   document.addEventListener('visibilitychange', () => { gorunur = !document.hidden; sur(); });
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(cv.clientWidth - W) > 2) basla(); }, 200); });
   if (document.readyState === 'complete') basla(); else addEventListener('load', basla);
-  if (document.fonts) { document.fonts.ready.then(() => { if (cizgiler.length) satirlar(); }); if (document.fonts.load) document.fonts.load('600 30px Caveat', 'by İ. Uğuz').then(() => { if (cizgiler.length) satirlar(); }, () => {}); }
+  if (document.fonts) { document.fonts.ready.then(() => { if (cizgiler.length){ satirlar(); sur(); } }); }
   setTimeout(() => { if (!cizgiler.length) basla(); }, 400);
   window.__h9Doldur = () => {
     try {
@@ -3932,7 +4084,7 @@ function bookStat(b){
       const kn = KR[BK.konu] ? BK.konu : (VR[BK.cover && BK.cover.cls] || VR[BK.key] || 'bilim');
       document.getElementById('lib').style.setProperty('--vz-k', KR[kn]);
       document.getElementById('h9Bu').innerHTML = `${esc(BK.title)}<small>bu ay · ${esc(ch)} · s. ${p}</small>`;
-      bilgi = {kitap: BK.title, alt: `bu ay · ${ch} · s. ${p}`}; if (cizgiler.length) satirlar();
+      bilgi = {kitap: BK.title, alt: `bu ay · ${ch} · s. ${p}`}; if (cizgiler.length){ satirlar(); sur(); }
     } catch (err) { console.warn('h9', err); }
   };
 })();
@@ -3951,7 +4103,7 @@ function libRefresh(){
   if ($('#sWhere')) $('#sWhere').textContent = `${ch.replace(/:.*/, '')} · s. ${last}`;
   if ($('#sPct')) $('#sPct').textContent = `%${pct} okundu`;
   const thumbP = IMG[last] ? last : BK.start;
-  if ($('#thumb')) $('#thumb').innerHTML = `<img alt="" src="${IMGSRC(thumbP)}" style="width:100%;height:100%;object-fit:cover;object-position:top">`;
+  if ($('#thumb') && $('#thumb').dataset.p != thumbP){ $('#thumb').dataset.p = thumbP; $('#thumb').innerHTML = `<img alt="" style="width:100%;height:100%;object-fit:cover;object-position:top">`; imgYerlestir($('#thumb').firstChild, thumbP); }
   // raf: güncel kitap önce
   const order = [BK, ...BOOKS.filter(b => b !== BK)];
   $('#shelfN').textContent = BOOKS.length + ' kitap';
@@ -5239,7 +5391,8 @@ syncDirty = SYNC.kirli || (() => {});
     const sub = document.getElementById('adlarSub'); if (sub) sub.textContent = `Kitaplar arası sözlük · ${K.length} kitap · ${fmt(G.length)} ad · ${fmt(G.filter(g => g.kit.length > 1).length)} ortak ad · dokununca açılır`;
   }
   const _lr = libRefresh; libRefresh = function(){ _lr.apply(this, arguments); if (G.length) cats(); };
-  yukle().then(() => { cats(); }).catch(e => console.warn('mucem', e));
+  // kitaplar arası dizin açılıştan sonra, sayfa çizildikten ve boşta kalınca kurulur
+  setTimeout(() => (window.requestIdleCallback || (f => f()))(() => yukle().then(() => { cats(); }).catch(e => console.warn('mucem', e)), {timeout: 3000}), 1200);
 
   // açılışta: başka kitaptan "kitapta aç" ile gelindiyse, ya da adres #mucem ise
   const git = LSG('mucem.git', null);

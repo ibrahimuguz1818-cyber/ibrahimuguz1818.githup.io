@@ -5144,7 +5144,7 @@ syncDirty = SYNC.kirli || (() => {});
   let tPrev = 0, sonCiz = 0, sonGece = false;
   function kare(now){
     requestAnimationFrame(kare);
-    if (lib.hidden || !onScreen){ tPrev = now; return; }
+    if (lib.hidden || !onScreen || (mod !== 'akis' && mod !== 'raf')){ tPrev = now; return; }
     if (!cw) { olc(); if (!cw) return; }
     if (ilk){ ilk = false; off = Lx - .62 * cw - (cw + gap); }
     const dt = Math.min(.05, (now - (tPrev || now)) / 1000); tPrev = now; const t = now / 1000; NIGHT = document.documentElement.classList.contains('gm');

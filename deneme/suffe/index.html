@@ -817,7 +817,7 @@ body{letter-spacing:-.01em}
 .hzli-bl button:hover{border-color:#111}
 .hzli-bl button i{font:400 11px var(--f-mono);font-style:normal;color:#8A8A8A;margin-left:6px}
 .hzli-bos{padding:40px 8px;font:400 15px var(--f-ui);color:#6E6E6E}
-mark.hzm{background:#FFF0B3;color:inherit;border-radius:2px}
+mark.hzm{background:#FFF0B3;color:inherit;border-radius:2px} /* soldaki sayfa çentikleri (.pn-gost) görünürken liste onlara yer bıraksın */ @media (min-width:901px) and (hover:hover){#lib .hzli{padding-left:max(72px,env(safe-area-inset-left,0px))}} body.hz-liste .pn-gost button.on[data-i="1"] span{opacity:0;transform:translateX(-6px)} body.hz-liste .pn-gost:hover button span{opacity:1;transform:none}
 @media (max-width:767px){.hzli-r{grid-template-columns:6px minmax(0,1fr) 96px;gap:12px}.hzli-r .hl-kn{display:none}.hzli-r .hl-il>span{display:none}.hzli-r{grid-template-columns:6px minmax(0,1fr) 72px}.hzli-bl{padding-left:22px}}
 /* arama düğmesi ve komut paleti */
 .hzpk{font:500 13.5px var(--f-ui);border:1px solid #E4E4E4;background:#fff;color:#333;border-radius:999px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-left:10px}
@@ -5156,7 +5156,7 @@ syncDirty = SYNC.kirli || (() => {});
   function modSec(m){
     if (m === 'raf') m = 'liste';
     const li_ = document.getElementById('hzLi'), lst_ = m === 'liste';
-    if (li_) li_.hidden = !lst_; stage.hidden = lst_; if (flEl) flEl.querySelectorAll('.ara').forEach(x => x.hidden = lst_); const sw_ = document.getElementById('hzSrtW'); if (sw_ && TK.size) sw_.hidden = lst_;
+    if (li_) li_.hidden = !lst_; stage.hidden = lst_; document.body.classList.toggle('hz-liste', lst_); if (flEl) flEl.querySelectorAll('.ara').forEach(x => x.hidden = lst_); const sw_ = document.getElementById('hzSrtW'); if (sw_ && TK.size) sw_.hidden = lst_;
     document.getElementById('hzAkis').setAttribute('aria-pressed', !lst_);
     document.getElementById('hzRaf').setAttribute('aria-pressed', lst_);
     try { localStorage.setItem('hz.mod', lst_ ? 'liste' : 'akis'); } catch {}

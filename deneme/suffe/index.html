@@ -788,6 +788,56 @@ body{letter-spacing:-.01em}
 .hzseg{display:inline-flex;gap:4px;background:#F1F1F1;border-radius:999px;padding:4px}
 .hzseg button{font:500 13.5px var(--f-ui);border:0;background:transparent;color:#333;padding:10px 18px;border-radius:999px;cursor:pointer}
 .hzseg button[aria-pressed="true"]{background:#111;color:#fff}
+/* Hizâne liste görünümü */
+.hzli{padding-top:18px;padding-bottom:40px}
+.hzli-ust{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hzli-ara{flex:1 1 320px;display:flex;align-items:center;gap:10px;border:1px solid #E4E4E4;border-radius:999px;padding:0 16px;height:46px;color:#9A9A9A;background:#fff}
+.hzli-ara:focus-within{border-color:#111}
+.hzli-ara input{border:0;outline:0;font:400 15px var(--f-ui);flex:1;min-width:0;background:none;color:#111}
+.hzli kbd,.hzpk kbd,.pk kbd{font:400 11px var(--f-mono);border:1px solid #E4E4E4;border-radius:6px;padding:2px 6px;color:#8A8A8A;background:#FAFAFA}
+.hzli-srt{font:400 13px var(--f-ui);color:#6E6E6E;display:flex;align-items:center;gap:8px}
+.hzli-srt select{font:500 13.5px var(--f-ui);border:1px solid #E4E4E4;border-radius:999px;padding:9px 12px;background:#fff;color:#111}
+.hzli-say{font:400 12.5px var(--f-mono);color:#8A8A8A;padding:14px 4px 6px}
+.hzli-ls{list-style:none;margin:0;padding:0;border-top:1px solid #EDEDED}
+.hzli-ls>li{border-bottom:1px solid #EDEDED}
+.hzli-r{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:6px minmax(0,1fr) 120px 170px;gap:16px;align-items:center;width:100%;padding:14px 8px}
+.hzli-r:hover,.hzli-r.sec{background:#F6F6F6}
+.hzli-r:focus-visible{outline:2px solid #111;outline-offset:-2px}
+.hzli-r .hl-cz{align-self:stretch;border-radius:3px;background:var(--kc,#BBB)}
+.hzli-r .hl-ad{min-width:0}
+.hzli-r .hl-ad b{display:block;font:500 15.5px var(--f-ui);color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hzli-r .hl-ad span{display:block;font:400 13px var(--f-ui);color:#6E6E6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.hzli-r .hl-kn{font:400 12px var(--f-mono);color:#6E6E6E;text-transform:uppercase;letter-spacing:.06em}
+.hzli-r .hl-il{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font:400 12px var(--f-mono);color:#6E6E6E}
+.hzli-r .hl-il i{grid-column:1/-1;height:4px;border-radius:2px;background:#EDEDED;position:relative;overflow:hidden}
+.hzli-r .hl-il i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:#111}
+.hzli-r .hl-il em{font-style:normal;color:#111}
+.hzli-bl{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 14px 30px}
+.hzli-bl button{font:400 12.5px var(--f-ui);border:1px solid #E4E4E4;background:#fff;color:#333;border-radius:999px;padding:6px 12px;cursor:pointer}
+.hzli-bl button:hover{border-color:#111}
+.hzli-bl button i{font:400 11px var(--f-mono);font-style:normal;color:#8A8A8A;margin-left:6px}
+.hzli-bos{padding:40px 8px;font:400 15px var(--f-ui);color:#6E6E6E}
+mark.hzm{background:#FFF0B3;color:inherit;border-radius:2px}
+@media (max-width:767px){.hzli-r{grid-template-columns:6px minmax(0,1fr) 96px;gap:12px}.hzli-r .hl-kn{display:none}.hzli-r .hl-il>span{display:none}.hzli-r{grid-template-columns:6px minmax(0,1fr) 72px}.hzli-bl{padding-left:22px}}
+/* arama düğmesi ve komut paleti */
+.hzpk{font:500 13.5px var(--f-ui);border:1px solid #E4E4E4;background:#fff;color:#333;border-radius:999px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-left:10px}
+.hzpk:hover{border-color:#111}
+@media (max-width:767px){.hzpk kbd{display:none}}
+.pk{position:fixed;inset:0;z-index:9000;background:rgba(17,17,17,.32);display:flex;justify-content:center;align-items:flex-start;padding:12vh max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px))}
+.pk[hidden]{display:none}
+.pk-k{width:min(640px,100%);background:#fff;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;max-height:72vh}
+.pk-ara{display:flex;align-items:center;gap:10px;padding:0 18px;height:58px;border-bottom:1px solid #EDEDED;color:#9A9A9A}
+.pk-ara input{flex:1;min-width:0;border:0;outline:0;font:400 17px var(--f-ui);color:#111;background:none}
+.pk-ls{overflow:auto;padding:6px 0 10px}
+.pk-gr{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#8A8A8A;padding:12px 18px 6px}
+.pk-o{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:12px;width:100%;padding:10px 18px;cursor:pointer}
+.pk-o.sec{background:#F1F1F1}
+.pk-o b{font:500 14.5px var(--f-ui);color:#111;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.pk-o span{font:400 12.5px var(--f-ui);color:#6E6E6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.pk-o i{font:400 11.5px var(--f-mono);font-style:normal;color:#8A8A8A;flex:0 0 auto}
+.pk-alt{display:flex;gap:16px;padding:10px 18px;border-top:1px solid #EDEDED;font:400 12px var(--f-ui);color:#8A8A8A}
+.pk-bos{padding:28px 18px;font:400 14px var(--f-ui);color:#6E6E6E}
+
 .hzrow{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding-block:0 40px;font:400 13px var(--f-ui);color:#6E6E6E}
 .hzrow span:first-child{color:#111;font-weight:500}
 /* fihrist kartları */
@@ -1494,8 +1544,9 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
 
     <div class="pn" data-pn="1" data-ad="Hizâne"><div class="pn-perde" aria-hidden="true"></div>
     <div class="sechead wrap" id="raf"><div><h2>Hizâne</h2><span id="hzSub">Kitaplar çizgiden geçerken künyelerine döner · dokun, aç · sürükle, geri sar</span></div>
-      <div class="hzseg" role="group" aria-label="Hizâne görünümü"><button id="hzAkis" aria-pressed="true">Akış</button><button id="hzRaf" aria-pressed="false">İlerleme rafı</button></div></div>
+      <div class="hzseg" role="group" aria-label="Hizâne görünümü"><button id="hzAkis" aria-pressed="true">Akış</button><button id="hzRaf" aria-pressed="false">Liste</button></div><button class="hzpk" id="hzPkBtn" type="button" title="Kitap ya da bölüm ara (Ctrl+K)">⌕ Ara <kbd>Ctrl K</kbd></button></div>
     <div class="hzfl wrap" id="hzFl" hidden></div>
+    <div class="hzli wrap" id="hzLi" hidden><div class="hzli-ust"><label class="hzli-ara"><span aria-hidden="true">⌕</span><input id="hzLiAra" placeholder="Kitap, yazar ya da bölüm ara" aria-label="Listede ara" autocomplete="off"><kbd>/</kbd></label><label class="hzli-srt">Sırala <select id="hzLiSrt"><option value="konu">Konuya göre</option><option value="ad">Ada göre</option><option value="ilerleme">İlerlemeye göre</option><option value="kalan">En az işlenen</option></select></label></div><div class="hzli-say" id="hzLiSay"></div><ol class="hzli-ls" id="hzLiLs"></ol></div>
     <section class="hz" id="hz" aria-label="Hizâne">
       <div class="hz-belt" id="hzBelt"><div class="hz-codes" id="hzCodes" aria-hidden="true"></div><div class="hz-cards" id="hzCards"></div><canvas class="hz-fx" id="hzFx" aria-hidden="true"></canvas></div>
       <div class="hz-scan" id="hzScan" aria-hidden="true"><b></b><i></i></div>
@@ -4935,6 +4986,7 @@ syncDirty = SYNC.kirli || (() => {});
     if (flEl) flEl.querySelectorAll('button[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === suz));
     LS = SIRALI.filter(uyar);
     for (const [key, t] of TK) t.classList.toggle('sn', !LS.some(k => k.b.key === key));
+    if (mod === 'liste'){ if (window.__hzListe) window.__hzListe(); return; }
     kiv = []; crossing = -1; ilk = mod === 'akis'; kur();
   }
   let hedef = null, bekle = 0, gorS = new Set(), curK = null, NIGHT = false;
@@ -5102,6 +5154,13 @@ syncDirty = SYNC.kirli || (() => {});
     g.globalAlpha = 1; kiv = kiv.filter(s => s.l > 0); if (kiv.length > 160) kiv.splice(0, kiv.length - 160);
   }
   function modSec(m){
+    if (m === 'raf') m = 'liste';
+    const li_ = document.getElementById('hzLi'), lst_ = m === 'liste';
+    if (li_) li_.hidden = !lst_; stage.hidden = lst_; if (flEl) flEl.querySelectorAll('.ara').forEach(x => x.hidden = lst_); const sw_ = document.getElementById('hzSrtW'); if (sw_ && TK.size) sw_.hidden = lst_;
+    document.getElementById('hzAkis').setAttribute('aria-pressed', !lst_);
+    document.getElementById('hzRaf').setAttribute('aria-pressed', lst_);
+    try { localStorage.setItem('hz.mod', lst_ ? 'liste' : 'akis'); } catch {}
+    if (lst_){ mod = 'liste'; document.getElementById('hzSub').textContent = 'Bütün kitaplar tek listede · yazdıkça süzülür, bölüm adlarında da arar · Enter ilk sonucu açar'; if (window.__hzListe) window.__hzListe(); return; }
     mod = m; stage.classList.toggle('raf', m === 'raf');
     document.getElementById('hzAkis').setAttribute('aria-pressed', m === 'akis');
     document.getElementById('hzRaf').setAttribute('aria-pressed', m === 'raf');
@@ -5112,7 +5171,101 @@ syncDirty = SYNC.kirli || (() => {});
   document.getElementById('hzRaf').onclick = () => modSec('raf');
   const hf = document.getElementById('heroFih'); if (hf) hf.onclick = () => document.getElementById('adlar').scrollIntoView({behavior: 'smooth'});
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(olc, 120); });
-  modSec('akis'); requestAnimationFrame(kare);
+
+  /* ---- Liste görünümü ve komut paleti ---- */
+  const KATLA = t => String(t || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[’'`]/g, "'");
+  const KRENK = {tarih: '#B5651D', felsefe: '#3B5BA9', islam: '#2E7D5B', bilim: '#6A4C93', edebiyat: '#B23A48', siyaset: '#8A8A8A'};
+  const isle = (t, q) => { const s0 = es(t); if (!q) return s0; const f = KATLA(t), n = f.indexOf(q); if (n < 0 || f.length !== String(t).length) return s0;
+    return es(String(t).slice(0, n)) + '<mark class="hzm">' + es(String(t).slice(n, n + q.length)) + '</mark>' + es(String(t).slice(n + q.length)); };
+  const bolumAc = (key, p) => { if (!window.AD) return;
+    if (key === AD.BK.key){ AD.openReader(() => { if (p && typeof go === 'function') setTimeout(() => go(+p), 300); }); }
+    else { try { localStorage.setItem('hz.git', JSON.stringify({k: key, p})); } catch {} AD.switchBook(key, true); } };
+  const liEl = document.getElementById('hzLi'), liAra = document.getElementById('hzLiAra'), liSrt = document.getElementById('hzLiSrt'), liLs = document.getElementById('hzLiLs'), liSay = document.getElementById('hzLiSay');
+  let liQ = '', liSec = 0;
+  try { liSrt.value = localStorage.getItem('hz.srt') || 'konu'; } catch {}
+  function liste(){
+    if (!liEl) return;
+    const q = KATLA(liQ.trim());
+    let L = SIRALI.filter(k => suz === 'tumu' || k.durum === suz || k.konu === suz);
+    const sonuc = [];
+    for (const k of L){
+      const kb = KATLA(k.b.title + ' ' + (k.b.author || '') + ' ' + (k.b.tr || ''));
+      const bl = q ? (k.b.bolumler || []).filter(x => KATLA(x[1]).includes(q)) : [];
+      if (q && !kb.includes(q) && !bl.length) continue;
+      sonuc.push({k, bl, kitapEs: !q || kb.includes(q)});
+    }
+    const sr = liSrt.value;
+    if (sr === 'ad') sonuc.sort((a, b) => a.k.b.title.localeCompare(b.k.b.title, 'tr'));
+    else if (sr === 'ilerleme') sonuc.sort((a, b) => b.k.oran - a.k.oran || a.k.no - b.k.no);
+    else if (sr === 'kalan') sonuc.sort((a, b) => a.k.oran - b.k.oran || a.k.no - b.k.no);
+    if (q) sonuc.sort((a, b) => (b.kitapEs - a.kitapEs));
+    liSec = Math.min(liSec, Math.max(0, sonuc.length - 1));
+    liSay.textContent = sonuc.length + ' kitap' + (q ? ' · “' + liQ.trim() + '”' : '') + (suz !== 'tumu' ? ' · süzgeç: ' + (KONU[suz] ? KONU[suz][0] : suz === 'okunuyor' ? 'Okunuyor' : 'Sırada') : '');
+    liLs.innerHTML = sonuc.length ? sonuc.map(({k, bl}, n) => `<li><button class="hzli-r${n === liSec && q ? ' sec' : ''}" data-k="${es(k.b.key)}" style="--kc:${KRENK[k.konu] || '#BBB'}">
+        <span class="hl-cz" aria-hidden="true"></span>
+        <span class="hl-ad"><b>${isle(k.b.title, q)}</b><span>${isle(k.b.author || '', q)}${k.b.tr ? ' · ' + es(k.b.tr) : ''}</span></span>
+        <span class="hl-kn">${KONU[k.konu] ? KONU[k.konu][0] : ''}${k.b.key === cur ? ' · açık' : ''}</span>
+        <span class="hl-il"><i style="--p:${(k.oran * 100).toFixed(1)}%"></i><span>s. ${k.b.first || 1}–${k.b.last || 0} / ${k.b.pages || '?'}</span><em>%${Math.round(k.oran * 100)}</em></span>
+      </button>${bl.length ? `<div class="hzli-bl">${bl.slice(0, 6).map(x => `<button data-k="${es(k.b.key)}" data-p="${x[0]}">${isle(x[1], q)}<i>s. ${x[0]}</i></button>`).join('')}${bl.length > 6 ? `<button data-k="${es(k.b.key)}" data-p="${bl[6][0]}">+${bl.length - 6} bölüm daha</button>` : ''}</div>` : ''}</li>`).join('')
+      : `<li class="hzli-bos">“${es(liQ.trim())}” ile eşleşen kitap ya da bölüm yok.</li>`;
+  }
+  window.__hzListe = liste;
+  if (liEl){
+    liAra.addEventListener('input', () => { liQ = liAra.value; liSec = 0; if (liQ.trim()) suz = 'tumu', flEl && flEl.querySelectorAll('button[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === suz)); liste(); });
+    liAra.addEventListener('keydown', e => {
+      const rows = [...liLs.querySelectorAll('.hzli-r')];
+      if (e.key === 'ArrowDown'){ e.preventDefault(); liSec = Math.min(rows.length - 1, liSec + 1); liste(); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); liSec = Math.max(0, liSec - 1); liste(); }
+      else if (e.key === 'Enter'){ const r = rows[liSec]; if (r){ e.preventDefault(); ac(r.dataset.k); } }
+      else if (e.key === 'Escape'){ liAra.value = ''; liQ = ''; liste(); }
+    });
+    liSrt.addEventListener('change', () => { try { localStorage.setItem('hz.srt', liSrt.value); } catch {} liste(); });
+    liLs.addEventListener('click', e => { const bb = e.target.closest('.hzli-bl button'); if (bb){ bolumAc(bb.dataset.k, +bb.dataset.p); return; }
+      const r = e.target.closest('.hzli-r'); if (r) ac(r.dataset.k); });
+  }
+  // komut paleti
+  const pk = document.createElement('div'); pk.className = 'pk'; pk.hidden = true; pk.setAttribute('role', 'dialog'); pk.setAttribute('aria-modal', 'true'); pk.setAttribute('aria-label', 'Kitap ve bölüm ara');
+  pk.innerHTML = '<div class="pk-k"><label class="pk-ara"><span aria-hidden="true">⌕</span><input id="pkAra" placeholder="Kitap, yazar ya da bölüm ara" autocomplete="off"><kbd>Esc</kbd></label><div class="pk-ls" id="pkLs" role="listbox"></div><div class="pk-alt"><span>↑↓ seç</span><span>Enter aç</span><span>Esc kapat</span></div></div>';
+  document.body.appendChild(pk);
+  const pkAra = pk.querySelector('#pkAra'), pkLs = pk.querySelector('#pkLs'); let pkS = [], pkI = 0, pkOnce = null;
+  function pkCiz(){
+    const q = KATLA(pkAra.value.trim()); const kit = [], bol = [];
+    for (const k of KIT){
+      const kb = KATLA(k.b.title + ' ' + (k.b.author || ''));
+      if (!q || kb.includes(q)) kit.push({t: 'k', k});
+      if (q) for (const x of (k.b.bolumler || [])) if (KATLA(x[1]).includes(q)) bol.push({t: 'b', k, x});
+    }
+    if (!q) kit.sort((a, b) => (b.k.b.key === cur) - (a.k.b.key === cur) || DUR[a.k.durum] - DUR[b.k.durum] || a.k.no - b.k.no);
+    pkS = [...kit.slice(0, q ? 8 : 12), ...bol.slice(0, 30)]; pkI = Math.min(pkI, Math.max(0, pkS.length - 1));
+    let h = '', n = 0;
+    const kk = pkS.filter(o => o.t === 'k'), bb = pkS.filter(o => o.t === 'b');
+    if (kk.length) h += '<div class="pk-gr">' + (q ? 'Kitaplar' : 'Kitaplar · açık olan üstte') + '</div>' + kk.map(o => `<button class="pk-o${n === pkI ? ' sec' : ''}" data-i="${n++}" role="option"><b>${isle(o.k.b.title, q)}</b><span>${isle(o.k.b.author || '', q)}</span><i>%${Math.round(o.k.oran * 100)}</i></button>`).join('');
+    if (bb.length) h += '<div class="pk-gr">Bölümler</div>' + bb.map(o => `<button class="pk-o${n === pkI ? ' sec' : ''}" data-i="${n++}" role="option"><b>${isle(o.x[1], q)}</b><span>${es(o.k.b.title)}</span><i>s. ${o.x[0]}</i></button>`).join('');
+    pkLs.innerHTML = h || `<div class="pk-bos">“${es(pkAra.value.trim())}” ile eşleşen kitap ya da bölüm yok.</div>`;
+    const se = pkLs.querySelector('.sec'); if (se) se.scrollIntoView({block: 'nearest'});
+  }
+  const pkSec = i => { const o = pkS[i]; if (!o) return; pkKapat(); if (o.t === 'k') ac(o.k.b.key); else bolumAc(o.k.b.key, o.x[0]); };
+  function pkAc(){ pkOnce = document.activeElement; pk.hidden = false; pkAra.value = ''; pkI = 0; pkCiz(); setTimeout(() => pkAra.focus(), 0); }
+  function pkKapat(){ pk.hidden = true; if (pkOnce && pkOnce.focus) try { pkOnce.focus(); } catch {} }
+  pkAra.addEventListener('input', () => { pkI = 0; pkCiz(); });
+  pkAra.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown'){ e.preventDefault(); pkI = Math.min(pkS.length - 1, pkI + 1); pkCiz(); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); pkI = Math.max(0, pkI - 1); pkCiz(); }
+    else if (e.key === 'Enter'){ e.preventDefault(); pkSec(pkI); }
+    else if (e.key === 'Escape'){ e.preventDefault(); pkKapat(); } });
+  pkLs.addEventListener('click', e => { const o = e.target.closest('.pk-o'); if (o) pkSec(+o.dataset.i); });
+  pk.addEventListener('click', e => { if (e.target === pk) pkKapat(); });
+  const pkb = document.getElementById('hzPkBtn'); if (pkb) pkb.onclick = pkAc;
+  addEventListener('keydown', e => {
+    const yaz = e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')){ e.preventDefault(); pk.hidden ? pkAc() : pkKapat(); return; }
+    if (e.key === '/' && !yaz && pk.hidden && lib && !lib.hidden){ e.preventDefault();
+      if (mod === 'liste' && liAra){ liAra.focus(); liEl.scrollIntoView({behavior: 'smooth', block: 'start'}); } else pkAc(); }
+  });
+  // başka kitaptan bölüme gelindiyse
+  try { const hg = JSON.parse(localStorage.getItem('hz.git') || 'null');
+    if (hg && window.AD && hg.k === AD.BK.key){ localStorage.removeItem('hz.git'); setTimeout(() => AD.openReader(() => { if (hg.p && typeof go === 'function') setTimeout(() => go(+hg.p), 400); }), 80); } } catch {}
+  modSec((() => { try { return localStorage.getItem('hz.mod') === 'liste' ? 'liste' : 'akis'; } catch { return 'akis'; } })()); requestAnimationFrame(kare);
 })();
 
 

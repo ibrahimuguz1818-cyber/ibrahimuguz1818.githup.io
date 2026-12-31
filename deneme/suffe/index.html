@@ -1319,7 +1319,7 @@ body{letter-spacing:-.01em}
 #lib .links[data-bulanik] .grp button:not(.pn-on){color:#B4B4B4}
 #lib .links[data-bulanik] > button:not(.pn-on){opacity:.35}}
 @media (hover:hover){#lib .links:hover .grp button{color:#333;text-shadow:none}#lib .links:hover > button{opacity:1;color:#fff;text-shadow:none}}
-#lib .links:has(:focus-visible) .grp button{color:#333;text-shadow:none}#lib .links:has(:focus-visible) > button{opacity:1;color:#fff;text-shadow:none} /* fare menünün üzerine gelince bulanıklık kalkar (data-bulanik kuralını geçecek özgüllükte) */ @media (hover:hover){#lib .links[data-bulanik]:hover .grp button:not(.pn-on){color:#333;text-shadow:none}#lib .links[data-bulanik]:hover > button:not(.pn-on){opacity:1;color:#fff;text-shadow:none}} #lib .links[data-bulanik]:has(:focus-visible) .grp button:not(.pn-on){color:#333;text-shadow:none}#lib .links[data-bulanik]:has(:focus-visible) > button:not(.pn-on){opacity:1;color:#fff;text-shadow:none}
+#lib .links:has(:focus-visible) .grp button{color:#333;text-shadow:none}#lib .links:has(:focus-visible) > button{opacity:1;color:#fff;text-shadow:none} /* fare menünün üzerine gelince bulanıklık kalkar (data-bulanik kuralını geçecek özgüllükte) */ @media (hover:hover){#lib .links[data-bulanik]:hover .grp button:not(.pn-on){color:#333;text-shadow:none}#lib .links[data-bulanik]:hover > button:not(.pn-on){opacity:1;color:#fff;text-shadow:none}} #lib .links[data-bulanik]:has(:focus-visible) .grp button:not(.pn-on){color:#333;text-shadow:none}#lib .links[data-bulanik]:has(:focus-visible) > button:not(.pn-on){opacity:1;color:#fff;text-shadow:none} /* Suffe de grubun içinde; dar ekranda grupta yalnız Suffe görünür */ @media (max-width:767px){#lib .links .grp{display:flex}#lib .links .grp button:not([data-go="top"]){display:none}}
 /* 3) karşılamadaki Okumaya devam et: Hizâne'deki kitap rengi */
 #lib .hero .f7 .pill.fill{background:var(--vz-k,var(--f-koyu,#111))!important;border-color:var(--vz-k,var(--f-koyu,#111))!important;color:#fff}
 #lib .hero .f7 .pill.fill:hover{filter:brightness(.92)}
@@ -1455,8 +1455,7 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
   <header class="nav"><div class="wrap">
     
     <nav class="links" aria-label="Bölümler">
-      <button class="on" data-go="top"><i aria-hidden="true"></i>Suffe</button>
-      <span class="grp"><button data-go="raf">Hizâne</button><button data-go="mucem">Mu'cem</button></span>
+      <span class="grp"><button class="on" data-go="top">Suffe</button><button data-go="raf">Hizâne</button><button data-go="mucem">Mu'cem</button></span>
     </nav>
     <div class="tools">
       <button class="ib" id="lSearch" aria-label="Mu'cemde ara"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>

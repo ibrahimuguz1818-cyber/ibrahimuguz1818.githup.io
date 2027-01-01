@@ -1316,6 +1316,7 @@ body.hz-katalog .pn-gost button.on[data-i="1"] span{opacity:0;transform:translat
 #lib .h9-alt .h9-bagla{display:inline-block;overflow:visible;margin:-1.6em -.12em 0 .24em;transform:translateY(.78em)}   /* üst pay satır yüksekliğini büyütmesin */
 #lib .h9-alt .h9-bagla-y{margin:0 .25em;font-family:"Mr Dafoe",cursive;font-size:1.6em;line-height:.6;color:var(--vz-k,#1F1D1A)}
 #lib .h9-alt.el .h9-bagla-y{display:none}
+#lib .h9-alt:not(.el) .h9-bagla{display:none}
 @media (max-width:1180px){
   #lib .h9-sahne{display:contents}
   #lib .h9-kw{order:1;margin-bottom:clamp(22px,3.4vh,38px)}
@@ -4001,23 +4002,35 @@ function bookStat(b){
     return true;
   }
   function bagla(){
-    if (!bs) return;
+    if (!bs) return false;
     const fs = 100; bs.innerHTML = ''; alt.classList.add('el');
     const g = document.createElementNS(NS, 'g'); bs.appendChild(g);
     const t = document.createElementNS(NS, 'text'); t.setAttribute('x', 0); t.setAttribute('y', 0); t.setAttribute('style', `font:400 ${fs}px "Mr Dafoe",cursive;fill:var(--vz-k,#1F1D1A)`); t.textContent = 'bagla'; g.appendChild(t);
     const x0 = t.getSubStringLength(0, 2), cw = t.getSubStringLength(2, 1);
-    if (!cw) { alt.classList.remove('el'); return; }
+    if (!cw) { alt.classList.remove('el'); return false; }
     // Mr Dafoe'da ğ yok: g'nin üstüne aynı fırçayla kısa kavis
     const x = x0 + cw * .55, y = -fs * .5, p = document.createElementNS(NS, 'path');
     p.setAttribute('d', `M${x - 9} ${y - 6} q 9 11 22 -3`); p.setAttribute('style', 'fill:none;stroke:var(--vz-k,#1F1D1A);stroke-width:4.2;stroke-linecap:round'); g.appendChild(p);
     g.setAttribute('transform', 'rotate(-6)');
     const bb = g.getBBox(); bs.setAttribute('viewBox', `${bb.x - 4} ${bb.y - 4} ${bb.width + 8} ${bb.height + 8}`);
     bs.style.width = (bb.width + 8) / fs * 1.9 + 'em'; bs.style.height = (bb.height + 8) / fs * 1.9 + 'em';
+    return true;
   }
-  const kur = () => { try { baslik(); } catch { h1.classList.remove('kesik'); } try { bagla(); } catch { alt.classList.remove('el'); } };
+  // sayfa gizliyken (okuyucu/eşitleme ekranı önde) ölçüm 0 çıkar: yarım çizim bırakma, görünür olunca yeniden kur
+  const kur = () => {
+    let a = false, b = false;
+    try { a = baslik(); } catch {} if (!a){ h1.classList.remove('kesik'); sv.innerHTML = ''; }
+    try { b = bagla(); } catch {} if (!b){ alt.classList.remove('el'); if (bs){ bs.innerHTML = ''; bs.removeAttribute('viewBox'); } }
+    return a && b;
+  };
+  const basla = () => {
+    if (kur() || !window.ResizeObserver) return;
+    let n = 0; const ro = new ResizeObserver(() => { if (!alt.offsetWidth) return; if (kur() || ++n > 12) ro.disconnect(); });
+    ro.observe(alt);
+  };
   if (document.fonts && document.fonts.load){
-    Promise.all([document.fonts.load('800 100px Inter', 'DARÜLFÜNUN'), document.fonts.load('100px "Mr Dafoe"', 'bagla')]).then(kur, kur);
-  } else kur();
+    Promise.all([document.fonts.load('800 100px Inter', 'DARÜLFÜNUN'), document.fonts.load('100px "Mr Dafoe"', 'bagla')]).then(basla, basla);
+  } else basla();
 })();
 
 // ---------- Suffe karşılaması: fırça karalaması işleme çizgisinden geçerek düzgün satıra döner ----------

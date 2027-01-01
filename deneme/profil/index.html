@@ -308,11 +308,12 @@ const KISILER = {
   yeni: {ad: 'Murat', tam: 'Murat D.', rol: 'uye', c: '#3B3975'}};
 const DOLGU = ['Kadir', 'Tunahan', 'Elif', 'Hasan', 'Büşra', 'Yusuf', 'Meryem', 'Ömer', 'Emre', 'Rabia', 'Sena', 'Bilal'];
 let HALKALAR = [
-  {id: 'g1', ad: 'Darülfünun Halkası', acik: 'Cuma akşamları, Suffe usulü', renk: 0, sahip: 'ibrahim', uyeler: ['ibrahim', 'ahmet', 'zeynep', 'Kadir', 'Tunahan', 'Elif', 'Hasan', 'Büşra', 'Yusuf'], kitaplar: ['zm1', 'hb', 'hb2', 'mb'], kod: 'SFE-4K7Q', sure: '30', son: 'bugün', vurgu: 318, okunan: ['hb2', 212]},
-  {id: 'g2', ad: 'Cuma Sohbeti', acik: 'Tarih okumaları', renk: 1, sahip: 'ahmet', uyeler: ['ahmet', 'zeynep', 'Meryem', 'Ömer', 'Emre'], kitaplar: ['iy', 'at', 'sc'], kod: 'CMA-5TRX', sure: '7', son: 'dün', vurgu: 124, okunan: ['iy', 318]},
+  {id: 'g1', ad: 'Darülfünun Halkası', acik: 'Cuma akşamları, Suffe usulü', renk: 0, sahip: 'ibrahim', uyeler: ['ibrahim', 'ahmet', 'zeynep', 'Kadir', 'Tunahan', 'Elif', 'Hasan', 'Büşra', 'Yusuf'], kitaplar: ['zm1', 'hb', 'hb2', 'mb', 'iy', 'at', 'sc', 'ib', 'bs', 'hs'], kod: 'SFE-4K7Q', sure: '30', son: 'bugün', vurgu: 318, okunan: ['hb2', 212]},
+  {id: 'g2', ad: 'Cuma Sohbeti', acik: 'Tarih okumaları', renk: 1, sahip: 'ahmet', uyeler: ['ahmet', 'ibrahim', 'zeynep', 'Meryem', 'Ömer', 'Emre'], kitaplar: ['iy', 'at', 'sc'], yeni: ['sc'], kod: 'CMA-5TRX', sure: '7', son: 'dün', vurgu: 124, okunan: ['iy', 318]},
   {id: 'g3', ad: 'Tarih Atölyesi', acik: '', renk: 2, sahip: 'ahmet', uyeler: ['ahmet', 'Rabia', 'Sena', 'Bilal'], kitaplar: ['bs', 'ib', 'hs'], kod: 'TRH-9MWP', sure: '∞', son: '3 gün önce', vurgu: 57, okunan: ['bs', 140]},
   {id: 'g4', ad: 'Üniversite Okuma Grubu', acik: 'Necmettin Erbakan', renk: 4, sahip: 'selim', uyeler: ['selim', 'Kadir', 'Elif', 'Hasan', 'Yusuf', 'Sena'], kitaplar: ['ad', 'dk', 'mb'], kod: 'UNI-2HZD', sure: '30', son: '1 hafta önce', vurgu: 203, okunan: ['dk', 88]}];
-const KISISEL_RAF = {ibrahim: ['iy', 'ad'], ahmet: ['sc'], zeynep: ['zm1'], selim: [], yeni: []};
+const ALTI = ['zm1', 'hb', 'mb', 'iy', 'ad', 'dk'], KENDI = ['ad', 'dk'];
+const KISISEL_RAF = {ibrahim: [...ALTI], ahmet: [...ALTI], zeynep: [...ALTI], selim: [...ALTI], yeni: [...ALTI]};
 
 let S = {ben: 'zeynep', ekran: 'giris', girisMod: 'giris', profil: null, duzenle: false, hatirla: false, sihir: null, katil: null, ynt: null, menu: false};
 
@@ -476,9 +477,9 @@ function git(e){
   S.ekran = e; S.menu = false; S.havuz = false; ciz(); scrollTo(0, 0);
 }
 function profilBilgi(p){
-  if (p === 'kisisel') return {id: 'kisisel', tur: 'kisisel', ad: 'Kişisel', bas: ben().ad[0], vz: '#9AA4B1', kitap: (KISISEL_RAF[S.ben] || []).length, vurgu: 46};
+  if (p === 'kisisel') return {id: 'kisisel', tur: 'kisisel', ad: 'Kişisel', bas: ben().ad[0], vz: '#9AA4B1', kitap: (KISISEL_RAF[S.ben] || []).length, kitaplar: [...(KISISEL_RAF[S.ben] || [])], kendi: KENDI, vurgu: 46};
   const h = HALKALAR.find(x => x.id === p);
-  return {id: h.id, tur: 'halka', ad: h.ad, bas: bas(h.ad), vz: RENKLER[h.renk][0], kisi: h.uyeler.length, kitap: h.kitaplar.length, vurgu: h.vurgu || 0, yonetici: h.sahip === S.ben, denet: !h.uyeler.includes(S.ben)};
+  return {id: h.id, tur: 'halka', ad: h.ad, bas: bas(h.ad), vz: RENKLER[h.renk][0], kisi: h.uyeler.length, kitap: h.kitaplar.length, kitaplar: [...h.kitaplar], yeni: h.yeni || [], vurgu: h.vurgu || 0, yonetici: h.sahip === S.ben, denet: !h.uyeler.includes(S.ben)};
 }
 // girişten sonra herkes aynı Suffe'yi görür; halka Suffe'nin ana ekranında seçilir
 function suffeyeGit(secili){
@@ -563,13 +564,13 @@ function demoCiz(){
   $('#demo').innerHTML = `<span class="et">Deneme · rol</span>${roller.map(([k, t]) => `<button data-rol="${k}" aria-pressed="${S.ben === k}">${t}</button>`).join('')}<span class="ip">kod: CMA-5TRX</span><button id="dSifir" title="Örnek verileri ilk hâline döndür">Sıfırla</button>${ekr.map(([k, t]) => `<button data-dek="${k}" aria-pressed="${S.ekran === k}">${t}</button>`).join('')}`;
   $$('[data-rol]').forEach(b => b.onclick = () => { S.ben = b.dataset.rol; try { localStorage.removeItem('suffe.profil'); } catch {} S.ekran = 'giris'; ciz(); });
   $$('[data-dek]').forEach(b => b.onclick = () => git(b.dataset.dek));
-  $('#dSifir').onclick = () => { try { localStorage.removeItem('profilDemo2'); localStorage.removeItem('suffe.profil'); localStorage.removeItem('suffe.profiller'); } catch {} location.hash = ''; location.reload(); };
+  $('#dSifir').onclick = () => { try { localStorage.removeItem('profilDemo3'); localStorage.removeItem('suffe.profil'); localStorage.removeItem('suffe.profiller'); } catch {} location.hash = ''; location.reload(); };
 }
 
 // bağlantıyla gelindiyse (#katil=KOD): kayıt sekmesi açık, kod dolu
 /* deneme durumu sekmeler arası korunur (Suffe'ye gidip dönünce kaybolmasın) */
-function kaydet(){ try { localStorage.setItem('profilDemo2', JSON.stringify({ben: S.ben, HALKALAR, KISISEL_RAF, hatirla: S.hatirla})); } catch {} }
-(() => { try { const d = JSON.parse(localStorage.getItem('profilDemo2')); if (d){ S.ben = d.ben || S.ben; if (d.HALKALAR) HALKALAR = d.HALKALAR; if (d.KISISEL_RAF) Object.assign(KISISEL_RAF, d.KISISEL_RAF); S.hatirla = !!d.hatirla; } } catch {} })();
+function kaydet(){ try { localStorage.setItem('profilDemo3', JSON.stringify({ben: S.ben, HALKALAR, KISISEL_RAF, hatirla: S.hatirla})); } catch {} }
+(() => { try { const d = JSON.parse(localStorage.getItem('profilDemo3')); if (d){ S.ben = d.ben || S.ben; if (d.HALKALAR) HALKALAR = d.HALKALAR; if (d.KISISEL_RAF) Object.assign(KISISEL_RAF, d.KISISEL_RAF); S.hatirla = !!d.hatirla; } } catch {} })();
 const yol = () => { const h = location.hash;
   if (/^#cikis/.test(h)){ try { localStorage.removeItem('suffe.profil'); } catch {} S.ekran = 'giris'; history.replaceState(null, '', location.pathname); return; }
   if (/^#katil$/.test(h)){ S.ekran = 'katil'; S.katil = null; }

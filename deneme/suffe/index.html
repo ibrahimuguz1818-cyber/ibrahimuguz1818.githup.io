@@ -1596,6 +1596,26 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
 .hkn em{font:500 9px var(--f-mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:99px;border:1px solid currentColor;opacity:.75;margin-left:3px;line-height:1}
 .hkn em.y{background:#E8A33A;border-color:#E8A33A;color:#111;opacity:1}
 .hkd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--vz);margin-right:7px;vertical-align:.05em}
+.hzfl .fp.dd{overflow:visible;flex-wrap:wrap;width:auto;margin-right:0;padding-right:0}
+.hzdd{position:relative}
+.hzfl .hzdd-b{gap:8px;padding:9px 14px 9px 16px}
+.hzfl .hzdd-b span{color:#8A8A8A;font-weight:400}
+.hzfl .hzdd-b b{font-weight:600;color:#111;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hzfl .hzdd-b .ac{width:15px;height:15px;color:#8A8A8A;transition:transform .15s}
+.hzfl .hzdd-b[aria-expanded="true"] .ac{transform:rotate(180deg)}
+.hzfl .hzdd-b.on{border-color:#111}
+.hzdd-m{position:absolute;left:0;top:calc(100% + 6px);z-index:40;min-width:240px;max-width:calc(100vw - 32px);max-height:340px;overflow:auto;background:#fff;border:1px solid #E4E4E4;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.13);padding:6px}
+.hzdd-m[hidden]{display:none}
+.hzfl .hzdd-m button{display:flex;width:100%;border:0;border-radius:10px;padding:9px 10px;gap:9px;background:none;color:#111;text-align:left}
+.hzfl .hzdd-m button:hover{background:#F4F4F4}
+.hzfl .hzdd-m button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hzfl .hzdd-m button .ok{width:16px;height:16px;opacity:0;flex:none}
+.hzfl .hzdd-m button[aria-checked="true"]{background:#F1F1F1;font-weight:600}
+.hzfl .hzdd-m button[aria-checked="true"] .ok{opacity:1}
+.hkd.bos{background:none;box-shadow:inset 0 0 0 1.5px #BDBDBD}
+.pmini.hs{background:#111;color:#fff}
+.pmini.hs::after{display:none}
+.pmenu .hm-y{width:auto!important;padding:5px 11px!important;border:1px solid #E4E4E4!important;border-radius:99px!important;font-size:12.5px!important}
 .pmenu .hm{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px}
 .pmenu .hm .hm-ad{display:flex;flex-direction:column;min-width:0}
 .pmenu .hm .hm-ad b{font:600 14.5px var(--f-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -5282,47 +5302,58 @@ syncDirty = SYNC.kirli || (() => {});
   const HK = window.HALKA;
   const benimMi = k => !HK || HK.benim().has(k.b.key);
   const say = f => KIT.filter(k => benimMi(k) && f(k)).length;
-  const hkVars = () => HK ? (HK.secili().tur === 'halka' ? 'halka' : 'kisisel') : null;
-  let suz = hkVars() || (say(k => k.durum === 'okunuyor') ? 'okunuyor' : 'tumu'), ara = '', LS = SIRALI;
-  const suzUy = k => { if (!benimMi(k)) return false; if (suz === 'tumu') return true;
-    if (suz === 'halka') return HK.rafta(HK.secili().id, k.b.key); if (suz === 'kisisel') return HK.rafta('kisisel', k.b.key);
-    return k.durum === suz || k.konu === suz; };
+  // iki ayrı süzgeç: halka (suzH: 'tumu' | 'kisisel' | halka kimliği) ve tür (suz: 'tumu' | konu | durum)
+  let suz = HK ? 'tumu' : (say(k => k.durum === 'okunuyor') ? 'okunuyor' : 'tumu'), suzH = 'tumu', ara = '', LS = SIRALI;
+  const hUy = (k, h = suzH) => h === 'tumu' || !HK || HK.rafta(h, k.b.key);
+  const tUy = (k, t = suz) => t === 'tumu' || k.durum === t || k.konu === t;
+  const suzUy = k => benimMi(k) && hUy(k) && tUy(k);
   const uyar = k => suzUy(k) && (!ara || (k.b.title + ' ' + k.b.author).toLocaleLowerCase('tr').includes(ara));
   LS = SIRALI.filter(uyar);
   const hkNokta = key => !HK ? '' : `<span class="hkn">${HK.halkalari(key).map(x => `<i style="--vz:${x.vz}" title="${es(x.ad)}"></i>`).join('')}${HK.kendi(key) ? '<em>PDF’in</em>' : ''}${HK.yeni(key) ? '<em class="y">yeni</em>' : ''}</span>`;
-  const suzAd = t => t === 'halka' ? HK.secili().ad : t === 'kisisel' ? 'Kişisel' : KONU[t] ? KONU[t][0] : t === 'okunuyor' ? 'Okunuyor' : t === 'sirada' ? 'Sırada' : 'Tümü';
+  const hAd = h => h === 'tumu' ? 'Tümü' : ((HK && HK.liste().find(x => x.id === h)) || {ad: h}).ad;
+  const tAd = t => KONU[t] ? KONU[t][0] : t === 'okunuyor' ? 'Okunuyor' : t === 'sirada' ? 'Sırada' : 'Tümü';
+  const suzAd = () => [suzH !== 'tumu' ? hAd(suzH) : '', suz !== 'tumu' ? tAd(suz) : ''].filter(Boolean).join(' · ');
   const flEl = document.getElementById('hzFl'), srtW = document.getElementById('hzSrtW'), srt = document.getElementById('hzSrt'), tip = document.getElementById('hzTip'), TK = new Map();
   if (KIT.length > 1 && flEl){
     flEl.innerHTML = '<div class="fp" id="hzFp"></div>'
       + (KIT.length >= 8 ? '<label class="ara"><input id="hzAra" placeholder="Kitap ya da yazar ara" aria-label="Hizânede kitap ara" autocomplete="off"><span aria-hidden="true">⌕</span></label>' : '');
     fpCiz();
     flEl.hidden = false;
-    flEl.addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b){ suz = b.dataset.s; suzgec(); } });
-    const ai = document.getElementById('hzAra'); if (ai) ai.addEventListener('input', () => { ara = ai.value.trim().toLocaleLowerCase('tr'); if (ara) suz = 'tumu'; suzgec(); });
+    flEl.addEventListener('click', e => {
+      const ac = e.target.closest('.hzdd-b'); if (ac){ const m = ac.nextElementSibling, acik = !m.hidden; flEl.querySelectorAll('.hzdd-m').forEach(x => x.hidden = true); m.hidden = acik; ac.setAttribute('aria-expanded', !acik); return; }
+      const hb = e.target.closest('[data-h]'); if (hb){ suzH = hb.dataset.h; fpCiz(); suzgec(); return; }
+      const b = e.target.closest('button[data-s]'); if (b){ suz = b.dataset.s; fpCiz(); suzgec(); } });
+    document.addEventListener('click', e => { if (!e.target.closest('.hzdd')) flEl.querySelectorAll('.hzdd-m').forEach(x => x.hidden = true); });
+    const ai = document.getElementById('hzAra'); if (ai) ai.addEventListener('input', () => { ara = ai.value.trim().toLocaleLowerCase('tr'); if (ara){ suz = 'tumu'; suzH = 'tumu'; fpCiz(); } suzgec(); });
     srt.innerHTML = SIRA.filter(t => say(k => k.konu === t)).map(t => `<div class="hzgrp"><div class="tk">${SIRALI.filter(k => k.konu === t).map(k => `<button class="hztc${k.durum === 'okunuyor' ? ' o' : k.durum === 'sirada' ? ' s' : ''}" data-k="${es(k.b.key)}" style="--p:${(k.oran * 100).toFixed(0)}%" aria-label="${es(k.b.title)}"></button>`).join('')}</div><b data-s="${t}">${KONU[t][1]}</b></div>`).join('');
     srt.querySelectorAll('.hztc').forEach(t => TK.set(t.dataset.k, t));
     srtW.hidden = false;
     srt.addEventListener('pointerover', e => { const t = e.target.closest('.hztc'); if (!t) return; const k = KIT.find(x => x.b.key === t.dataset.k), r = t.getBoundingClientRect(), pr = srtW.getBoundingClientRect();
       tip.textContent = k.b.title + (k.durum === 'okunuyor' ? ' · %' + Math.round(k.oran * 100) : k.durum === 'sirada' ? ' · sırada' : ''); tip.style.left = (r.left + r.width / 2 - pr.left) + 'px'; tip.style.top = (r.top - pr.top - 8) + 'px'; tip.style.opacity = 1; });
     srt.addEventListener('pointerout', () => tip.style.opacity = 0);
-    srt.addEventListener('click', e => { const gb = e.target.closest('b[data-s]'); if (gb){ suz = gb.dataset.s; suzgec(); return; }
+    srt.addEventListener('click', e => { const gb = e.target.closest('b[data-s]'); if (gb){ suz = gb.dataset.s; fpCiz(); suzgec(); return; }
       const t = e.target.closest('.hztc'); if (!t) return; const k = KIT.find(x => x.b.key === t.dataset.k);
-      if (!uyar(k)){ suz = 'tumu'; ara = ''; const ai = document.getElementById('hzAra'); if (ai) ai.value = ''; suzgec(); }
+      if (!uyar(k)){ suz = 'tumu'; suzH = 'tumu'; ara = ''; const ai = document.getElementById('hzAra'); if (ai) ai.value = ''; fpCiz(); suzgec(); }
       if (mod !== 'akis') modSec('akis'); getir(k); });
   }
   function fpCiz(){
     const fp = document.getElementById('hzFp'); if (!fp) return;
-    const kon = SIRA.filter(t => say(k => k.konu === t)), P = HK && HK.secili();
-    const bas = HK ? [...(P.tur === 'halka' ? [['halka', `<span class="hkd" style="--vz:${P.vz}"></span>${es(P.ad)}`, say(k => HK.rafta(P.id, k.b.key))]] : []),
-        ['kisisel', 'Kişisel', say(k => HK.rafta('kisisel', k.b.key))], ['tumu', 'Tümü', say(() => true)]]
-      : [['okunuyor', 'Okunuyor', say(x => x.durum === 'okunuyor')], ['sirada', 'Sırada', say(x => x.durum === 'sirada')], ['tumu', 'Tümü', KIT.length]].filter(([k, , n]) => k === 'tumu' || n);
-    fp.innerHTML = bas.map(([k, t, n]) => `<button data-s="${k}">${t} <i>${n}</i></button>`).join('')
-      + (kon.length > 1 ? '<span class="sep"></span>' + kon.map(t => `<button data-s="${t}">${KONU[t][0]} <i>${say(k => k.konu === t)}</i></button>`).join('') : '');
-    fp.querySelectorAll('button[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === suz));
+    fp.classList.add('dd');
+    const ok = '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+    const dd = (id, etiket, deger, nokta, secenek) => `<div class="hzdd" data-dd="${id}"><button class="hzdd-b${deger !== 'Tümü' ? ' on' : ''}" aria-haspopup="menu" aria-expanded="false">${nokta || ''}<span>${etiket}</span><b>${es(deger)}</b><svg class="ac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="hzdd-m" role="menu" hidden>${secenek}</div></div>`;
+    let h = '';
+    if (HK){
+      const L = [{id: 'tumu', ad: 'Tümü'}, ...HK.liste().filter(x => x.tur === 'kisisel'), ...HK.liste().filter(x => x.tur === 'halka')];
+      const H = HK.liste().find(x => x.id === suzH);
+      h += dd('h', 'Halka', hAd(suzH), H ? `<i class="hkd" style="--vz:${H.vz}"></i>` : '', L.map(x => `<button role="menuitemradio" data-h="${es(x.id)}" aria-checked="${x.id === suzH}">${x.vz ? `<i class="hkd" style="--vz:${x.vz}"></i>` : '<i class="hkd bos"></i>'}<span>${es(x.ad)}</span><i>${say(k => hUy(k, x.id) && tUy(k))}</i>${ok}</button>`).join(''));
+    }
+    const kon = SIRA.filter(t => say(k => k.konu === t));
+    const T = [['tumu', 'Tümü'], ...(HK ? [] : [['okunuyor', 'Okunuyor'], ['sirada', 'Sırada']].filter(([t]) => say(k => k.durum === t))), ...kon.map(t => [t, KONU[t][0]])];
+    h += dd('t', 'Tür', tAd(suz), '', T.map(([t, ad]) => `<button role="menuitemradio" data-s="${t}" aria-checked="${t === suz}"><span>${ad}</span><i>${say(k => hUy(k) && tUy(k, t))}</i>${ok}</button>`).join(''));
+    fp.innerHTML = h;
   }
-  if (HK) addEventListener('halka', () => { suz = hkVars(); fpCiz(); suzgec(); if (mod === 'katalog' && window.__hzKatalog) window.__hzKatalog(); });
+  if (HK) addEventListener('halka', () => { fpCiz(); });
   function suzgec(){
-    if (flEl) flEl.querySelectorAll('button[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === suz));
     LS = SIRALI.filter(uyar);
     for (const [key, t] of TK) t.classList.toggle('sn', !LS.some(k => k.b.key === key));
     if (mod === 'liste'){ if (window.__hzListe) window.__hzListe(); return; }
@@ -5544,7 +5575,7 @@ syncDirty = SYNC.kirli || (() => {});
     else if (sr === 'kalan') sonuc.sort((a, b) => a.k.oran - b.k.oran || a.k.no - b.k.no);
     if (q) sonuc.sort((a, b) => (b.kitapEs - a.kitapEs));
     liSec = Math.min(liSec, Math.max(0, sonuc.length - 1));
-    liSay.textContent = sonuc.length + ' kitap' + (q ? ' · “' + liQ.trim() + '”' : '') + (suz !== 'tumu' ? ' · süzgeç: ' + suzAd(suz) : '');
+    liSay.textContent = sonuc.length + ' kitap' + (q ? ' · “' + liQ.trim() + '”' : '') + (suzAd() ? ' · süzgeç: ' + suzAd() : '');
     liLs.innerHTML = sonuc.length ? sonuc.map(({k, bl}, n) => `<li><button class="hzli-r${n === liSec && q ? ' sec' : ''}" data-k="${es(k.b.key)}" style="--kc:${KRENK[k.konu] || '#BBB'}">
         <span class="hl-cz" aria-hidden="true"></span>
         <span class="hl-ad"><b>${isle(k.b.title, q)}${hkNokta(k.b.key)}</b><span>${isle(k.b.author || '', q)}${k.b.tr ? ' · ' + es(k.b.tr) : ''}</span></span>
@@ -5555,7 +5586,7 @@ syncDirty = SYNC.kirli || (() => {});
   }
   window.__hzListe = liste;
   if (liEl){
-    liAra.addEventListener('input', () => { liQ = liAra.value; liSec = 0; if (liQ.trim()) suz = 'tumu', flEl && flEl.querySelectorAll('button[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === suz)); liste(); });
+    liAra.addEventListener('input', () => { liQ = liAra.value; liSec = 0; if (liQ.trim() && (suz !== 'tumu' || suzH !== 'tumu')){ suz = 'tumu'; suzH = 'tumu'; fpCiz(); } liste(); });
     liAra.addEventListener('keydown', e => {
       const rows = [...liLs.querySelectorAll('.hzli-r')];
       if (e.key === 'ArrowDown'){ e.preventDefault(); liSec = Math.min(rows.length - 1, liSec + 1); liste(); }
@@ -7563,26 +7594,25 @@ if (/^#oku/.test(location.hash)) openReader(); else openLib();
 
 
 <script>
-/* ==== Halka seçimi (deneme) — üst çubuktaki düğmeden ==== */
+/* ==== Hesap düğmesi (deneme) — halka seçimi yalnız kitabın içinde; burada halkalarım, katıl/kur/yönet, çıkış ==== */
 (() => {
   const yer = document.querySelector('#lib .nav .tools'); if (!yer || !window.HALKA) return;
   const es = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const H = window.HALKA, D = H.D(), kurabilir = ['kurucu', 'yonetici'].includes(D.rol);
-  const mini = p => `<span class="pmini" style="--vz:${p.vz}">${es(p.bas)}</span>`;
-  const OK = '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
-  const b = document.createElement('button'); b.className = 'ib pcip'; b.type = 'button'; b.setAttribute('aria-haspopup', 'menu'); yer.insertBefore(b, yer.firstChild);
+  const H = window.HALKA, D = H.D(), kurucu = D.rol === 'kurucu', kurabilir = ['kurucu', 'yonetici'].includes(D.rol);
+  const bas = String(D.kim || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toLocaleUpperCase('tr');
+  const b = document.createElement('button'); b.className = 'ib pcip'; b.type = 'button'; b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-label', 'Hesap: ' + D.kim);
+  b.innerHTML = `<span class="pmini hs">${es(bas)}</span><b>${es(D.kim)}</b>`; yer.insertBefore(b, yer.firstChild);
   const m = document.createElement('div'); m.className = 'pmenu'; m.hidden = true; m.setAttribute('role', 'menu'); document.body.appendChild(m);
-  const dugme = () => { const P = H.secili(); b.innerHTML = `${mini(P)}<b>${es(P.ad)}</b>`; b.setAttribute('aria-label', 'Halka: ' + P.ad); };
   function menu(){
-    const P = H.secili();
-    m.innerHTML = `<div class="pm-et">Halka</div><div class="pm-not">Hizâne'de “bu halkada” olanlar ve kitapta görünen çizgiler seçili halkaya göre değişir.</div>
-      ${H.liste().map(x => `<button class="hm" role="menuitemradio" aria-checked="${x.id === P.id}" data-p="${es(x.id)}">${mini(x)}<span class="hm-ad"><b>${es(x.ad)}</b><small>${x.tur === 'kisisel' ? (x.kitaplar || []).length + ' kitap · yalnız sen' : (x.kisi || 0) + ' kişi · ' + (x.kitaplar || []).length + ' kitap' + (x.yonetici ? ' · yönetici' : '')}</small></span>${OK}</button>`).join('')}
+    const hl = H.liste().filter(x => x.tur === 'halka');
+    m.innerHTML = `<div class="pm-bas"><b>${es(D.kim)}</b><small>${kurucu ? 'Kurucu' : D.rol === 'yonetici' ? 'Yönetici' : 'Üye'} · ${hl.length} halka</small></div>
+      <div class="pm-et">Halkaların</div>
+      ${hl.map(x => `<div class="hm"><span class="pmini" style="--vz:${x.vz}">${es(x.bas)}</span><span class="hm-ad"><b>${es(x.ad)}</b><small>${x.kisi || 0} kişi · ${(x.kitaplar || []).length} kitap</small></span>${x.yonetici || kurucu ? `<a class="hm-y" href="../profil/#ynt=${es(x.id)}">Yönet</a>` : ''}</div>`).join('') || '<div class="pm-not">Henüz bir halkada değilsin.</div>'}
+      <div class="pm-not">Hangi halkanın çizgilerini göreceğini kitabın içinde seçersin.</div>
       <a href="../profil/#katil"><span class="art">+</span>Halkaya katıl</a>
       ${kurabilir ? '<a href="../profil/#kur"><span class="art">+</span>Halka kur</a>' : ''}
-      <hr>${P.tur === 'halka' && (P.yonetici || D.rol === 'kurucu') ? `<a href="../profil/#ynt=${es(P.id)}">Halkayı yönet</a>` : ''}
-      ${D.rol === 'kurucu' ? '<a href="../profil/#tum">Bütün halkalar · kurucu</a>' : ''}
-      <a href="../profil/#cikis">Çıkış yap · ${es(D.kim)}</a>`;
-    m.querySelectorAll('[data-p]').forEach(x => x.onclick = () => { H.sec(x.dataset.p); m.hidden = true; });
+      <hr>${kurucu ? '<a href="../profil/#tum">Bütün halkalar · kurucu</a>' : ''}
+      <a href="../profil/#cikis">Çıkış yap</a>`;
   }
   b.onclick = ev => {
     ev.stopPropagation(); if (!m.hidden){ m.hidden = true; return; }
@@ -7591,7 +7621,6 @@ if (/^#oku/.test(location.hash)) openReader(); else openLib();
   document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) m.hidden = true; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') m.hidden = true; });
   addEventListener('scroll', () => { m.hidden = true; }, {passive: true});
-  addEventListener('halka', dugme); dugme();
 })();
 </script>
 </body>

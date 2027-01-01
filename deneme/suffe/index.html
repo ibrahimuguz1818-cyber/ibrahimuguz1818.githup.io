@@ -1560,11 +1560,26 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
 .hsy-ok{display:flex;flex-direction:column;gap:4px}.hsy-ok .hsy-mini{width:26px;height:22px;border-radius:7px;font-size:10px}
 @media (max-width:520px){ .hsy-bas,.hsy-govde{padding-left:16px;padding-right:16px} .hsy-say b{font-size:19px} }
 
-/* ==== Profil düğmesi (deneme: profil seçimi ../profil/ sayfasında) ==== */
+/* ==== Halka seçimi (deneme) — Hizâne kartlarının diliyle, ilk ekranda ==== */
+#lib .f7 .t#hlk{flex:1 1 520px}
+#lib .hlk-s{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 8px;margin:-4px -4px 0;scrollbar-width:none}
+#lib .hlk-s::-webkit-scrollbar{display:none}
+.hk{--vz:#9AA4B1;flex:0 0 196px;border:0;text-align:left;cursor:pointer;border-radius:16px;padding:13px 15px 12px;background:linear-gradient(180deg,#1C1D21 0%,#141518 100%);color:#F2EFE8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);display:flex;flex-direction:column;min-height:104px;transition:transform .18s,box-shadow .18s,opacity .18s;font-family:var(--f-ui);text-decoration:none;opacity:.72}
+.hk:hover{transform:translateY(-2px);opacity:1}
+.hk.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--vz),0 10px 26px rgba(0,0,0,.16)}
+.hk .hz-kick{font:500 9.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.hk .hz-kick .nk{width:6px;height:6px;border-radius:50%;background:var(--vz);margin-right:7px;flex:0 0 auto}
+.hk .ad{font:400 21px/1 var(--f-disp);text-transform:uppercase;letter-spacing:.01em;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hk .st{display:flex;gap:12px;margin-top:auto;padding-top:9px;font:400 11px var(--f-mono);opacity:.72;white-space:nowrap}
+.hk.ekle{background:none;color:#111;box-shadow:inset 0 0 0 1.5px #CFCFCF;flex-basis:118px;opacity:1;justify-content:space-between}
+.hk.ekle:hover{box-shadow:inset 0 0 0 1.5px #111}
+.hk.ekle .art{font:300 26px/1 var(--f-ui)}
+.hk.ekle .ad{font-size:17px;margin-top:0}
+/* ==== Profil düğmesi ==== */
 #lib .tools .pcip{width:auto;padding:0 14px 0 4px;gap:9px;display:inline-flex;align-items:center;border-radius:999px;font:600 13.5px var(--f-ui);white-space:nowrap;max-width:240px}
 #lib .tools .pcip b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
-.pmini{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 12.5px var(--f-ui);letter-spacing:-.03em;background:var(--pc,#111);color:var(--pb,#fff)}
-.pmini.kisi{background:#EDEDED;color:#111;font:400 20px "Mr Dafoe",cursive;letter-spacing:0}
+.pmini{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 12px var(--f-ui);letter-spacing:-.03em;background:#1A1B1F;color:#F2EFE8;position:relative}
+.pmini::after{content:"";position:absolute;right:1px;bottom:1px;width:8px;height:8px;border-radius:50%;background:var(--vz,#9AA4B1);box-shadow:0 0 0 2px #fff}
 .pmenu{position:fixed;z-index:300;width:280px;background:#fff;border:1px solid #E4E4E4;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.14);padding:8px;font-family:var(--f-ui);color:#111}
 .pmenu[hidden]{display:none}
 .pmenu .pm-bas{padding:10px 12px 12px;border-bottom:1px solid #EFEFEF;margin-bottom:6px}
@@ -1572,8 +1587,7 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
 .pmenu .pm-bas small{color:#6E6E6E;font-size:12.5px}
 .pmenu a,.pmenu button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;padding:9px 12px;border-radius:12px;font:500 14px var(--f-ui);color:#111;text-decoration:none;text-align:left;cursor:pointer}
 .pmenu a:hover,.pmenu button:hover{background:#F4F4F4}
-.pmenu .pmini{width:26px;height:26px;font-size:10.5px}
-.pmenu .pmini.kisi{font-size:16px}
+.pmenu .pmini{width:26px;height:26px;font-size:10px}
 .pmenu hr{border:0;border-top:1px solid #EFEFEF;margin:6px 0}
 @media (max-width:720px){#lib .tools .pcip b{display:none}#lib .tools .pcip{padding:0 4px}}
 </style>
@@ -1614,7 +1628,7 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
         <p class="h9-alt" id="h9Alt" aria-label="Oku, bağla, şerh et."><span aria-hidden="true">Oku,</span><span class="h9-bagla-y" aria-hidden="true">bağla</span><svg class="h9-bagla" id="h9Bagla" aria-hidden="true"></svg><span aria-hidden="true">, şerh et.</span></p>
       </div>
       <div class="f7">
-        <div class="t"><small>Darülfünun okuma halkası</small><p class="lead">Kitaplar, içlerindeki insanlar, yerler ve olaylarla aynı rafta; birlikte okumak için.</p>
+        <div class="t" id="hlk"><small id="hlkNot">Halka · kitapta seçili halkanın altı çizili yerleri görünür</small><div class="hlk-s" id="hlkS" aria-label="Halka seçimi"></div>
           <div class="facts"><span id="faces" hidden></span><b id="facesN"></b> ad, hizânedeki sayfalarda</div></div>
         <span class="rule" aria-hidden="true"></span>
         <div class="cta"><button class="pill fill" id="heroRead">Okumaya devam et</button><button class="pill" id="heroShelf">Hizâne</button><button class="pill" id="heroFih">Mu'cem</button></div>
@@ -7409,35 +7423,51 @@ if (/^#oku/.test(location.hash)) openReader(); else openLib();
 };
 </script>
 
+
 <script>
-/* ==== Profil düğmesi (deneme) — seçim ../profil/ sayfasında yapılır, burada yalnız gösterilir ve değiştirilir ==== */
+/* ==== Halka seçimi ve profil düğmesi (deneme) ====
+   Giriş ve halka yönetimi ../profil/ sayfasında; seçili halka yalnız altı çizili yerleri/notları belirler, site herkes için aynıdır. */
 (() => {
-  const yer = document.querySelector('#lib .nav .tools'); if (!yer) return;
+  const yer = document.querySelector('#lib .nav .tools'), serit = document.getElementById('hlkS'); if (!yer || !serit) return;
   const oku = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const es = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const P = oku('suffe.profil'), L = oku('suffe.profiller') || [];
-  const mini = p => p.tur === 'kisisel' ? `<span class="pmini kisi">${es(p.bas)}</span>` : `<span class="pmini" style="--pc:${p.c};--pb:${p.b}">${es(p.bas)}</span>`;
-  const b = document.createElement('button'); b.className = 'ib pcip'; b.type = 'button';
-  if (P){ b.innerHTML = `${mini(P)}<b>${es(P.tur === 'kisisel' ? 'Kişisel' : P.ad)}</b>`; b.setAttribute('aria-label', 'Profil: ' + (P.tur === 'kisisel' ? 'Kişisel' : P.ad)); }
-  else { b.innerHTML = '<span class="pmini kisi">?</span><b>Profil seç</b>'; }
-  yer.insertBefore(b, yer.firstChild);
+  // giriş denemesinden gelen liste; yoksa örnek (kurucu)
+  const ORNEK = {kim: 'İbrahim U.', rol: 'kurucu', liste: [
+    {id: 'kisisel', tur: 'kisisel', ad: 'Kişisel', bas: 'K', vz: '#9AA4B1', kitap: 2, vurgu: 46},
+    {id: 'g1', tur: 'halka', ad: 'Darülfünun Halkası', bas: 'DH', vz: '#5BA88A', kisi: 9, kitap: 4, vurgu: 318, yonetici: true}]};
+  const D = oku('suffe.profiller') && oku('suffe.profiller').liste ? oku('suffe.profiller') : ORNEK;
+  let P = oku('suffe.profil'); if (!P || !D.liste.some(x => x.id === P.id)) P = D.liste.find(x => x.tur === 'halka') || D.liste[0];
+  const kurabilir = ['kurucu', 'yonetici'].includes(D.rol);
+  const mini = p => `<span class="pmini" style="--vz:${p.vz}">${es(p.bas)}</span>`;
+  const b = document.createElement('button'); b.className = 'ib pcip'; b.type = 'button'; yer.insertBefore(b, yer.firstChild);
   const m = document.createElement('div'); m.className = 'pmenu'; m.hidden = true; document.body.appendChild(m);
-  const kapat = () => { m.hidden = true; };
+  function ciz(){
+    b.innerHTML = `${mini(P)}<b>${es(P.ad)}</b>`; b.setAttribute('aria-label', 'Halka: ' + P.ad);
+    let n = 0;
+    serit.innerHTML = D.liste.map(p => {
+      const kick = p.tur === 'kisisel' ? 'Yalnız sen' : `Halka · ${String(++n).padStart(2, '0')}${p.yonetici ? ' · yönetici' : p.denet ? ' · bakış' : ''}`;
+      const st = p.tur === 'kisisel' ? `${p.kitap} kitap · ${p.vurgu} çizili` : `${p.kisi} kişi · ${p.vurgu} çizili`;
+      return `<button class="hk ${p.id === P.id ? 'on' : ''}" data-p="${es(p.id)}" style="--vz:${p.vz}" aria-pressed="${p.id === P.id}"><span class="hz-kick"><i class="nk"></i>${kick}</span><span class="ad">${es((p.tur === 'kisisel' ? 'Kişisel' : p.ad).toLocaleUpperCase('tr'))}</span><span class="st">${st}</span></button>`;
+    }).join('') + `<a class="hk ekle" href="../profil/#katil"><span class="art">+</span><span class="ad">HALKAYA KATIL</span></a>` + (kurabilir ? `<a class="hk ekle" href="../profil/#kur"><span class="art">+</span><span class="ad">HALKA KUR</span></a>` : '');
+    serit.querySelectorAll('[data-p]').forEach(x => x.onclick = () => sec(x.dataset.p));
+  }
+  function sec(id){ P = D.liste.find(x => x.id === id) || P; yaz('suffe.profil', P); m.hidden = true; ciz();
+    const t = document.getElementById('hlkNot'); if (t){ t.textContent = P.tur === 'kisisel' ? 'Kişisel · altı çizili yerlerin yalnız sende' : `${P.ad} · kitapta bu halkanın altı çizili yerleri görünür`; } }
   b.onclick = ev => {
-    ev.stopPropagation();
-    if (!P){ location.href = '../profil/#secim'; return; }
-    if (!m.hidden) return kapat();
-    m.innerHTML = `<div class="pm-bas"><b>${es(P.kim || '')}</b><small>${P.tur === 'kisisel' ? 'Kişisel raf · yalnız sen' : es(P.ad) + (P.denet ? ' · kurucu bakışı' : P.yonetici ? ' · yönetici' : ' · üye')}</small></div>
-      ${L.filter(x => x.id !== P.id).map(x => `<button data-p="${es(x.id)}">${mini(x)}${es(x.tur === 'kisisel' ? 'Kişisel' : x.ad)}</button>`).join('')}
-      <a href="../profil/#secim"><span class="pmini" style="--pc:#F4F4F4;--pb:#111">⋯</span>Bütün profiller</a>
-      ${P.tur !== 'kisisel' && (P.yonetici || P.denet) ? `<hr><a href="../profil/#ynt=${es(P.id)}"><span class="pmini" style="--pc:#F4F4F4;--pb:#111">⚙</span>Halkayı yönet</a>` : ''}`;
+    ev.stopPropagation(); if (!m.hidden){ m.hidden = true; return; }
+    m.innerHTML = `<div class="pm-bas"><b>${es(D.kim)}</b><small>${es(P.ad)}${P.yonetici ? ' · yönetici' : P.tur === 'kisisel' ? ' · yalnız sen' : ' · üye'}</small></div>
+      ${D.liste.filter(x => x.id !== P.id).map(x => `<button data-p="${es(x.id)}">${mini(x)}${es(x.ad)}</button>`).join('')}
+      <hr>${P.yonetici || (D.rol === 'kurucu' && P.tur === 'halka') ? `<a href="../profil/#ynt=${es(P.id)}">Halkayı yönet</a>` : ''}
+      ${D.rol === 'kurucu' ? '<a href="../profil/#tum">Bütün halkalar · kurucu</a>' : ''}
+      <a href="../profil/#katil">Halkaya katıl</a><a href="../profil/#cikis">Çıkış yap</a>`;
     const r = b.getBoundingClientRect(); m.style.top = (r.bottom + 8) + 'px'; m.style.right = Math.max(10, innerWidth - r.right) + 'px';
-    m.hidden = false;
-    m.querySelectorAll('[data-p]').forEach(x => x.onclick = () => { const y = L.find(z => z.id === x.dataset.p); try { localStorage.setItem('suffe.profil', JSON.stringify(y)); } catch {} location.reload(); });
+    m.hidden = false; m.querySelectorAll('[data-p]').forEach(x => x.onclick = () => sec(x.dataset.p));
   };
-  document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) kapat(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') kapat(); });
-  addEventListener('scroll', kapat, {passive: true});
+  document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) m.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') m.hidden = true; });
+  addEventListener('scroll', () => { m.hidden = true; }, {passive: true});
+  yaz('suffe.profil', P); ciz();
 })();
 </script>
 </body>

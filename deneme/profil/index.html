@@ -7,11 +7,11 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Mr+Dafoe&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Mr+Dafoe&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
 :root{
   --ink:#111;--ink2:#2A2A2A;--muted:#6E6E6E;--faint:#9A9A9A;--line:#E4E4E4;--wall:#F4F4F4;--bg:#fff;
-  --f-ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--f-serif:"Source Serif 4",Georgia,serif;
+  --f-disp:Anton,Oswald,"Arial Narrow",Impact,sans-serif;--f-ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--f-serif:"Source Serif 4",Georgia,serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--f-ui);-webkit-font-smoothing:antialiased}
@@ -224,6 +224,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .yukle{border:1.5px dashed #BDBDBD;border-radius:10px;aspect-ratio:2/3;display:grid;place-items:center;text-align:center;color:#8A8A8A;font-size:13px;padding:14px;background:#fff}
 .kit:hover .yukle{border-color:#111;color:#111}
 
+.hk{--vz:#9AA4B1;width:290px;max-width:100%;border-radius:22px;padding:22px 22px 20px;background:linear-gradient(180deg,#1C1D21 0%,#141518 100%);color:#F2EFE8;display:flex;flex-direction:column;min-height:196px;text-align:left}
+.hk .hz-kick{font:500 10.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;opacity:.75;display:flex;align-items:center}
+.hk .hz-kick .nk{width:7px;height:7px;border-radius:50%;background:var(--vz);margin-right:9px}
+.hk .ad{font:400 30px/.98 var(--f-disp);text-transform:uppercase;letter-spacing:.01em;margin-top:12px;text-wrap:balance}
+.hk .st{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:auto;padding-top:18px}
+.hk .st > span{border-top:1px solid rgba(255,255,255,.24);padding-top:8px}
+.hk .st b{display:block;font:300 26px/.95 var(--f-ui);letter-spacing:-.04em}
+.hk .st small{display:block;font:400 11px var(--f-ui);opacity:.7;margin-top:3px}
+.giris1{flex:1;display:grid;place-items:center;padding-block:20px}
+.giris1 .kutu{width:min(420px,100%)}
+.giris1 .km{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.sayfa h1{font-family:var(--f-disp)!important;font-weight:400!important;text-transform:uppercase;letter-spacing:.01em!important}
 /* ---- tasarım denemesi çubuğu ---- */
 .demo{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:6px;align-items:center;background:#111;color:#fff;border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 12px 40px rgba(0,0,0,.25);max-width:calc(100vw - 24px);overflow-x:auto}
 .demo .et{color:#8A8A8A;white-space:nowrap;margin-right:6px;font-size:10.5px}
@@ -273,7 +285,7 @@ const KONU = {
   bilim:   ['Bilim', '#40454D', '#E8E6E1', '#9FB3C8'],
   edebiyat:['Edebiyat', '#9A6E1C', '#FBF3E2', '#F3D9A0'],
   siyaset: ['Siyaset', '#5E3B2A', '#F1E4D6', '#D2A27A']};
-const RENKLER = [['#1F5C4A', '#C9A75A'], ['#7A2A1F', '#D9A066'], ['#26395F', '#AFC0E2'], ['#5E3B2A', '#D2A27A'], ['#9A6E1C', '#F3D9A0'], ['#40454D', '#9FB3C8'], ['#3B3975', '#C2B8F0'], ['#111111', '#8A8A8A']];
+const RENKLER = [['#5BA88A'], ['#C0644E'], ['#7E95C4'], ['#A88078'], ['#CFA552'], ['#9AA4B1'], ['#B08AD9'], ['#E8A33A']];
 const KITAPLAR = [
   {k: 'zm1', ad: "Zâdü'l-Meâd 1", y: 'İbn Kayyim el-Cevziyye', n: 'islam', o: .78},
   {k: 'hb', ad: "Hüccetullâhi'l-Bâliğa 1", y: 'Şah Veliyyullah ed-Dihlevî', n: 'islam', o: .41},
@@ -296,10 +308,10 @@ const KISILER = {
   yeni: {ad: 'Murat', tam: 'Murat D.', rol: 'uye', c: '#3B3975'}};
 const DOLGU = ['Kadir', 'Tunahan', 'Elif', 'Hasan', 'Büşra', 'Yusuf', 'Meryem', 'Ömer', 'Emre', 'Rabia', 'Sena', 'Bilal'];
 let HALKALAR = [
-  {id: 'g1', ad: 'Darülfünun Halkası', acik: 'Cuma akşamları, Suffe usulü', renk: 0, sahip: 'ibrahim', uyeler: ['ibrahim', 'ahmet', 'zeynep', 'Kadir', 'Tunahan', 'Elif', 'Hasan', 'Büşra', 'Yusuf'], kitaplar: ['zm1', 'hb', 'hb2', 'mb'], kod: 'SFE-4K7Q', sure: '30', son: 'bugün', okunan: ['hb2', 212]},
-  {id: 'g2', ad: 'Cuma Sohbeti', acik: 'Tarih okumaları', renk: 1, sahip: 'ahmet', uyeler: ['ahmet', 'zeynep', 'Meryem', 'Ömer', 'Emre'], kitaplar: ['iy', 'at', 'sc'], kod: 'CMA-5TRX', sure: '7', son: 'dün', okunan: ['iy', 318]},
-  {id: 'g3', ad: 'Tarih Atölyesi', acik: '', renk: 2, sahip: 'ahmet', uyeler: ['ahmet', 'Rabia', 'Sena', 'Bilal'], kitaplar: ['bs', 'ib', 'hs'], kod: 'TRH-9MWP', sure: '∞', son: '3 gün önce', okunan: ['bs', 140]},
-  {id: 'g4', ad: 'Üniversite Okuma Grubu', acik: 'Necmettin Erbakan', renk: 4, sahip: 'selim', uyeler: ['selim', 'Kadir', 'Elif', 'Hasan', 'Yusuf', 'Sena'], kitaplar: ['ad', 'dk', 'mb'], kod: 'UNI-2HZD', sure: '30', son: '1 hafta önce', okunan: ['dk', 88]}];
+  {id: 'g1', ad: 'Darülfünun Halkası', acik: 'Cuma akşamları, Suffe usulü', renk: 0, sahip: 'ibrahim', uyeler: ['ibrahim', 'ahmet', 'zeynep', 'Kadir', 'Tunahan', 'Elif', 'Hasan', 'Büşra', 'Yusuf'], kitaplar: ['zm1', 'hb', 'hb2', 'mb'], kod: 'SFE-4K7Q', sure: '30', son: 'bugün', vurgu: 318, okunan: ['hb2', 212]},
+  {id: 'g2', ad: 'Cuma Sohbeti', acik: 'Tarih okumaları', renk: 1, sahip: 'ahmet', uyeler: ['ahmet', 'zeynep', 'Meryem', 'Ömer', 'Emre'], kitaplar: ['iy', 'at', 'sc'], kod: 'CMA-5TRX', sure: '7', son: 'dün', vurgu: 124, okunan: ['iy', 318]},
+  {id: 'g3', ad: 'Tarih Atölyesi', acik: '', renk: 2, sahip: 'ahmet', uyeler: ['ahmet', 'Rabia', 'Sena', 'Bilal'], kitaplar: ['bs', 'ib', 'hs'], kod: 'TRH-9MWP', sure: '∞', son: '3 gün önce', vurgu: 57, okunan: ['bs', 140]},
+  {id: 'g4', ad: 'Üniversite Okuma Grubu', acik: 'Necmettin Erbakan', renk: 4, sahip: 'selim', uyeler: ['selim', 'Kadir', 'Elif', 'Hasan', 'Yusuf', 'Sena'], kitaplar: ['ad', 'dk', 'mb'], kod: 'UNI-2HZD', sure: '30', son: '1 hafta önce', vurgu: 203, okunan: ['dk', 88]}];
 const KISISEL_RAF = {ibrahim: ['iy', 'ad'], ahmet: ['sc'], zeynep: ['zm1'], selim: [], yeni: []};
 
 let S = {ben: 'zeynep', ekran: 'giris', girisMod: 'giris', profil: null, duzenle: false, hatirla: false, sihir: null, katil: null, ynt: null, menu: false};
@@ -320,13 +332,12 @@ const SV = {
   anahtar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg>'};
 
 function toast(t){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
-const marka = (sag = '') => `<header class="ust wrap"><a class="marka" href="#" data-git="${S.ekran === 'giris' ? 'giris' : 'secim'}"><span class="m">SF</span><span><b>DARÜLFÜNUN</b><small>SUFFE · OKUMA HALKASI</small></span></a>${sag}</header>`;
+const marka = (sag = '') => `<header class="ust wrap"><a class="marka" href="#" data-git="${S.ekran === 'giris' ? 'giris' : 'suffe'}"><span class="m">SF</span><span><b>DARÜLFÜNUN</b><small>SUFFE · OKUMA HALKASI</small></span></a>${sag}</header>`;
 
 /* ---- parçalar ---- */
-function halkaYuz(h, ek = ''){
-  const [c, b] = RENKLER[h.renk] || RENKLER[0];
-  const rol = h.sahip === S.ben ? 'YÖNETİCİ' : '';
-  return `<span class="yuz" style="--c:${c};--b:${b};--a:#fff"><span class="k">Halka</span>${rol ? `<span class="r">${rol}</span>` : ''}<span class="h">${es(bas(h.ad))}</span>${ek}</span>`;
+function halkaYuz(h){
+  const vz = (RENKLER[h.renk] || RENKLER[0])[0], rol = h.sahip === S.ben ? ' · yönetici' : '';
+  return `<span class="hk" style="--vz:${vz}"><span class="hz-kick"><i class="nk"></i>Halka${rol}</span><span class="ad">${es(String(h.ad).toLocaleUpperCase('tr'))}</span><span class="st"><span><b>${h.uyeler.length}</b><small>kişi</small></span><span><b>${h.kitaplar.length}</b><small>kitap</small></span><span><b>${h.vurgu || 0}</b><small>altı çizili</small></span></span></span>`;
 }
 function kapak(b){
   const [, c1, i2, ac] = KONU[b.n];
@@ -341,50 +352,29 @@ function mini(p){
 /* ================= 1. GİRİŞ ================= */
 function giris(){
   const kayit = S.girisMod === 'kayit';
-  return `<section class="ekran">${marka()}<div class="govde wrap"><div class="giris">
-    <div>
-      <div class="et">Okuma halkası · ${new Date().getFullYear()}</div>
-      <h1 style="margin-top:14px">Birlikte oku,<br><span class="el">bağla</span> ve şerh et.</h1>
-      <p class="alt">Her halkanın kendi rafı, kendi vurguları ve hâşiyeleri var. Halkalar birbirini görmez; kişisel rafın yalnız sana açıktır.</p>
-      <div class="ilke"><div><b>Kendi halkan</b><span>Notların yalnız halkandakilere görünür.</span></div><div><b>Kişisel raf</b><span>Kendi kitabını yükle, tek başına oku.</span></div><div><b>Davetle</b><span>Hesap açmak için bir halkanın davet kodu gerekir.</span></div></div>
-    </div>
+  return `<section class="ekran"><div class="govde wrap"><div class="giris1">
     <form class="kutu" id="gForm" novalidate>
+      <div class="km marka"><span class="m">SF</span><span><b>DARÜLFÜNUN</b><small>SUFFE</small></span></div>
       <div class="sekme"><button type="button" data-gm="giris" aria-pressed="${!kayit}">Giriş yap</button><button type="button" data-gm="kayit" aria-pressed="${kayit}">Hesap aç</button></div>
-      ${kayit ? `<label class="alan"><span>Davet kodu</span><input id="gKod" placeholder="Örn. SFE-4K7Q" autocomplete="off" value="${es(S.davetKodu || '')}" style="font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.08em"><small>Halkanın yöneticisinden al. Bağlantıyla geldiysen kendiliğinden dolar.</small></label>
-      <label class="alan"><span>Adın</span><input id="gAd" autocomplete="name" placeholder="Halkada görünecek adın"></label>` : ''}
-      <label class="alan"><span>E-posta</span><input id="gEp" type="email" autocomplete="email" placeholder="ornek@eposta.com"></label>
-      <label class="alan"><span>Şifre</span><input id="gSf" type="password" autocomplete="${kayit ? 'new-password' : 'current-password'}" placeholder="${kayit ? 'En az 6 karakter' : ''}"></label>
+      ${kayit ? `<label class="alan"><span>Davet kodu</span><input id="gKod" placeholder="SFE-4K7Q" autocomplete="off" value="${es(S.davetKodu || '')}" style="font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.08em"></label>
+      <label class="alan"><span>Adın</span><input id="gAd" autocomplete="name"></label>` : ''}
+      <label class="alan"><span>E-posta</span><input id="gEp" type="email" autocomplete="email"></label>
+      <label class="alan"><span>Şifre</span><input id="gSf" type="password" autocomplete="${kayit ? 'new-password' : 'current-password'}"></label>
       <p class="hata" id="gHata"></p>
-      <button class="pill fill" type="submit">${kayit ? 'Hesap aç ve halkaya katıl' : 'Giriş yap'}</button>
+      <button class="pill fill" type="submit">${kayit ? 'Hesap aç' : 'Giriş yap'}</button>
       ${kayit ? '' : '<button class="geri" type="button" style="align-self:center;font-size:13px">Şifremi unuttum</button>'}
-      <p class="bilgi">Tasarım denemesi: bilgileri boş bırakıp düğmeye basman yeterli.</p>
     </form></div></div></section>`;
 }
 
-/* ================= 2. PROFİL SEÇİMİ ================= */
-function secim(){
-  const hs = uyesiOldugu(), k = KISISEL_RAF[S.ben] || [];
-  const kur = ben().rol === 'kurucu';
-  const tiles = [
-    `<button class="prf kisi" data-prf="kisisel"><span class="yuz"><span class="k">Kişisel</span><span class="h">${es(ben().ad[0])}</span><span class="duz">Kişisel</span></span><span class="ad">Kişisel</span><span class="mt">Kendi rafın · ${k.length} kitap</span></button>`,
-    ...hs.map(h => `<button class="prf" data-prf="${h.id}">${halkaYuz(h, `<span class="duz">${h.sahip === S.ben ? 'Yönet' : 'Halkadan ayrıl'}</span>`)}<span class="ad">${es(h.ad)}</span><span class="mt">${h.uyeler.length} kişi · ${h.kitaplar.length} kitap</span></button>`),
-    `<button class="prf ekle" data-git="katil"><span class="yuz">${SV.arti}</span><span class="ad">Halkaya katıl</span><span class="mt">Davet koduyla</span></button>`,
-    kurabilir() ? `<button class="prf ekle" data-git="kur"><span class="yuz">${SV.arti}</span><span class="ad">Halka kur</span><span class="mt">Yöneticiler için</span></button>` : ''];
-  return `<section class="ekran">${marka(`<button class="pill" data-git="cikis">Çıkış</button>`)}<div class="govde wrap"><div class="sec">
-    <div class="et">${saat()}, ${es(ben().ad)}</div>
-    <h1>Hangi halkaya oturuyorsun?</h1>
-    <p class="alt">${hs.length ? 'Her halkanın kendi rafı ve notları var. Seçtiğin halkanın dışındakiler seni görmez.' : 'Henüz bir halkada değilsin. Kişisel rafınla başlayabilir ya da bir davet koduyla halkaya katılabilirsin.'}</p>
-    <div class="profiller ${S.duzenle ? 'duzenle' : ''}" id="prfler">${tiles.join('')}</div>
-    <label class="hatirla"><input type="checkbox" id="hatirla" ${S.hatirla ? 'checked' : ''}> Bu cihazda son seçtiğimle açılsın; her açılışta sorma</label>
-    <div class="sec-alt"><button class="pill" id="duzBtn">${S.duzenle ? 'Bitti' : 'Profilleri düzenle'}</button></div>
-    ${kur ? kurucuTablo() : ''}
-  </div></div></section>`;
+/* ================= 2. BÜTÜN HALKALAR (yalnız kurucu) ================= */
+function tum(){
+  return `<section class="ekran">${marka()}<div class="govde wrap"><div class="sayfa"><button class="geri" data-git="suffe">← Suffe</button><h1>Bütün halkalar</h1>${kurucuTablo()}</div></div></section>`;
 }
 function kurucuTablo(){
-  return `<section class="kurucu"><div class="bas"><b>Bütün halkalar</b><span class="et">${SV.kilit.replace('<svg', '<svg style="width:12px;height:12px;vertical-align:-1px;margin-right:6px"')}Kurucu görünümü · yalnız sen görürsün</span></div>
+  return `<section class="kurucu" style="margin-top:26px"><div class="bas"><b>${HALKALAR.length} halka</b><span class="et">${SV.kilit.replace('<svg', '<svg style="width:12px;height:12px;vertical-align:-1px;margin-right:6px"')}Kurucu görünümü · yalnız sen görürsün</span></div>
     <div class="tablo-w"><table class="tablo"><thead><tr><th>Halka</th><th>Yönetici</th><th>Kişi</th><th>Raf</th><th>Şu an okunan</th><th>Son etkinlik</th><th></th></tr></thead><tbody>
     ${HALKALAR.map(h => { const [c] = RENKLER[h.renk], ok = KB[h.okunan[0]];
-      return `<tr><td><span class="nokta" style="background:${c}"></span><b>${es(h.ad)}</b></td><td>${es(kisiAd(h.sahip))}</td><td class="s">${h.uyeler.length}</td><td class="s">${h.kitaplar.length} kitap</td><td>${es(ok.ad)} <span class="s">· s. ${h.okunan[1]}</span></td><td class="s">${h.son}</td><td style="text-align:right"><button class="pill" data-denetle="${h.id}">İçeri bak</button></td></tr>`; }).join('')}
+      return `<tr><td><span class="nokta" style="background:${c}"></span><b>${es(h.ad)}</b></td><td>${es(kisiAd(h.sahip))}</td><td class="s">${h.uyeler.length}</td><td class="s">${h.kitaplar.length} kitap</td><td>${es(ok.ad)} <span class="s">· s. ${h.okunan[1]}</span></td><td class="s">${h.son}</td><td style="text-align:right;white-space:nowrap"><button class="pill" data-ynt="${h.id}">Yönet</button> <button class="pill" data-denetle="${h.id}">İçeri bak</button></td></tr>`; }).join('')}
     </tbody></table></div></section>`;
 }
 
@@ -394,12 +384,12 @@ function katil(){
   const hucre = [0, 1, 2, null, 3, 4, 5, 6].map(i => i === null ? '<span class="tire"></span>' : `<input maxlength="1" data-i="${i}" value="${es(K.kod[i] || '')}" inputmode="text" autocomplete="off" aria-label="Kodun ${i + 1}. harfi">`).join('');
   const h = K.h, zaten = h && h.uyeler.includes(S.ben);
   return `<section class="ekran">${marka()}<div class="govde wrap"><div class="sayfa">
-    <button class="geri" data-git="secim">← Profiller</button>
+    <button class="geri" data-git="suffe">← Suffe</button>
     <h1>Bir halkaya katıl</h1>
     <p class="alt">Halkanın yöneticisinden aldığın davet kodunu yaz. Sana bir bağlantı gönderildiyse, onu açınca kod kendiliğinden dolar.</p>
     <div class="kod ${K.yanlis ? 'yanlis' : ''}" id="kod">${hucre}</div>
     <p class="hata" style="margin-top:10px">${K.yanlis ? 'Bu kodla bir halka bulunamadı ya da kodun süresi dolmuş. Yöneticine sor.' : ''}</p>
-    ${h ? `<div class="kart-on"><button class="prf" tabindex="-1">${halkaYuz(h)}</button><div><div class="et">Davet eden</div><h3>${es(h.ad)}</h3><p>${es(kisiAd(h.sahip))} · ${h.uyeler.length} kişi · ${h.kitaplar.length} kitap${h.acik ? '<br>' + es(h.acik) : ''}</p>
+    ${h ? `<div class="kart-on">${halkaYuz(h)}<div><div class="et">Davet eden</div><h3>${es(kisiAd(h.sahip))}</h3><p>${h.acik ? es(h.acik) : ''}</p>
       ${zaten ? '<button class="pill" data-prf="' + h.id + '">Zaten bu halkadasın · gir</button>' : `<button class="pill fill" id="katilBtn">Halkaya katıl</button>`}</div></div>` : ''}
     <div class="not" style="margin-top:34px">${SV.kilit}<span>Katılmadan önce halkanın yalnız adını, yöneticisini ve kaç kişi olduğunu görürsün. Üyelerin adları ve notlar, katıldıktan sonra açılır.</span></div>
   </div></div></section>`;
@@ -415,8 +405,8 @@ function kur(){
       <label class="alan"><span>Halkanın adı</span><input id="zAd" value="${es(Z.ad)}" placeholder="Örn. Cuma Sohbeti" maxlength="40"></label>
       <label class="alan"><span>Kısa açıklama (isteğe bağlı)</span><input id="zAcik" value="${es(Z.acik)}" placeholder="Örn. Her cuma akşamı, tarih okumaları" maxlength="70"></label>
       <div class="alan"><span>Renk</span><div class="renkler">${RENKLER.map(([c], i) => `<button type="button" data-renk="${i}" style="--c:${c}" aria-pressed="${Z.renk === i}" aria-label="Renk ${i + 1}"></button>`).join('')}</div></div>
-      <div class="ileri"><button class="pill fill" id="zIleri" ${Z.ad.trim() ? '' : 'disabled'}>Devam · rafı seç</button><button class="geri" data-git="secim">Vazgeç</button></div>
-    </div><aside class="onizle"><div class="et">Üyeler böyle görecek</div><button class="prf" tabindex="-1">${halkaYuz(onz)}<span class="ad">${es(onz.ad)}</span><span class="mt">1 kişi · ${Z.kitaplar.size} kitap</span></button></aside></div>`;
+      <div class="ileri"><button class="pill fill" id="zIleri" ${Z.ad.trim() ? '' : 'disabled'}>Devam · rafı seç</button><button class="geri" data-git="suffe">Vazgeç</button></div>
+    </div><aside class="onizle"><div class="et">Suffe'de böyle görünecek</div>${halkaYuz(onz)}</aside></div>`;
   else if (Z.adim === 2){
     const havuz = ben().rol === 'kurucu' ? KITAPLAR : KITAPLAR.filter(b => uyesiOldugu().some(h => h.kitaplar.includes(b.k)) || (KISISEL_RAF[S.ben] || []).includes(b.k));
     g = `<p class="alt" style="margin-top:26px">Halkada okunacak kitapları işaretle. Sonra yönetim ekranından ekleyip çıkarabilirsin.</p>
@@ -429,10 +419,10 @@ function kur(){
       <div class="bag"><span id="zLink">${es(link)}</span><button id="zKopya">Bağlantıyı kopyala</button></div>
       <div class="sure">Kod geçerli: ${[['7', '7 gün'], ['30', '30 gün'], ['∞', 'Süresiz']].map(([v, t]) => `<button data-sure="${v}" aria-pressed="${Z.sure === v}">${t}</button>`).join('')}</div>
       <p>Kodu yalnız halkaya almak istediklerine gönder. Kodu bilen herkes katılabilir; istediğin an yönetim ekranından yenileyip eskisini geçersiz kılabilirsin.</p></div>
-      <div class="ileri"><button class="pill fill" id="zBitti">Halkaya gir</button><button class="pill" id="zYnt">Yönetim ekranı</button></div>`;
+      <div class="ileri"><button class="pill fill" id="zBitti">Suffe'ye dön</button><button class="pill" id="zYnt">Yönetim ekranı</button></div>`;
   }
   return `<section class="ekran">${marka()}<div class="govde wrap"><div class="sayfa">
-    ${Z.adim < 3 ? '<button class="geri" data-git="secim">← Profiller</button>' : ''}
+    ${Z.adim < 3 ? '<button class="geri" data-git="suffe">← Suffe</button>' : ''}
     <h1>${Z.adim === 3 ? 'Halka hazır' : 'Yeni bir halka kur'}</h1>
     ${Z.adim === 1 ? '<p class="alt">Halkayı sen kurarsın, rafını sen seçersin, üyeleri davet kodunla alırsın. Başka halkalar bu halkayı görmez.</p>' : ''}
     <div class="adimlar">${adimlar}</div>${g}</div></div></section>`;
@@ -464,47 +454,49 @@ function ynt(){
       <div class="tehlike"><b>Halkayı kapat</b><p>Halka ve içindeki ortak notlar silinir; üyelerin kişisel rafları etkilenmez. Geri alınamaz.</p><button class="pill" id="ySil">${Y.silOnay ? 'Emin misin? Bir daha bas' : 'Halkayı kapat'}</button></div>`;
   const sekmeler = [['uyeler', 'Üyeler', h.uyeler.length], ['raf', 'Raf', h.kitaplar.length], ['davet', 'Davet', ''], ['ayar', 'Ayarlar', '']];
   return `<section class="ekran">${marka()}<div class="govde wrap"><div class="sayfa">
-    <button class="geri" data-git="${Y.don || 'secim'}">← ${Y.don === 'suffe' ? 'Suffe’ye dön' : 'Profiller'}</button>
-    <div class="ynt-bas"><button class="prf" tabindex="-1">${halkaYuz(h)}</button><div><div class="et">${kurucuBakis ? 'Kurucu olarak bakıyorsun · ' + es(kisiAd(h.sahip)) + ' yönetiyor' : 'Halka yönetimi'}</div><h1 style="margin-top:6px">${es(h.ad)}</h1></div></div>
+    <button class="geri" data-git="${Y.don || 'suffe'}">← ${Y.don === 'tum' ? 'Bütün halkalar' : 'Suffe'}</button>
+    <div class="ynt-bas"><div><div class="et">${kurucuBakis ? 'Kurucu olarak bakıyorsun · ' + es(kisiAd(h.sahip)) + ' yönetiyor' : 'Halka yönetimi'}</div><h1 style="margin-top:6px">${es(h.ad)}</h1></div></div>
     <nav class="sek2">${sekmeler.map(([k, t, n]) => `<button data-sek="${k}" aria-pressed="${sek === k}">${t}${n !== '' ? `<i>${n}</i>` : ''}</button>`).join('')}</nav>${g}</div></div></section>`;
 }
 
 /* ================= çiz ve olaylar ================= */
 function ciz(){
-  const E = {giris, secim, katil, kur, ynt}[S.ekran] || secim;
+  if (S.ekran === 'secim'){ suffeyeGit(); return; }
+  const E = {giris, tum, katil, kur, ynt}[S.ekran] || giris;
   kaydet();
   $('#app').innerHTML = E();
   demoCiz();
   baglan();
 }
 function git(e){
-  if (e === 'suffe'){ location.href = '../suffe/'; return; }
-  if (e === 'cikis'){ S = {...S, ekran: 'giris', profil: null, menu: false}; return ciz(); }
+  if (e === 'suffe' || e === 'secim'){ suffeyeGit(); return; }
+  if (e === 'cikis'){ try { localStorage.removeItem('suffe.profil'); } catch {} S = {...S, ekran: 'giris', menu: false}; history.replaceState(null, '', location.pathname); return ciz(); }
   if (e === 'katil' && !(S.katil && S.katil.h)){ S.katil = null; }
   if (e === 'kur'){ S.sihir = null; }
   S.ekran = e; S.menu = false; S.havuz = false; ciz(); scrollTo(0, 0);
 }
-function profilAc(p){
+function profilBilgi(p){
+  if (p === 'kisisel') return {id: 'kisisel', tur: 'kisisel', ad: 'Kişisel', bas: ben().ad[0], vz: '#9AA4B1', kitap: (KISISEL_RAF[S.ben] || []).length, vurgu: 46};
   const h = HALKALAR.find(x => x.id === p);
-  if (S.ekran === 'secim' && S.duzenle && p !== 'kisisel'){
-    if (h.sahip === S.ben){ S.ynt = {id: p, sek: 'uyeler', don: 'secim'}; return git('ynt'); }
-    h.uyeler = h.uyeler.filter(u => u !== S.ben); toast(`“${h.ad}” halkasından ayrıldın`); return ciz();
-  }
-  // seçilen profil kaydedilir; giriş sonrası herkes aynı Suffe'yi görür (raf ve notlar profile göre süzülür)
-  const pr = profilBilgi(p), liste = [{id: 'kisisel'}, ...uyesiOldugu()].map(x => profilBilgi(x.id));
-  if (!liste.some(x => x.id === pr.id)) liste.push(pr);
-  try { localStorage.setItem('suffe.profil', JSON.stringify(pr)); localStorage.setItem('suffe.profiller', JSON.stringify(liste)); } catch {}
+  return {id: h.id, tur: 'halka', ad: h.ad, bas: bas(h.ad), vz: RENKLER[h.renk][0], kisi: h.uyeler.length, kitap: h.kitaplar.length, vurgu: h.vurgu || 0, yonetici: h.sahip === S.ben, denet: !h.uyeler.includes(S.ben)};
+}
+// girişten sonra herkes aynı Suffe'yi görür; halka Suffe'nin ana ekranında seçilir
+function suffeyeGit(secili){
+  const liste = [profilBilgi('kisisel'), ...uyesiOldugu().map(h => profilBilgi(h.id))];
+  if (secili && !liste.some(x => x.id === secili)) liste.push(profilBilgi(secili));
+  try {
+    localStorage.setItem('suffe.profiller', JSON.stringify({kim: ben().tam, rol: ben().rol, liste}));
+    const eski = JSON.parse(localStorage.getItem('suffe.profil') || 'null');
+    const p = secili ? liste.find(x => x.id === secili) : (eski && liste.find(x => x.id === eski.id)) || liste.find(x => x.tur === 'halka') || liste[0];
+    localStorage.setItem('suffe.profil', JSON.stringify(p));
+  } catch {}
   kaydet(); location.href = '../suffe/';
 }
-function profilBilgi(p){
-  if (p === 'kisisel') return {id: 'kisisel', tur: 'kisisel', ad: 'Kişisel', bas: ben().ad[0], kim: ben().tam};
-  const h = HALKALAR.find(x => x.id === p), [c, b] = RENKLER[h.renk];
-  return {id: h.id, tur: 'halka', ad: h.ad, bas: bas(h.ad), c, b, kim: ben().tam, yonetici: h.sahip === S.ben, denet: !h.uyeler.includes(S.ben)};
-}
+const profilAc = p => suffeyeGit(p);
 function baglan(){
   $$('[data-git]').forEach(b => b.onclick = ev => { ev.preventDefault(); git(b.dataset.git); });
   $$('[data-prf]').forEach(b => b.onclick = () => profilAc(b.dataset.prf));
-  $$('[data-ynt]').forEach(b => b.onclick = () => { S.ynt = {id: b.dataset.ynt, sek: 'uyeler', don: 'secim'}; git('ynt'); });
+  $$('[data-ynt]').forEach(b => b.onclick = () => { S.ynt = {id: b.dataset.ynt, sek: 'uyeler', don: S.ekran === 'tum' ? 'tum' : 'suffe'}; git('ynt'); });
   // giriş
   $$('[data-gm]').forEach(b => b.onclick = () => { S.girisMod = b.dataset.gm; ciz(); });
   const gf = $('#gForm');
@@ -512,7 +504,7 @@ function baglan(){
     if (S.girisMod === 'kayit'){ const k = ($('#gKod').value || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); const h = HALKALAR.find(x => x.kod.replace('-', '') === k);
       if (k && !h){ $('#gHata').textContent = 'Bu davet kodu geçersiz. Hesap açmak için geçerli bir halka kodu gerekir.'; return; }
       S.ben = 'yeni'; if (h && !h.uyeler.includes('yeni')){ h.uyeler.push('yeni'); toast(`Hesabın açıldı; “${h.ad}” halkasına katıldın`); } }
-    S.ekran = 'secim'; S.duzenle = false; ciz(); };
+    suffeyeGit(); };
   // seçim
   const db = $('#duzBtn'); if (db) db.onclick = () => { S.duzenle = !S.duzenle; ciz(); };
   const ha = $('#hatirla'); if (ha) ha.onchange = () => { S.hatirla = ha.checked; toast(ha.checked ? 'Bir dahaki açılışta doğrudan son halkan açılır' : 'Her açılışta profil sorulacak'); };
@@ -534,7 +526,7 @@ function baglan(){
   const kb = $('#katilBtn'); if (kb) kb.onclick = () => { const h = S.katil.h; h.uyeler.push(S.ben); toast(`“${h.ad}” halkasına katıldın`); profilAc(h.id); };
   // kur
   const Z = S.sihir;
-  const zAd = $('#zAd'); if (zAd){ zAd.oninput = () => { Z.ad = zAd.value; $('#zIleri').disabled = !Z.ad.trim(); const o = $('.onizle .ad'); o.textContent = Z.ad || 'Yeni halka'; $('.onizle .yuz .h').textContent = bas(Z.ad || 'Yeni halka'); }; setTimeout(() => zAd.focus(), 30); }
+  const zAd = $('#zAd'); if (zAd){ zAd.oninput = () => { Z.ad = zAd.value; $('#zIleri').disabled = !Z.ad.trim(); $('.onizle .ad').textContent = (Z.ad || 'Yeni halka').toLocaleUpperCase('tr'); }; setTimeout(() => zAd.focus(), 30); }
   const zAc = $('#zAcik'); if (zAc) zAc.oninput = () => Z.acik = zAc.value;
   $$('[data-renk]').forEach(b => b.onclick = () => { Z.renk = +b.dataset.renk; ciz(); });
   const zi = $('#zIleri'); if (zi) zi.onclick = () => { Z.adim = 2; ciz(); scrollTo(0, 0); };
@@ -549,7 +541,7 @@ function baglan(){
   const kop = async (t) => { try { await navigator.clipboard.writeText(t); toast('Bağlantı kopyalandı'); } catch { toast('Kopyalanamadı; bağlantıyı seçip kopyala'); } };
   const zc = $('#zKopya'); if (zc) zc.onclick = () => kop($('#zLink').textContent);
   const zb = $('#zBitti'); if (zb) zb.onclick = () => profilAc(Z.id);
-  const zy = $('#zYnt'); if (zy) zy.onclick = () => { S.ynt = {id: Z.id, sek: 'uyeler', don: 'secim'}; git('ynt'); };
+  const zy = $('#zYnt'); if (zy) zy.onclick = () => { S.ynt = {id: Z.id, sek: 'uyeler', don: 'suffe'}; git('ynt'); };
   // yönetim
   const Y = S.ynt, yh = Y && HALKALAR.find(x => x.id === Y.id);
   $$('[data-sek]').forEach(b => b.onclick = () => { Y.sek = b.dataset.sek; Y.silOnay = false; ciz(); });
@@ -561,24 +553,28 @@ function baglan(){
   const yc = $('#yKapat'); if (yc) yc.onclick = () => toast('Davetler kapatıldı; kod artık kabul edilmiyor');
   $$('[data-yrenk]').forEach(b => b.onclick = () => { yh.renk = +b.dataset.yrenk; ciz(); });
   const ys = $('#yKaydet'); if (ys) ys.onclick = () => { yh.ad = $('#yAd').value.trim() || yh.ad; yh.acik = $('#yAcik').value.trim(); toast('Kaydedildi'); ciz(); };
-  const yd = $('#ySil'); if (yd) yd.onclick = () => { if (!Y.silOnay){ Y.silOnay = true; return ciz(); } HALKALAR = HALKALAR.filter(x => x !== yh); try { const p = JSON.parse(localStorage.getItem('suffe.profil')); if (p && p.id === yh.id) localStorage.removeItem('suffe.profil'); } catch {} toast('Halka kapatıldı'); if (S.profil === yh.id) S.profil = null; git('secim'); };
+  const yd = $('#ySil'); if (yd) yd.onclick = () => { if (!Y.silOnay){ Y.silOnay = true; return ciz(); } HALKALAR = HALKALAR.filter(x => x !== yh); try { const p = JSON.parse(localStorage.getItem('suffe.profil')); if (p && p.id === yh.id) localStorage.removeItem('suffe.profil'); } catch {} toast('Halka kapatıldı'); git('suffe'); };
 }
 
 /* ---- tasarım denemesi çubuğu ---- */
 function demoCiz(){
   const roller = [['ibrahim', 'Kurucu'], ['ahmet', 'Yönetici'], ['zeynep', 'Üye'], ['yeni', 'Yeni kişi']];
-  const ekr = [['giris', 'Giriş'], ['secim', 'Profiller']];
+  const ekr = [['giris', 'Giriş']];
   $('#demo').innerHTML = `<span class="et">Deneme · rol</span>${roller.map(([k, t]) => `<button data-rol="${k}" aria-pressed="${S.ben === k}">${t}</button>`).join('')}<span class="ip">kod: CMA-5TRX</span><button id="dSifir" title="Örnek verileri ilk hâline döndür">Sıfırla</button>${ekr.map(([k, t]) => `<button data-dek="${k}" aria-pressed="${S.ekran === k}">${t}</button>`).join('')}`;
-  $$('[data-rol]').forEach(b => b.onclick = () => { S.ben = b.dataset.rol; S.profil = null; S.duzenle = false; S.ekran = S.ekran === 'giris' ? 'giris' : 'secim'; ciz(); });
+  $$('[data-rol]').forEach(b => b.onclick = () => { S.ben = b.dataset.rol; try { localStorage.removeItem('suffe.profil'); } catch {} S.ekran = 'giris'; ciz(); });
   $$('[data-dek]').forEach(b => b.onclick = () => git(b.dataset.dek));
-  $('#dSifir').onclick = () => { try { localStorage.removeItem('profilDemo'); localStorage.removeItem('suffe.profil'); localStorage.removeItem('suffe.profiller'); } catch {} location.hash = ''; location.reload(); };
+  $('#dSifir').onclick = () => { try { localStorage.removeItem('profilDemo2'); localStorage.removeItem('suffe.profil'); localStorage.removeItem('suffe.profiller'); } catch {} location.hash = ''; location.reload(); };
 }
 
 // bağlantıyla gelindiyse (#katil=KOD): kayıt sekmesi açık, kod dolu
 /* deneme durumu sekmeler arası korunur (Suffe'ye gidip dönünce kaybolmasın) */
-function kaydet(){ try { localStorage.setItem('profilDemo', JSON.stringify({ben: S.ben, HALKALAR, KISISEL_RAF, hatirla: S.hatirla})); } catch {} }
-(() => { try { const d = JSON.parse(localStorage.getItem('profilDemo')); if (d){ S.ben = d.ben || S.ben; if (d.HALKALAR) HALKALAR = d.HALKALAR; if (d.KISISEL_RAF) Object.assign(KISISEL_RAF, d.KISISEL_RAF); S.hatirla = !!d.hatirla; } } catch {} })();
-const yol = () => { const h = location.hash; if (/^#secim/.test(h)) S.ekran = 'secim';
+function kaydet(){ try { localStorage.setItem('profilDemo2', JSON.stringify({ben: S.ben, HALKALAR, KISISEL_RAF, hatirla: S.hatirla})); } catch {} }
+(() => { try { const d = JSON.parse(localStorage.getItem('profilDemo2')); if (d){ S.ben = d.ben || S.ben; if (d.HALKALAR) HALKALAR = d.HALKALAR; if (d.KISISEL_RAF) Object.assign(KISISEL_RAF, d.KISISEL_RAF); S.hatirla = !!d.hatirla; } } catch {} })();
+const yol = () => { const h = location.hash;
+  if (/^#cikis/.test(h)){ try { localStorage.removeItem('suffe.profil'); } catch {} S.ekran = 'giris'; history.replaceState(null, '', location.pathname); return; }
+  if (/^#katil$/.test(h)){ S.ekran = 'katil'; S.katil = null; }
+  if (/^#kur/.test(h)){ S.ekran = 'kur'; S.sihir = null; }
+  if (/^#tum/.test(h) && ben().rol === 'kurucu') S.ekran = 'tum';
   const y = /^#ynt=([\w-]+)/.exec(h); if (y && HALKALAR.some(x => x.id === y[1])){ S.ynt = {id: y[1], sek: 'uyeler', don: 'suffe'}; S.ekran = 'ynt'; } };
 yol();
 const linkKod = () => { const m = /katil=([A-Z0-9]+)/i.exec(location.hash); if (!m) return false; const k = m[1].toUpperCase(); S.davetKodu = k.slice(0, 3) + '-' + k.slice(3);

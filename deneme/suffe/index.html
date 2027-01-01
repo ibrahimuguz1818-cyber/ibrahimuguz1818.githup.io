@@ -446,6 +446,15 @@ button.src:hover{border-color:var(--rust);color:var(--rust)}
 #cy{flex:1;min-height:320px}
 #map{flex:1;min-height:320px;position:relative;overflow:hidden;background:var(--map-sea)}
 #map svg{display:block;width:100%;height:100%}
+#map #mapL{position:absolute;inset:0;z-index:0;background:var(--map-sea)}
+#map .mapinfo{z-index:500}
+#map .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) contrast(.86)}
+#map.koyu .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.8) contrast(.9)}
+#map .leaflet-tooltip.lf-et{background:none;border:0;box-shadow:none;padding:0 2px;font:400 11.5px var(--f-ui);color:var(--ink);text-shadow:0 0 3px var(--surface),0 0 3px var(--surface),0 0 2px var(--surface)}
+#map .leaflet-tooltip.lf-et.on{font-weight:600}
+#map .leaflet-tooltip.lf-et::before{display:none}
+#map .leaflet-tooltip.lf-ip{font:500 12px var(--f-ui);border:0;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.14);padding:4px 8px}
+#map .leaflet-control-attribution{font:400 10px var(--f-ui)}
 .hint{font-size:12px;color:var(--muted);padding:8px 14px}
 .mapinfo{position:absolute;left:10px;bottom:10px;background:var(--surface);border-radius:12px;padding:8px 12px;font-size:12px;max-width:70%;box-shadow:var(--shadow)}
 .search{width:100%;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);padding:9px 14px}
@@ -2585,10 +2594,103 @@ function drawGraph(){
 }
 
 // ---------- Harita ----------
+// İnternet varsa OpenStreetMap altlıklı Leaflet haritası (Mu'cem'le aynı); yoksa gömülü sade dünya haritası (D3).
+window.__leaflet = window.__leaflet || (() => window.__LFY || (window.__LFY = new Promise((res, rej) => {
+  if (window.L && window.L.map) return res(window.L);
+  if (!document.querySelector('link[data-lf]')){ const c = document.createElement('link'); c.rel = 'stylesheet'; c.dataset.lf = 1; c.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'; document.head.appendChild(c); }
+  const j = document.createElement('script'); j.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';
+  const bitir = ok => { clearTimeout(zt); if (ok && window.L && window.L.map) res(window.L); else { window.__LFY = null; j.remove(); rej(new Error('Leaflet yüklenemedi')); } };
+  const zt = setTimeout(() => bitir(false), 9000);
+  j.onload = () => bitir(true); j.onerror = () => bitir(false); document.head.appendChild(j);
+})));
+let mapMod = null, mapYuk = null, mapOdak = null, LM = null;
+function drawMap(refit){
+  if (mapMod === 'd3') return drawMapD3(refit);
+  if (mapMod === 'lf') return drawMapLF(refit);
+  if (navigator.onLine === false){ mapMod = 'd3'; return drawMapD3(refit); }
+  if (!mapYuk){
+    const i = $('#mapInfo'); i.hidden = false; i.textContent = 'Harita yükleniyor…';
+    mapYuk = window.__leaflet().then(() => { mapMod = 'lf'; }, () => { mapMod = 'd3'; }).then(() => {
+      $('#mapInfo').hidden = true; const od = mapOdak; mapOdak = null;
+      if (tab === 'harita'){ if (od) focusPlace(od); else drawMap(true); } });
+  }
+}
+function focusPlace(id){
+  if (mapMod === 'd3') return focusPlaceD3(id);
+  if (mapMod !== 'lf'){ mapOdak = id; drawMap(true); return; }
+  const e = E[id]; const place = e.k ? e : E[(e.bag.find(r => E[r.o].k) || {}).o];
+  if (!place) return;
+  selected = place.id; mMode = 'tum'; syncSeg('#mMode','m',mMode);
+  drawMapLF(false, true);
+  LM.map.flyTo([place.k[0], place.k[1]], Math.max(LM.map.getZoom(), 6), {duration: .7});
+  const i = $('#mapInfo'); i.hidden = false;
+  const others = e.k ? [] : e.bag.filter(r => E[r.o].k).map(r => `${r.yon === 1 ? r.l : '← ' + r.l}: ${E[r.o].ad}`);
+  i.innerHTML = `<b>${esc(e.ad)}</b>${others.length ? '<br>' + others.slice(0, 4).map(esc).join('<br>') : ''}`;
+  selected = id;
+}
+const GORUS = {avrupa: [[35.5, -9.5], [59, 37.5]], dunya: [[-50, -130], [68, 150]]};
+function drawMapLF(refit, odakta){
+  const Lf = window.L, host = $('#map');
+  if (!LM){
+    const kap = document.createElement('div'); kap.id = 'mapL'; host.insertBefore(kap, host.firstChild);
+    const map = Lf.map(kap, {preferCanvas: true, worldCopyJump: true, minZoom: 1, maxZoom: 16, zoomSnap: .5});
+    Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları'}).addTo(map);
+    map.attributionControl.setPrefix(false);
+    LM = {map, kat: Lf.layerGroup().addTo(map), et: []};
+    map.on('zoomend moveend resize', etiketDuzen);
+    map.fitBounds(GORUS[mView]);
+  }
+  const {map, kat} = LM;
+  map.invalidateSize();
+  host.classList.toggle('koyu', (() => { const m = /^#?([0-9a-f]{6})$/i.exec(css('--surface').trim()); if (!m) return false; const n = parseInt(m[1], 16); return ((n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114) < 128; })());
+  const on = onPages(), direct = new Set(), linked = new Map();
+  D.varliklar.forEach(e => { if (e.k && on.has(e.id)) direct.add(e.id); });
+  on.forEach(id => E[id].bag.forEach(r => { const o = E[r.o]; if (o.k && !direct.has(o.id)) { if (!linked.has(o.id)) linked.set(o.id, []); linked.get(o.id).push(`${E[id].ad}: ${r.l}`); } }));
+  const pts = [];
+  D.varliklar.filter(e => e.k).forEach(e => {
+    if (direct.has(e.id)) pts.push({e, kind: 'on'});
+    else if (linked.has(e.id)) pts.push({e, kind: 'link', why: linked.get(e.id)});
+    else if (mMode === 'tum' || selected === e.id) pts.push({e, kind: selected === e.id ? 'on' : 'off'});
+  });
+  const rank = {off: 0, link: 1, on: 2}; pts.sort((a, b) => rank[a.kind] - rank[b.kind]);
+  const cY = css('--t-yer'), surf = css('--surface'), faint = css('--faint');
+  kat.clearLayers(); LM.et = [];
+  const etiket = true;
+  pts.forEach(d => {
+    const sec = selected === d.e.id;
+    const m = Lf.circleMarker([d.e.k[0], d.e.k[1]], d.kind === 'on' ? {radius: sec ? 8 : 6.5, fillColor: cY, fillOpacity: 1, color: sec ? css('--ink') : surf, weight: sec ? 3 : 1.6}
+      : d.kind === 'link' ? {radius: 6, fillColor: surf, fillOpacity: 1, color: cY, weight: 2.2}
+      : {radius: 3.6, fillColor: faint, fillOpacity: .7, stroke: false}).addTo(kat);
+    if (d.kind !== 'off' && etiket){ m.bindTooltip(esc(d.e.ad), {permanent: true, direction: 'right', offset: [6, 0], className: 'lf-et' + (d.kind === 'on' ? ' on' : '')}); LM.et.push({m, d, s: sec ? 3 : rank[d.kind]}); }
+    else m.bindTooltip(esc(d.e.ad), {direction: 'top', offset: [0, -5], className: 'lf-ip'});
+    m.on('click', () => openDetail(d.e.id));
+    m.on('mouseover', () => { const i = $('#mapInfo'); i.hidden = false; i.innerHTML = `<b>${esc(d.e.ad)}</b>${d.why ? '<br>' + d.why.slice(0, 3).map(esc).join('<br>') : ''}`; });
+    m.on('mouseout', () => $('#mapInfo').hidden = true);
+  });
+  const fx = pts.filter(d => d.kind !== 'off');
+  if (!odakta){
+    if (mMode === 'sayfa' && fx.length) map.fitBounds(Lf.latLngBounds(fx.map(d => [d.e.k[0], d.e.k[1]])), {paddingTopLeft: [40, 40], paddingBottomRight: [110, 40], maxZoom: 7});
+    else if (refit) map.fitBounds(GORUS[mView]);
+  }
+  const i = $('#mapInfo'); if (!fx.length && mMode === 'sayfa'){ i.hidden = false; i.textContent = 'Bu sayfalarda yer geçmiyor. “Tüm yerler”e geçebilirsin.'; } else if (!odakta) i.hidden = true;
+  etiketDuzen();
+}
+// adlar üst üste binmesin: önce seçili, sonra bu sayfalardakiler, sonra bağlı yerler; çakışan ad gizlenir (üstüne gelince görünür)
+function etiketDuzen(){
+  if (!LM) return;
+  const kutu = [], map = LM.map, W = map.getSize();
+  LM.et.slice().sort((a, b) => b.s - a.s).forEach(o => {
+    const t = o.m.getTooltip(), el = t && t.getElement(); if (!el) return;
+    const p = map.latLngToContainerPoint(o.m.getLatLng()), w = o.d.e.ad.length * 6.4 + 6, r = {x0: p.x + 6, x1: p.x + 10 + w, y0: p.y - 8, y1: p.y + 8};
+    const gor = p.x >= 0 && p.y >= 0 && p.x <= W.x && p.y <= W.y && !kutu.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0);
+    el.style.visibility = gor ? '' : 'hidden'; if (gor) kutu.push(r);
+  });
+}
 let mapState = null;
 document.querySelectorAll('#mMode button').forEach(b => b.onclick = () => { mMode = b.dataset.m; syncSeg('#mMode','m',mMode); drawMap(true); });
 document.querySelectorAll('#mView button').forEach(b => b.onclick = () => { mView = b.dataset.v; syncSeg('#mView','v',mView); drawMap(true); });
-function drawMap(refit){
+function drawMapD3(refit){
   const host = $('#map');
   const W = host.clientWidth || 400, H = host.clientHeight || 400;
   if (!mapState){
@@ -2643,7 +2745,7 @@ function drawMap(refit){
   } else if (refit) svg.call(zoom.transform, d3.zoomIdentity);
   const i = $('#mapInfo'); if (!fx.length && mMode === 'sayfa'){ i.hidden = false; i.textContent = 'Bu sayfalarda yer geçmiyor. “Tüm yerler”e geçebilirsin.'; } else i.hidden = true;
 }
-function focusPlace(id){
+function focusPlaceD3(id){
   const e = E[id]; const place = e.k ? e : E[(e.bag.find(r => E[r.o].k) || {}).o];
   if (!place) return;
   selected = place.id;
@@ -5489,7 +5591,7 @@ syncDirty = SYNC.kirli || (() => {});
   /* ---- harita: yerler, paketteki koordinatlarla (Leaflet + CARTO altlığı, yalnız açılınca yüklenir) ---- */
   const koord = g => { for (const o of g.os){ const k = o.x.k; if (Array.isArray(k) && k.length === 2 && isFinite(k[0]) && isFinite(k[1]) && Math.abs(k[0]) <= 90) return [+k[0], +k[1]]; } return null; };
   let LFY = null, HM = null, HK = null, HMK = new Map(), hImza = null, hSecili = null;
-  const leaflet = () => LFY || (LFY = new Promise((res, rej) => {
+  const leaflet = () => window.__leaflet ? window.__leaflet() : LFY || (LFY = new Promise((res, rej) => {
     if (window.L && window.L.map) return res(window.L);
     const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'; document.head.appendChild(c);
     const j = document.createElement('script'); j.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';

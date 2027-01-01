@@ -1613,8 +1613,17 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
 .hzfl .hzdd-m button[aria-checked="true"]{background:#F1F1F1;font-weight:600}
 .hzfl .hzdd-m button[aria-checked="true"] .ok{opacity:1}
 .hkd.bos{background:none;box-shadow:inset 0 0 0 1.5px #BDBDBD}
-.pmini.hs{background:#111;color:#fff}
+.pmini.hs{background:#111;color:#fff;position:relative}
 .pmini.hs::after{display:none}
+#lib .tools .pcip.tek{width:40px;height:40px;padding:0;justify-content:center;background:#fff}
+#lib .tools .pcip.tek .pmini{width:34px;height:34px;font-size:12.5px}
+.pmini .sy{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#9AA3B2;box-shadow:0 0 0 2.5px #fff}
+.pcip[data-st="tamam"] .sy,.sy-n[data-st="tamam"]{background:#12A150}
+.pcip[data-st="esitleniyor"] .sy,.sy-n[data-st="esitleniyor"]{background:var(--rust-2,#E8A33A);animation:bnab 1s infinite alternate}
+.pcip[data-st="cevrimdisi"] .sy,.sy-n[data-st="cevrimdisi"]{background:#E8A33A}
+.pcip[data-st="hata"] .sy,.sy-n[data-st="hata"]{background:#E04F2E}
+.sy-n{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9AA3B2;margin-right:6px;vertical-align:.05em}
+#lib .tools .bcip[hidden]{display:none!important}
 .pmenu .hm-y{width:auto!important;padding:5px 11px!important;border:1px solid #E4E4E4!important;border-radius:99px!important;font-size:12.5px!important}
 .pmenu .hm{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 12px}
 .pmenu .hm .hm-ad{display:flex;flex-direction:column;min-width:0}
@@ -1722,8 +1731,8 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
     </div>
 
     <div class="pn" data-pn="1" data-ad="Hizâne"><div class="pn-perde" aria-hidden="true"></div>
-    <div class="sechead wrap" id="raf"><div><h2>Hizâne</h2><span id="hzSub">Kitaplar çizgiden geçerken künyelerine döner · dokun, aç · sürükle, geri sar</span></div>
-      <div class="hzseg" role="group" aria-label="Hizâne görünümü"><button id="hzAkis" aria-pressed="true">Akış</button><button id="hzRaf" aria-pressed="false">Liste</button><button id="hzKat" aria-pressed="false">Katalog</button></div><button class="hzpk" id="hzPkBtn" type="button" title="Kitap ya da bölüm ara (Ctrl+K)">⌕ Ara <kbd>Ctrl K</kbd></button></div>
+    <div class="sechead wrap" id="raf"><div><h2>Hizâne</h2><span id="hzSub" hidden></span></div>
+      <div class="hzseg" role="group" aria-label="Hizâne görünümü"><button id="hzAkis" aria-pressed="true">Akış</button><button id="hzRaf" aria-pressed="false">Liste</button></div><button class="hzpk" id="hzPkBtn" type="button" title="Kitap ya da bölüm ara (Ctrl+K)">⌕ Ara <kbd>Ctrl K</kbd></button></div>
     <div class="hzfl wrap" id="hzFl" hidden></div>
     <div class="hzkt wrap" id="hzKt" hidden><label class="hzli-ara hzkt-ara"><span aria-hidden="true">⌕</span><input id="hzKtAra" placeholder="Katalogda ara: kitap, yazar, bölüm" aria-label="Katalogda ara" autocomplete="off"><kbd>/</kbd></label><div class="hzkt-g" id="hzKtG"></div></div>
     <div class="hzli wrap" id="hzLi" hidden><div class="hzli-ust"><label class="hzli-ara"><span aria-hidden="true">⌕</span><input id="hzLiAra" placeholder="Kitap, yazar ya da bölüm ara" aria-label="Listede ara" autocomplete="off"><kbd>/</kbd></label><label class="hzli-srt">Sırala <select id="hzLiSrt"><option value="konu">Konuya göre</option><option value="ad">Ada göre</option><option value="ilerleme">İlerlemeye göre</option><option value="kalan">En az işlenen</option></select></label></div><div class="hzli-say" id="hzLiSay"></div><ol class="hzli-ls" id="hzLiLs"></ol></div>
@@ -1733,13 +1742,13 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
       <div class="hz-badge" id="hzBadge" aria-hidden="true"><div class="lb" id="hzLb">İşlenen sayfa</div><div class="hz-pill"><span class="n" id="hzN">0</span><span class="p" id="hzP">%0 işlendi</span></div></div>
       <div id="hzMinis" aria-hidden="true"></div>
     </section>
-    <div class="hzsrt wrap" id="hzSrtW" hidden><div class="hzsrt-in" id="hzSrt"></div><div class="hztip" id="hzTip" aria-hidden="true"></div><div class="hzleg"><span><i class="o"></i>okunuyor · dolu kısım işlenen</span><span><i class="s"></i>sırada</span><span><i></i>rafta</span><span>şeride dokun: kitap çizgiye gelir</span></div></div>
-    <div class="hzrow wrap"><span id="shelfN"></span><span>Yeni kitap için PDF'ini sohbete gönder; hazırlanıp bu rafa eklenir.</span></div>
+    <div class="hzsrt wrap" id="hzSrtW" hidden><div class="hzsrt-in" id="hzSrt"></div><div class="hztip" id="hzTip" aria-hidden="true"></div><div class="hzleg"><span><i class="o"></i>okunuyor · dolu kısım işlenen</span><span><i class="s"></i>sırada</span><span><i></i>rafta</span></div></div>
+    <div class="hzrow wrap"><span id="shelfN"></span></div>
     <section class="shelf" id="shelf" hidden></section>
     </div>
 
     <div class="pn" data-pn="2" data-ad="Mu'cem"><div class="pn-perde" aria-hidden="true"></div>
-    <div class="sechead wrap" id="adlar"><div><h2>Mu'cem</h2><span id="adlarSub">Kitaplar arası sözlük · dokununca açılır</span></div><button class="pill" id="mcAcBtn">Mu'cemi aç</button></div>
+    <div class="sechead wrap" id="adlar"><div><h2>Mu'cem</h2><span id="adlarSub">Kitaplar arası sözlük</span></div><button class="pill" id="mcAcBtn">Mu'cemi aç</button></div>
     <section class="cats wrap" id="cats"></section>
     <section class="feature" id="feature">
       <div class="txt">
@@ -3750,10 +3759,10 @@ let nFilter = null;
     const sec = HK_.secili(), r = halkaRafta(), L = HK_.liste();
     const rafDisi = sec.tur === 'halka' && !r, digerler = L.filter(x => x.tur === 'halka' && x.id !== sec.id && HK_.rafta(x.id, BK.key));
     k.innerHTML = `<div class="hkp-et">Bu kitapta görünen çizgiler</div>
-      ${rafDisi ? `<div class="hkp-uy">Bu kitap seçili halkanın (<b>${esc(sec.ad)}</b>) rafında değil; burada çizdiklerin yalnız sende kalır.</div>` : ''}
-      ${sec.tur === 'halka' && r ? `<div class="hkp-s"><span class="cz"></span><span><b>${esc(sec.ad)}</b><small>halkanın çizgileri · ${say('halka')}</small></span></div>` : ''}
-      <div class="hkp-s"><span class="cz oz"></span><span><b>Özel çizgilerin</b><small>yalnız sen görürsün · ${say('ozel')}</small></span></div>
-      ${digerler.length ? `<label class="hkp-d"><input type="checkbox" id="hkpDiger" ${HK_.diger() ? 'checked' : ''}><span><b>Diğer halkalarım</b><small>${digerler.map(x => `<i style="--vz:${x.vz}"></i>${esc(x.ad)}`).join(' · ')} · silik gösterilir</small></span></label>` : ''}
+      ${rafDisi ? `<div class="hkp-uy">Bu kitap <b>${esc(sec.ad)}</b> rafında yok · çizgilerin yalnız sende</div>` : ''}
+      ${sec.tur === 'halka' && r ? `<div class="hkp-s"><span class="cz"></span><span><b>${esc(sec.ad)}</b><small>${say('halka')}</small></span></div>` : ''}
+      <div class="hkp-s"><span class="cz oz"></span><span><b>Özel çizgilerin</b><small>${say('ozel')}</small></span></div>
+      ${digerler.length ? `<label class="hkp-d"><input type="checkbox" id="hkpDiger" ${HK_.diger() ? 'checked' : ''}><span><b>Diğer halkalarım</b><small>${digerler.map(x => `<i style="--vz:${x.vz}"></i>${esc(x.ad)}`).join(' · ')}</small></span></label>` : ''}
       <div class="hkp-et" style="margin-top:12px">Halka</div>
       ${L.map(x => `<button class="hkp-h" data-h="${esc(x.id)}" aria-pressed="${x.id === sec.id}"><i style="--vz:${x.vz}"></i>${esc(x.ad)}<small>${x.tur === 'kisisel' ? 'yalnız sen' : HK_.rafta(x.id, BK.key) ? 'bu kitap rafında' : 'rafında değil'}</small></button>`).join('')}`;
     const r0 = b.getBoundingClientRect(); k.hidden = false; const w = k.offsetWidth;
@@ -4489,7 +4498,7 @@ function libRefresh(){
   $('#facesN').textContent = BOOKS.reduce((a, b) => a + b.ad, 0) + '+';
   if ($('#cAd')) $('#cAd').textContent = `${D.varliklar.length} ad · ${D.iliskiler.length} bağlantı`;
   if ($('#sBook')) $('#sBook').textContent = BK.title;
-  $('#adlarSub').textContent = `${BK.title} · dokunursan fihristte açılır`;
+  $('#adlarSub').textContent = `${BK.title}`;
   if ($('#sWhere')) $('#sWhere').textContent = `${ch.replace(/:.*/, '')} · s. ${last}`;
   if ($('#sPct')) $('#sPct').textContent = `%${pct} okundu`;
   const thumbP = IMG[last] ? last : BK.start;
@@ -5373,7 +5382,7 @@ syncDirty = SYNC.kirli || (() => {});
     if (ck !== curK){ if (curK && TK.get(curK)) TK.get(curK).classList.remove('cur'); curK = ck;
       const tt = ck && TK.get(ck); if (tt){ tt.classList.add('cur'); const L = tt.offsetLeft - srt.offsetLeft; if (L < srt.scrollLeft + 20 || L > srt.scrollLeft + srt.clientWidth - 20) srt.scrollTo({left: L - srt.clientWidth / 2, behavior: 'smooth'}); } }
   }
-  document.getElementById('shelfN').textContent = KIT.length + ' kitap · yenileri kendiliğinden gelir';
+  document.getElementById('shelfN').textContent = KIT.length + ' kitap';
 
   const kart = (k, i) => {
     const b = k.b, c = b.cover || {}, long = (String(c.ct || '').match(/<br>/g) || []).length >= 2;
@@ -5527,23 +5536,22 @@ syncDirty = SYNC.kirli || (() => {});
     if (m === 'raf') m = 'liste';
     const li_ = document.getElementById('hzLi'), kt_ = document.getElementById('hzKt'), lst_ = m === 'liste', kat_ = m === 'katalog';
     if (li_) li_.hidden = !lst_; if (kt_) kt_.hidden = !kat_; stage.hidden = lst_ || kat_; document.body.classList.toggle('hz-liste', lst_); document.body.classList.toggle('hz-katalog', kat_);
-    document.getElementById('hzKat').setAttribute('aria-pressed', kat_);
+    const hzKat_ = document.getElementById('hzKat'); if (hzKat_) hzKat_.setAttribute('aria-pressed', kat_);
     if (kat_){ if (flEl) flEl.hidden = true; const sw2 = document.getElementById('hzSrtW'); if (sw2) sw2.hidden = true; document.getElementById('hzAkis').setAttribute('aria-pressed', false); document.getElementById('hzRaf').setAttribute('aria-pressed', false);
-      mod = 'katalog'; try { localStorage.setItem('hz.mod', 'katalog'); } catch {} document.getElementById('hzSub').textContent = 'Konulara göre sütunlar · yazdıkça bütün sütunlar süzülür, eşleşen bölümler kitabın altında görünür'; if (window.__hzKatalog) window.__hzKatalog(); return; }
+      mod = 'katalog'; try { localStorage.setItem('hz.mod', 'katalog'); } catch {}  if (window.__hzKatalog) window.__hzKatalog(); return; }
     if (flEl && KIT.length > 1) flEl.hidden = false; if (flEl) flEl.querySelectorAll('.ara').forEach(x => x.hidden = lst_); const sw_ = document.getElementById('hzSrtW'); if (sw_ && TK.size) sw_.hidden = lst_;
     document.getElementById('hzAkis').setAttribute('aria-pressed', !lst_);
     document.getElementById('hzRaf').setAttribute('aria-pressed', lst_);
     try { localStorage.setItem('hz.mod', lst_ ? 'liste' : 'akis'); } catch {}
-    if (lst_){ mod = 'liste'; document.getElementById('hzSub').textContent = 'Bütün kitaplar tek listede · yazdıkça süzülür, bölüm adlarında da arar · Enter ilk sonucu açar'; if (window.__hzListe) window.__hzListe(); return; }
+    if (lst_){ mod = 'liste';  if (window.__hzListe) window.__hzListe(); return; }
     mod = m; stage.classList.toggle('raf', m === 'raf');
     document.getElementById('hzAkis').setAttribute('aria-pressed', m === 'akis');
     document.getElementById('hzRaf').setAttribute('aria-pressed', m === 'raf');
-    document.getElementById('hzSub').textContent = m === 'akis' ? 'Kitaplar çizgiden geçerken künyelerine döner · dokun, aç · sürükle, geri sar' : 'Her kitap, işlenen kısmı kadar metne dönmüş · kitaba dokun, aç';
     kiv = []; crossing = -1; ilk = m === 'akis'; kur();
   }
   document.getElementById('hzAkis').onclick = () => modSec('akis');
   document.getElementById('hzRaf').onclick = () => modSec('raf');
-  document.getElementById('hzKat').onclick = () => modSec('katalog');
+  if (document.getElementById('hzKat')) document.getElementById('hzKat').onclick = () => modSec('katalog');
   const hf = document.getElementById('heroFih'); if (hf) hf.onclick = () => document.getElementById('adlar').scrollIntoView({behavior: 'smooth'});
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(olc, 120); });
 
@@ -5666,7 +5674,7 @@ syncDirty = SYNC.kirli || (() => {});
   // başka kitaptan bölüme gelindiyse
   try { const hg = JSON.parse(localStorage.getItem('hz.git') || 'null');
     if (hg && window.AD && hg.k === AD.BK.key){ localStorage.removeItem('hz.git'); setTimeout(() => AD.openReader(() => { if (hg.p && typeof go === 'function') setTimeout(() => go(+hg.p), 400); }), 80); } } catch {}
-  modSec((() => { try { const m_ = localStorage.getItem('hz.mod'); return m_ === 'liste' || m_ === 'katalog' ? m_ : 'akis'; } catch { return 'akis'; } })()); requestAnimationFrame(kare);
+  modSec((() => { try { const m_ = localStorage.getItem('hz.mod'); return m_ === 'liste' ? m_ : 'akis'; } catch { return 'akis'; } })()); requestAnimationFrame(kare);
 })();
 
 
@@ -6014,7 +6022,7 @@ syncDirty = SYNC.kirli || (() => {});
     el.innerHTML = T4.map(t => { const L = G.filter(g => g.t === t).sort((a, b) => b.kit.length - a.kit.length || b.sayfa - a.sayfa);
       return `<button class="cat" data-t="${t}" style="--c:${renk(t)}"><span class="t">${TUR[t][1]}</span><span class="n">${fmt(L.length)}</span><span class="s">${L.slice(0, 2).map(g => es(g.ad)).join(', ')}…</span><span class="arrow">→</span></button>`; }).join('');
     el.querySelectorAll('.cat').forEach(b => b.onclick = () => ac({t: b.dataset.t}));
-    const sub = document.getElementById('adlarSub'); if (sub) sub.textContent = `Kitaplar arası sözlük · ${K.length} kitap · ${fmt(G.length)} ad · ${fmt(G.filter(g => g.kit.length > 1).length)} ortak ad · dokununca açılır`;
+    const sub = document.getElementById('adlarSub'); if (sub) sub.textContent = `Kitaplar arası sözlük · ${K.length} kitap · ${fmt(G.length)} ad · ${fmt(G.filter(g => g.kit.length > 1).length)} ortak ad`;
   }
   const _lr = libRefresh; libRefresh = function(){ _lr.apply(this, arguments); if (G.length) cats(); };
   // kitaplar arası dizin açılıştan sonra, sayfa çizildikten ve boşta kalınca kurulur
@@ -7594,25 +7602,32 @@ if (/^#oku/.test(location.hash)) openReader(); else openLib();
 
 
 <script>
-/* ==== Hesap düğmesi (deneme) — halka seçimi yalnız kitabın içinde; burada halkalarım, katıl/kur/yönet, çıkış ==== */
+/* ==== Hesap düğmesi (deneme) — baş harfler + eşitleme noktası tek düğmede; menü: halkaların, katıl/kur, hesap, çıkış ==== */
 (() => {
   const yer = document.querySelector('#lib .nav .tools'); if (!yer || !window.HALKA) return;
   const es = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const H = window.HALKA, D = H.D(), kurucu = D.rol === 'kurucu', kurabilir = ['kurucu', 'yonetici'].includes(D.rol);
   const bas = String(D.kim || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toLocaleUpperCase('tr');
-  const b = document.createElement('button'); b.className = 'ib pcip'; b.type = 'button'; b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-label', 'Hesap: ' + D.kim);
-  b.innerHTML = `<span class="pmini hs">${es(bas)}</span><b>${es(D.kim)}</b>`; yer.insertBefore(b, yer.firstChild);
+  const b = document.createElement('button'); b.className = 'ib pcip tek'; b.type = 'button'; b.setAttribute('aria-haspopup', 'menu');
+  b.innerHTML = `<span class="pmini hs">${es(bas)}<i class="sy"></i></span>`; yer.insertBefore(b, yer.firstChild);
   const m = document.createElement('div'); m.className = 'pmenu'; m.hidden = true; m.setAttribute('role', 'menu'); document.body.appendChild(m);
+  // kütüphanedeki eşitleme düğmesi gizlenir; durumu bu düğmenin noktasına taşınır
+  const bc = () => yer.querySelector('.bcip');
+  const ST = {tamam: 'Eşitlendi', esitleniyor: 'Eşitleniyor', cevrimdisi: 'Çevrimdışı', hata: 'Eşitlenemedi', bekliyor: 'Bağlanıyor'};
+  function durum(){ const c = bc(); const st = c ? c.dataset.st || 'bekliyor' : 'bekliyor'; b.dataset.st = st; b.setAttribute('aria-label', D.kim + ' · ' + (c && c.title || ST[st] || '')); return c ? (c.querySelector('span') || {}).textContent || ST[st] : ''; }
+  const izle = () => { const c = bc(); if (!c) return setTimeout(izle, 400); c.hidden = true; new MutationObserver(durum).observe(c, {attributes: true, childList: true, subtree: true}); durum(); };
+  izle();
   function menu(){
     const hl = H.liste().filter(x => x.tur === 'halka');
-    m.innerHTML = `<div class="pm-bas"><b>${es(D.kim)}</b><small>${kurucu ? 'Kurucu' : D.rol === 'yonetici' ? 'Yönetici' : 'Üye'} · ${hl.length} halka</small></div>
-      <div class="pm-et">Halkaların</div>
-      ${hl.map(x => `<div class="hm"><span class="pmini" style="--vz:${x.vz}">${es(x.bas)}</span><span class="hm-ad"><b>${es(x.ad)}</b><small>${x.kisi || 0} kişi · ${(x.kitaplar || []).length} kitap</small></span>${x.yonetici || kurucu ? `<a class="hm-y" href="../profil/#ynt=${es(x.id)}">Yönet</a>` : ''}</div>`).join('') || '<div class="pm-not">Henüz bir halkada değilsin.</div>'}
-      <div class="pm-not">Hangi halkanın çizgilerini göreceğini kitabın içinde seçersin.</div>
+    m.innerHTML = `<div class="pm-bas"><b>${es(D.kim)}</b><small><i class="sy-n" data-st="${b.dataset.st || ''}"></i>${es(durum())} · ${kurucu ? 'kurucu' : D.rol === 'yonetici' ? 'yönetici' : 'üye'}</small></div>
+      ${hl.length ? '<div class="pm-et">Halkaların</div>' : ''}
+      ${hl.map(x => `<div class="hm"><span class="pmini" style="--vz:${x.vz}">${es(x.bas)}</span><span class="hm-ad"><b>${es(x.ad)}</b><small>${x.kisi || 0} kişi · ${(x.kitaplar || []).length} kitap</small></span>${x.yonetici || kurucu ? `<a class="hm-y" href="../profil/#ynt=${es(x.id)}">Yönet</a>` : ''}</div>`).join('')}
       <a href="../profil/#katil"><span class="art">+</span>Halkaya katıl</a>
       ${kurabilir ? '<a href="../profil/#kur"><span class="art">+</span>Halka kur</a>' : ''}
-      <hr>${kurucu ? '<a href="../profil/#tum">Bütün halkalar · kurucu</a>' : ''}
+      <hr><button id="pmHesap">Hesap ve eşitleme</button>
+      ${kurucu ? '<a href="../profil/#tum">Bütün halkalar</a>' : ''}
       <a href="../profil/#cikis">Çıkış yap</a>`;
+    const hb = m.querySelector('#pmHesap'); if (hb) hb.onclick = () => { m.hidden = true; const c = bc(); if (c) c.click(); };
   }
   b.onclick = ev => {
     ev.stopPropagation(); if (!m.hidden){ m.hidden = true; return; }

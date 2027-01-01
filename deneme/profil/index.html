@@ -320,7 +320,7 @@ const SV = {
   anahtar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></svg>'};
 
 function toast(t){ const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
-const marka = (sag = '') => `<header class="ust wrap"><a class="marka" href="#" data-git="${S.profil ? 'kabuk' : 'giris'}"><span class="m">SF</span><span><b>DARÜLFÜNUN</b><small>SUFFE · OKUMA HALKASI</small></span></a>${sag}</header>`;
+const marka = (sag = '') => `<header class="ust wrap"><a class="marka" href="#" data-git="${S.ekran === 'giris' ? 'giris' : 'secim'}"><span class="m">SF</span><span><b>DARÜLFÜNUN</b><small>SUFFE · OKUMA HALKASI</small></span></a>${sag}</header>`;
 
 /* ---- parçalar ---- */
 function halkaYuz(h, ek = ''){
@@ -366,7 +366,7 @@ function secim(){
   const hs = uyesiOldugu(), k = KISISEL_RAF[S.ben] || [];
   const kur = ben().rol === 'kurucu';
   const tiles = [
-    `<button class="prf kisi" data-prf="kisisel"><span class="yuz"><span class="k">Kişisel</span><span class="h">${es(ben().ad[0])}</span><span class="duz">Kişisel rafı düzenle</span></span><span class="ad">Kişisel</span><span class="mt">Kendi rafın · ${k.length} kitap</span></button>`,
+    `<button class="prf kisi" data-prf="kisisel"><span class="yuz"><span class="k">Kişisel</span><span class="h">${es(ben().ad[0])}</span><span class="duz">Kişisel</span></span><span class="ad">Kişisel</span><span class="mt">Kendi rafın · ${k.length} kitap</span></button>`,
     ...hs.map(h => `<button class="prf" data-prf="${h.id}">${halkaYuz(h, `<span class="duz">${h.sahip === S.ben ? 'Yönet' : 'Halkadan ayrıl'}</span>`)}<span class="ad">${es(h.ad)}</span><span class="mt">${h.uyeler.length} kişi · ${h.kitaplar.length} kitap</span></button>`),
     `<button class="prf ekle" data-git="katil"><span class="yuz">${SV.arti}</span><span class="ad">Halkaya katıl</span><span class="mt">Davet koduyla</span></button>`,
     kurabilir() ? `<button class="prf ekle" data-git="kur"><span class="yuz">${SV.arti}</span><span class="ad">Halka kur</span><span class="mt">Yöneticiler için</span></button>` : ''];
@@ -464,50 +464,21 @@ function ynt(){
       <div class="tehlike"><b>Halkayı kapat</b><p>Halka ve içindeki ortak notlar silinir; üyelerin kişisel rafları etkilenmez. Geri alınamaz.</p><button class="pill" id="ySil">${Y.silOnay ? 'Emin misin? Bir daha bas' : 'Halkayı kapat'}</button></div>`;
   const sekmeler = [['uyeler', 'Üyeler', h.uyeler.length], ['raf', 'Raf', h.kitaplar.length], ['davet', 'Davet', ''], ['ayar', 'Ayarlar', '']];
   return `<section class="ekran">${marka()}<div class="govde wrap"><div class="sayfa">
-    <button class="geri" data-git="${Y.don || 'secim'}">← ${Y.don === 'kabuk' ? 'Halkaya dön' : 'Profiller'}</button>
+    <button class="geri" data-git="${Y.don || 'secim'}">← ${Y.don === 'suffe' ? 'Suffe’ye dön' : 'Profiller'}</button>
     <div class="ynt-bas"><button class="prf" tabindex="-1">${halkaYuz(h)}</button><div><div class="et">${kurucuBakis ? 'Kurucu olarak bakıyorsun · ' + es(kisiAd(h.sahip)) + ' yönetiyor' : 'Halka yönetimi'}</div><h1 style="margin-top:6px">${es(h.ad)}</h1></div></div>
     <nav class="sek2">${sekmeler.map(([k, t, n]) => `<button data-sek="${k}" aria-pressed="${sek === k}">${t}${n !== '' ? `<i>${n}</i>` : ''}</button>`).join('')}</nav>${g}</div></div></section>`;
 }
 
-/* ================= 6. UYGULAMA (profil seçildikten sonra) ================= */
-function kabuk(){
-  const p = S.profil, kis = p === 'kisisel', h = kis ? null : HALKALAR.find(x => x.id === p);
-  const raf = kis ? (KISISEL_RAF[S.ben] || []) : h.kitaplar;
-  const denet = h && !h.uyeler.includes(S.ben);
-  const menu = S.menu ? `<div class="menu" id="menu"><div class="bas"><b>${es(ben().tam)}</b><small>${kis ? 'Kişisel raf' : es(h.ad) + (h.sahip === S.ben ? ' · yönetici' : denet ? ' · kurucu bakışı' : ' · üye')}</small></div>
-      ${[{id: 'kisisel'}, ...uyesiOldugu()].filter(x => x.id !== p).map(x => `<button data-prf="${x.id}">${mini(x.id)}${x.id === 'kisisel' ? 'Kişisel' : es(x.ad)}</button>`).join('')}
-      <button data-git="secim"><span class="mini" style="background:var(--wall);color:#111">${SV.arti.replace('<svg', '<svg style="width:14px;height:14px"')}</span>Bütün profiller</button><hr>
-      ${h && (h.sahip === S.ben || denet) ? `<button data-ynt="${h.id}">${SV.anahtar.replace('<svg', '<svg style="width:18px;height:18px;margin:0 4px"')}Halkayı yönet</button>` : ''}
-      <button>Hesap ayarları</button><button data-git="cikis">Çıkış yap</button></div>` : '';
-  const yuzler = h ? `<div class="yuzler">${h.uyeler.slice(0, 7).map((u, i) => { const K = KISILER[u]; return `<span class="av" style="--c:${K ? K.c : RENKLER[(i + 3) % 8][0]}" title="${es(kisiAd(u))}">${es(bas(kisiAd(u)))}</span>`; }).join('')}<span>${h.uyeler.length} kişi bu halkada okuyor</span></div>` : '';
-  return `<section class="ekran kabuk"><header class="ust2 wrap"><nav class="grp"><button class="on">Suffe</button><button>Hizâne</button><button>Mu'cem</button></nav>
-      <div style="position:relative"><button class="cip" id="cip" aria-expanded="${S.menu}" style="${h ? `--c:${RENKLER[h.renk][0]};--b:${RENKLER[h.renk][1]}` : ''}">${mini(p)}<span class="ad">${kis ? 'Kişisel' : es(h.ad)}</span>${SV.asagi}</button>${menu}</div></header>
-    <div class="govde wrap">
-      ${denet ? `<div class="not" style="margin-top:18px;background:#FFF6E8">${SV.kilit}<span>Bu halkaya <b>kurucu olarak</b> bakıyorsun; üyeler seni listede görmez ve burada not bırakamazsın.</span></div>` : ''}
-      <div class="kb-bas"><div><div class="et">${kis ? 'Kişisel raf · yalnız sen görürsün' : 'Halka · ' + es(kisiAd(h.sahip)) + ' yönetiyor'}</div><h1>${kis ? 'Kendi rafın' : es(h.ad)}</h1>
-        <p>${kis ? 'Ortak havuzdan kitap ekle ya da kendi kitabını yükle. Vurguların ve notların hiçbir halkaya gitmez.' : 'Bu raftaki vurgular, notlar ve hâşiyeler yalnız bu halkanın üyelerine görünür.'}</p>${yuzler}</div>
-        <div class="aks">${kis ? '<button class="pill" id="havuzBtn">Havuzdan ekle</button><button class="pill fill">Kendi kitabını yükle</button>' : h.sahip === S.ben ? `<button class="pill" data-ynt="${h.id}">Halkayı yönet</button>` : ''}</div></div>
-      <div class="kb-raf"><div class="raf">${raf.map(k => { const b = KB[k]; return `<button class="kit">${kapak(b)}<span class="ilr"><i style="width:${Math.round(b.o * 100)}%"></i></span><span class="ka">${es(b.ad)}<small>${kis ? 'Yalnız sen' : '%' + Math.round(b.o * 100) + ' işlendi'}</small></span></button>`; }).join('')}
-        ${kis ? `<button class="kit"><span class="yukle">${SV.arti.replace('<svg', '<svg style="width:28px;height:28px;display:block;margin:0 auto 8px"')}PDF ya da paket yükle<br><small style="font-size:11px">Yalnız sende kalır</small></span></button>` : ''}</div></div>
-      ${kis ? `<div class="not">${SV.kilit}<span>Havuz, <b>üyesi olduğun halkaların kitaplarından</b> oluşur${ben().rol === 'kurucu' ? '; kurucu olarak bütün kitapları görürsün' : ''}. Kendi yüklediğin kitaplar başka kimseye açılmaz.</span></div>` : ''}
-      ${S.havuz ? havuzPanel() : ''}
-    </div></section>`;
-}
-function havuzPanel(){
-  const havuz = ben().rol === 'kurucu' ? KITAPLAR : KITAPLAR.filter(b => uyesiOldugu().some(h => h.kitaplar.includes(b.k)));
-  const raf = KISISEL_RAF[S.ben];
-  return `<section id="havuz" style="margin-top:40px;border-top:2px solid #111;padding-top:18px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><b style="font:700 20px var(--f-ui);letter-spacing:-.02em">Ortak havuz</b><span class="sayac">${havuz.length} kitap · işaretlediklerin kişisel rafına girer</span></div>
-    <div class="raf" style="margin-top:18px">${havuz.map(b => `<button class="kit" data-khav="${b.k}" aria-pressed="${raf.includes(b.k)}"><span class="tk">${SV.ok}</span>${kapak(b)}<span class="ka">${es(b.ad)}<small>${es(b.y)}</small></span></button>`).join('')}</div></section>`;
-}
-
 /* ================= çiz ve olaylar ================= */
 function ciz(){
-  const E = {giris, secim, katil, kur, ynt, kabuk}[S.ekran] || secim;
+  const E = {giris, secim, katil, kur, ynt}[S.ekran] || secim;
+  kaydet();
   $('#app').innerHTML = E();
   demoCiz();
   baglan();
 }
 function git(e){
+  if (e === 'suffe'){ location.href = '../suffe/'; return; }
   if (e === 'cikis'){ S = {...S, ekran: 'giris', profil: null, menu: false}; return ciz(); }
   if (e === 'katil' && !(S.katil && S.katil.h)){ S.katil = null; }
   if (e === 'kur'){ S.sihir = null; }
@@ -519,12 +490,21 @@ function profilAc(p){
     if (h.sahip === S.ben){ S.ynt = {id: p, sek: 'uyeler', don: 'secim'}; return git('ynt'); }
     h.uyeler = h.uyeler.filter(u => u !== S.ben); toast(`“${h.ad}” halkasından ayrıldın`); return ciz();
   }
-  S.profil = p; S.menu = false; S.havuz = false; S.ekran = 'kabuk'; ciz(); scrollTo(0, 0);
+  // seçilen profil kaydedilir; giriş sonrası herkes aynı Suffe'yi görür (raf ve notlar profile göre süzülür)
+  const pr = profilBilgi(p), liste = [{id: 'kisisel'}, ...uyesiOldugu()].map(x => profilBilgi(x.id));
+  if (!liste.some(x => x.id === pr.id)) liste.push(pr);
+  try { localStorage.setItem('suffe.profil', JSON.stringify(pr)); localStorage.setItem('suffe.profiller', JSON.stringify(liste)); } catch {}
+  kaydet(); location.href = '../suffe/';
+}
+function profilBilgi(p){
+  if (p === 'kisisel') return {id: 'kisisel', tur: 'kisisel', ad: 'Kişisel', bas: ben().ad[0], kim: ben().tam};
+  const h = HALKALAR.find(x => x.id === p), [c, b] = RENKLER[h.renk];
+  return {id: h.id, tur: 'halka', ad: h.ad, bas: bas(h.ad), c, b, kim: ben().tam, yonetici: h.sahip === S.ben, denet: !h.uyeler.includes(S.ben)};
 }
 function baglan(){
   $$('[data-git]').forEach(b => b.onclick = ev => { ev.preventDefault(); git(b.dataset.git); });
   $$('[data-prf]').forEach(b => b.onclick = () => profilAc(b.dataset.prf));
-  $$('[data-ynt]').forEach(b => b.onclick = () => { S.ynt = {id: b.dataset.ynt, sek: 'uyeler', don: S.ekran === 'kabuk' ? 'kabuk' : 'secim'}; git('ynt'); });
+  $$('[data-ynt]').forEach(b => b.onclick = () => { S.ynt = {id: b.dataset.ynt, sek: 'uyeler', don: 'secim'}; git('ynt'); });
   // giriş
   $$('[data-gm]').forEach(b => b.onclick = () => { S.girisMod = b.dataset.gm; ciz(); });
   const gf = $('#gForm');
@@ -581,28 +561,29 @@ function baglan(){
   const yc = $('#yKapat'); if (yc) yc.onclick = () => toast('Davetler kapatıldı; kod artık kabul edilmiyor');
   $$('[data-yrenk]').forEach(b => b.onclick = () => { yh.renk = +b.dataset.yrenk; ciz(); });
   const ys = $('#yKaydet'); if (ys) ys.onclick = () => { yh.ad = $('#yAd').value.trim() || yh.ad; yh.acik = $('#yAcik').value.trim(); toast('Kaydedildi'); ciz(); };
-  const yd = $('#ySil'); if (yd) yd.onclick = () => { if (!Y.silOnay){ Y.silOnay = true; return ciz(); } HALKALAR = HALKALAR.filter(x => x !== yh); toast('Halka kapatıldı'); if (S.profil === yh.id) S.profil = null; git('secim'); };
-  // kabuk
-  const cip = $('#cip'); if (cip) cip.onclick = ev => { ev.stopPropagation(); S.menu = !S.menu; ciz(); };
-  const hb = $('#havuzBtn'); if (hb) hb.onclick = () => { S.havuz = !S.havuz; ciz(); const hv = $('#havuz'); if (hv) setTimeout(() => hv.scrollIntoView({behavior: 'smooth', block: 'start'}), 30); };
-  $$('[data-khav]').forEach(b => b.onclick = () => { const k = b.dataset.khav, r = KISISEL_RAF[S.ben]; const i = r.indexOf(k); i < 0 ? r.push(k) : r.splice(i, 1); ciz(); });
+  const yd = $('#ySil'); if (yd) yd.onclick = () => { if (!Y.silOnay){ Y.silOnay = true; return ciz(); } HALKALAR = HALKALAR.filter(x => x !== yh); try { const p = JSON.parse(localStorage.getItem('suffe.profil')); if (p && p.id === yh.id) localStorage.removeItem('suffe.profil'); } catch {} toast('Halka kapatıldı'); if (S.profil === yh.id) S.profil = null; git('secim'); };
 }
-document.addEventListener('click', e => { if (S.menu && !e.target.closest('#menu') && !e.target.closest('#cip')){ S.menu = false; ciz(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.menu){ S.menu = false; ciz(); } });
 
 /* ---- tasarım denemesi çubuğu ---- */
 function demoCiz(){
   const roller = [['ibrahim', 'Kurucu'], ['ahmet', 'Yönetici'], ['zeynep', 'Üye'], ['yeni', 'Yeni kişi']];
   const ekr = [['giris', 'Giriş'], ['secim', 'Profiller']];
-  $('#demo').innerHTML = `<span class="et">Deneme · rol</span>${roller.map(([k, t]) => `<button data-rol="${k}" aria-pressed="${S.ben === k}">${t}</button>`).join('')}<span class="ip">kod: CMA-5TRX</span>${ekr.map(([k, t]) => `<button data-dek="${k}" aria-pressed="${S.ekran === k}">${t}</button>`).join('')}`;
+  $('#demo').innerHTML = `<span class="et">Deneme · rol</span>${roller.map(([k, t]) => `<button data-rol="${k}" aria-pressed="${S.ben === k}">${t}</button>`).join('')}<span class="ip">kod: CMA-5TRX</span><button id="dSifir" title="Örnek verileri ilk hâline döndür">Sıfırla</button>${ekr.map(([k, t]) => `<button data-dek="${k}" aria-pressed="${S.ekran === k}">${t}</button>`).join('')}`;
   $$('[data-rol]').forEach(b => b.onclick = () => { S.ben = b.dataset.rol; S.profil = null; S.duzenle = false; S.ekran = S.ekran === 'giris' ? 'giris' : 'secim'; ciz(); });
   $$('[data-dek]').forEach(b => b.onclick = () => git(b.dataset.dek));
+  $('#dSifir').onclick = () => { try { localStorage.removeItem('profilDemo'); localStorage.removeItem('suffe.profil'); localStorage.removeItem('suffe.profiller'); } catch {} location.hash = ''; location.reload(); };
 }
 
 // bağlantıyla gelindiyse (#katil=KOD): kayıt sekmesi açık, kod dolu
+/* deneme durumu sekmeler arası korunur (Suffe'ye gidip dönünce kaybolmasın) */
+function kaydet(){ try { localStorage.setItem('profilDemo', JSON.stringify({ben: S.ben, HALKALAR, KISISEL_RAF, hatirla: S.hatirla})); } catch {} }
+(() => { try { const d = JSON.parse(localStorage.getItem('profilDemo')); if (d){ S.ben = d.ben || S.ben; if (d.HALKALAR) HALKALAR = d.HALKALAR; if (d.KISISEL_RAF) Object.assign(KISISEL_RAF, d.KISISEL_RAF); S.hatirla = !!d.hatirla; } } catch {} })();
+const yol = () => { const h = location.hash; if (/^#secim/.test(h)) S.ekran = 'secim';
+  const y = /^#ynt=([\w-]+)/.exec(h); if (y && HALKALAR.some(x => x.id === y[1])){ S.ynt = {id: y[1], sek: 'uyeler', don: 'suffe'}; S.ekran = 'ynt'; } };
+yol();
 const linkKod = () => { const m = /katil=([A-Z0-9]+)/i.exec(location.hash); if (!m) return false; const k = m[1].toUpperCase(); S.davetKodu = k.slice(0, 3) + '-' + k.slice(3);
   if (S.ekran === 'giris'){ S.girisMod = 'kayit'; } else { S.katil = {kod: k, h: HALKALAR.find(x => x.kod.replace('-', '') === k) || null, yanlis: false}; S.katil.yanlis = !S.katil.h; S.ekran = 'katil'; } return true; };
-linkKod(); addEventListener('hashchange', () => { if (linkKod()) ciz(); });
+linkKod(); addEventListener('hashchange', () => { yol(); linkKod(); ciz(); });
 ciz();
 </script>
 </body>

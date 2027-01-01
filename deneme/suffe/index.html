@@ -1559,6 +1559,23 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
 .hsy-kb small{color:var(--h-mut);font-size:12px;display:block}
 .hsy-ok{display:flex;flex-direction:column;gap:4px}.hsy-ok .hsy-mini{width:26px;height:22px;border-radius:7px;font-size:10px}
 @media (max-width:520px){ .hsy-bas,.hsy-govde{padding-left:16px;padding-right:16px} .hsy-say b{font-size:19px} }
+
+/* ==== Profil düğmesi (deneme: profil seçimi ../profil/ sayfasında) ==== */
+#lib .tools .pcip{width:auto;padding:0 14px 0 4px;gap:9px;display:inline-flex;align-items:center;border-radius:999px;font:600 13.5px var(--f-ui);white-space:nowrap;max-width:240px}
+#lib .tools .pcip b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.pmini{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 12.5px var(--f-ui);letter-spacing:-.03em;background:var(--pc,#111);color:var(--pb,#fff)}
+.pmini.kisi{background:#EDEDED;color:#111;font:400 20px "Mr Dafoe",cursive;letter-spacing:0}
+.pmenu{position:fixed;z-index:300;width:280px;background:#fff;border:1px solid #E4E4E4;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.14);padding:8px;font-family:var(--f-ui);color:#111}
+.pmenu[hidden]{display:none}
+.pmenu .pm-bas{padding:10px 12px 12px;border-bottom:1px solid #EFEFEF;margin-bottom:6px}
+.pmenu .pm-bas b{display:block;font-size:15px}
+.pmenu .pm-bas small{color:#6E6E6E;font-size:12.5px}
+.pmenu a,.pmenu button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;padding:9px 12px;border-radius:12px;font:500 14px var(--f-ui);color:#111;text-decoration:none;text-align:left;cursor:pointer}
+.pmenu a:hover,.pmenu button:hover{background:#F4F4F4}
+.pmenu .pmini{width:26px;height:26px;font-size:10.5px}
+.pmenu .pmini.kisi{font-size:16px}
+.pmenu hr{border:0;border-top:1px solid #EFEFEF;margin:6px 0}
+@media (max-width:720px){#lib .tools .pcip b{display:none}#lib .tools .pcip{padding:0 4px}}
 </style>
 </head>
 <body>
@@ -7390,6 +7407,38 @@ window.__kenarListe = () => KENAR.liste();
 setTab(tab);
 if (/^#oku/.test(location.hash)) openReader(); else openLib();
 };
+</script>
+
+<script>
+/* ==== Profil düğmesi (deneme) — seçim ../profil/ sayfasında yapılır, burada yalnız gösterilir ve değiştirilir ==== */
+(() => {
+  const yer = document.querySelector('#lib .nav .tools'); if (!yer) return;
+  const oku = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const es = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const P = oku('suffe.profil'), L = oku('suffe.profiller') || [];
+  const mini = p => p.tur === 'kisisel' ? `<span class="pmini kisi">${es(p.bas)}</span>` : `<span class="pmini" style="--pc:${p.c};--pb:${p.b}">${es(p.bas)}</span>`;
+  const b = document.createElement('button'); b.className = 'ib pcip'; b.type = 'button';
+  if (P){ b.innerHTML = `${mini(P)}<b>${es(P.tur === 'kisisel' ? 'Kişisel' : P.ad)}</b>`; b.setAttribute('aria-label', 'Profil: ' + (P.tur === 'kisisel' ? 'Kişisel' : P.ad)); }
+  else { b.innerHTML = '<span class="pmini kisi">?</span><b>Profil seç</b>'; }
+  yer.insertBefore(b, yer.firstChild);
+  const m = document.createElement('div'); m.className = 'pmenu'; m.hidden = true; document.body.appendChild(m);
+  const kapat = () => { m.hidden = true; };
+  b.onclick = ev => {
+    ev.stopPropagation();
+    if (!P){ location.href = '../profil/#secim'; return; }
+    if (!m.hidden) return kapat();
+    m.innerHTML = `<div class="pm-bas"><b>${es(P.kim || '')}</b><small>${P.tur === 'kisisel' ? 'Kişisel raf · yalnız sen' : es(P.ad) + (P.denet ? ' · kurucu bakışı' : P.yonetici ? ' · yönetici' : ' · üye')}</small></div>
+      ${L.filter(x => x.id !== P.id).map(x => `<button data-p="${es(x.id)}">${mini(x)}${es(x.tur === 'kisisel' ? 'Kişisel' : x.ad)}</button>`).join('')}
+      <a href="../profil/#secim"><span class="pmini" style="--pc:#F4F4F4;--pb:#111">⋯</span>Bütün profiller</a>
+      ${P.tur !== 'kisisel' && (P.yonetici || P.denet) ? `<hr><a href="../profil/#ynt=${es(P.id)}"><span class="pmini" style="--pc:#F4F4F4;--pb:#111">⚙</span>Halkayı yönet</a>` : ''}`;
+    const r = b.getBoundingClientRect(); m.style.top = (r.bottom + 8) + 'px'; m.style.right = Math.max(10, innerWidth - r.right) + 'px';
+    m.hidden = false;
+    m.querySelectorAll('[data-p]').forEach(x => x.onclick = () => { const y = L.find(z => z.id === x.dataset.p); try { localStorage.setItem('suffe.profil', JSON.stringify(y)); } catch {} location.reload(); });
+  };
+  document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) kapat(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') kapat(); });
+  addEventListener('scroll', kapat, {passive: true});
+})();
 </script>
 </body>
 </html>

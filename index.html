@@ -446,6 +446,15 @@ button.src:hover{border-color:var(--rust);color:var(--rust)}
 #cy{flex:1;min-height:320px}
 #map{flex:1;min-height:320px;position:relative;overflow:hidden;background:var(--map-sea)}
 #map svg{display:block;width:100%;height:100%}
+#map #mapL{position:absolute;inset:0;z-index:0;background:var(--map-sea)}
+#map .mapinfo{z-index:500}
+#map .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) contrast(.86)}
+#map.koyu .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.8) contrast(.9)}
+#map .leaflet-tooltip.lf-et{background:none;border:0;box-shadow:none;padding:0 2px;font:400 11.5px var(--f-ui);color:var(--ink);text-shadow:0 0 3px var(--surface),0 0 3px var(--surface),0 0 2px var(--surface)}
+#map .leaflet-tooltip.lf-et.on{font-weight:600}
+#map .leaflet-tooltip.lf-et::before{display:none}
+#map .leaflet-tooltip.lf-ip{font:500 12px var(--f-ui);border:0;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.14);padding:4px 8px}
+#map .leaflet-control-attribution{font:400 10px var(--f-ui)}
 .hint{font-size:12px;color:var(--muted);padding:8px 14px}
 .mapinfo{position:absolute;left:10px;bottom:10px;background:var(--surface);border-radius:12px;padding:8px 12px;font-size:12px;max-width:70%;box-shadow:var(--shadow)}
 .search{width:100%;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);padding:9px 14px}
@@ -794,7 +803,7 @@ body{letter-spacing:-.01em}
 .hzli-ara{flex:1 1 320px;display:flex;align-items:center;gap:10px;border:1px solid #E4E4E4;border-radius:999px;padding:0 16px;height:46px;color:#9A9A9A;background:#fff}
 .hzli-ara:focus-within{border-color:#111}
 .hzli-ara input{border:0;outline:0;font:400 15px var(--f-ui);flex:1;min-width:0;background:none;color:#111}
-.hzli kbd{font:400 11px var(--f-mono);border:1px solid #E4E4E4;border-radius:6px;padding:2px 6px;color:#8A8A8A;background:#FAFAFA}
+.hzli kbd,.hzpk kbd,.pk kbd{font:400 11px var(--f-mono);border:1px solid #E4E4E4;border-radius:6px;padding:2px 6px;color:#8A8A8A;background:#FAFAFA}
 .hzli-srt{font:400 13px var(--f-ui);color:#6E6E6E;display:flex;align-items:center;gap:8px}
 .hzli-srt select{font:500 13.5px var(--f-ui);border:1px solid #E4E4E4;border-radius:999px;padding:9px 12px;background:#fff;color:#111}
 .hzli-say{font:400 12.5px var(--f-mono);color:#8A8A8A;padding:14px 4px 6px}
@@ -817,8 +826,52 @@ body{letter-spacing:-.01em}
 .hzli-bl button:hover{border-color:#111}
 .hzli-bl button i{font:400 11px var(--f-mono);font-style:normal;color:#8A8A8A;margin-left:6px}
 .hzli-bos{padding:40px 8px;font:400 15px var(--f-ui);color:#6E6E6E}
-mark.hzm{background:#FFF0B3;color:inherit;border-radius:2px} /* soldaki sayfa çentikleri (.pn-gost) görünürken liste onlara yer bıraksın */ @media (min-width:901px) and (hover:hover){#lib .hzli{padding-left:max(72px,env(safe-area-inset-left,0px))}} body.hz-liste .pn-gost button.on[data-i="1"] span{opacity:0;transform:translateX(-6px)} body.hz-liste .pn-gost:hover button span{opacity:1;transform:none}
+mark.hzm{background:#FFF0B3;color:inherit;border-radius:2px}
+/* Hizâne katalog görünümü: konu sütunları */
+.hzkt{padding-top:18px;padding-bottom:40px}
+.hzkt-ara{max-width:640px}
+.hzkt-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 32px;padding-top:26px;align-items:start}
+.hzkt-s h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--kc,#111);font:600 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#111}
+.hzkt-s h3 i{font:400 12px var(--f-mono);font-style:normal;color:#8A8A8A;letter-spacing:0}
+.hzkt-s ol{list-style:none;margin:0;padding:0;counter-reset:kt}
+.hzkt-s li{border-bottom:1px solid #F0F0F0}
+.hzkt-k{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:10px 4px 11px}
+.hzkt-k:hover{background:#F6F6F6}
+.hzkt-k:focus-visible{outline:2px solid #111;outline-offset:-2px}
+.hzkt-k .t1{display:flex;align-items:baseline;gap:8px}
+.hzkt-k b{font:500 14.5px/1.3 var(--f-ui);color:#111;flex:1;min-width:0}
+.hzkt-k em{font:400 11.5px var(--f-mono);font-style:normal;color:#8A8A8A;flex:0 0 auto}
+.hzkt-k .t2{display:block;font:400 12.5px var(--f-ui);color:#6E6E6E;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hzkt-k .t3{display:block;height:3px;border-radius:2px;background:#EEE;margin-top:8px;position:relative;overflow:hidden}
+.hzkt-k .t3::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--kc,#111)}
+.hzkt-k.acik b::after{content:" · açık";font:400 11px var(--f-mono);color:#8A8A8A}
+.hzkt-bl{display:flex;flex-direction:column;gap:2px;padding:0 4px 10px}
+.hzkt-bl button{all:unset;cursor:pointer;font:400 12.5px var(--f-ui);color:#333;display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:6px;background:#FAFAFA}
+.hzkt-bl button:hover{background:#F0F0F0}
+.hzkt-bl button i{font:400 11px var(--f-mono);font-style:normal;color:#8A8A8A}
+.hzkt-bos{font:400 15px var(--f-ui);color:#6E6E6E;padding:30px 0}
+@media (min-width:901px) and (hover:hover){#lib .hzkt{padding-left:max(72px,env(safe-area-inset-left,0px))}}
+body.hz-katalog .pn-gost button.on[data-i="1"] span{opacity:0;transform:translateX(-6px)} body.hz-katalog .pn-gost:hover button span{opacity:1;transform:none}
+ /* soldaki sayfa çentikleri (.pn-gost) görünürken liste onlara yer bıraksın */ @media (min-width:901px) and (hover:hover){#lib .hzli{padding-left:max(72px,env(safe-area-inset-left,0px))}} body.hz-liste .pn-gost button.on[data-i="1"] span{opacity:0;transform:translateX(-6px)} body.hz-liste .pn-gost:hover button span{opacity:1;transform:none}
 @media (max-width:767px){.hzli-r{grid-template-columns:6px minmax(0,1fr) 96px;gap:12px}.hzli-r .hl-kn{display:none}.hzli-r .hl-il>span{display:none}.hzli-r{grid-template-columns:6px minmax(0,1fr) 72px}.hzli-bl{padding-left:22px}}
+/* arama düğmesi ve komut paleti */
+.hzpk{font:500 13.5px var(--f-ui);border:1px solid #E4E4E4;background:#fff;color:#333;border-radius:999px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-left:10px}
+.hzpk:hover{border-color:#111}
+@media (max-width:767px){.hzpk kbd{display:none}}
+.pk{position:fixed;inset:0;z-index:9000;background:rgba(17,17,17,.32);display:flex;justify-content:center;align-items:flex-start;padding:12vh max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px))}
+.pk[hidden]{display:none}
+.pk-k{width:min(640px,100%);background:#fff;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;max-height:72vh}
+.pk-ara{display:flex;align-items:center;gap:10px;padding:0 18px;height:58px;border-bottom:1px solid #EDEDED;color:#9A9A9A}
+.pk-ara input{flex:1;min-width:0;border:0;outline:0;font:400 17px var(--f-ui);color:#111;background:none}
+.pk-ls{overflow:auto;padding:6px 0 10px}
+.pk-gr{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#8A8A8A;padding:12px 18px 6px}
+.pk-o{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:12px;width:100%;padding:10px 18px;cursor:pointer}
+.pk-o.sec{background:#F1F1F1}
+.pk-o b{font:500 14.5px var(--f-ui);color:#111;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.pk-o span{font:400 12.5px var(--f-ui);color:#6E6E6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
+.pk-o i{font:400 11.5px var(--f-mono);font-style:normal;color:#8A8A8A;flex:0 0 auto}
+.pk-alt{display:flex;gap:16px;padding:10px 18px;border-top:1px solid #EDEDED;font:400 12px var(--f-ui);color:#8A8A8A}
+.pk-bos{padding:28px 18px;font:400 14px var(--f-ui);color:#6E6E6E}
 
 .hzrow{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding-block:0 40px;font:400 13px var(--f-ui);color:#6E6E6E}
 .hzrow span:first-child{color:#111;font-weight:500}
@@ -1152,6 +1205,33 @@ mark.hzm{background:#FFF0B3;color:inherit;border-radius:2px} /* soldaki sayfa ç
 #detail .mcgit{display:block;margin:14px 0 4px;font:500 13px var(--f-ui);border:1px solid #DADADA;background:#fff;color:#111;border-radius:99px;padding:8px 14px;cursor:pointer}
 #detail .mcgit:hover{border-color:#111}
 #lib .sechead #mcAcBtn{align-self:flex-end}
+/* Mu'cem haritası */
+#lib .mc-fl .mc-gor{display:inline-flex;border:1px solid #E4E4E4;border-radius:999px;padding:3px;gap:2px;background:#fff}
+#lib .mc-fl .mc-gor button{border:0;padding:6px 14px}
+#lib .mc.mc-hr .mc-govde{grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr)}
+#lib .mc.mc-hr .mc-liste{display:none}
+#lib .mc-harita{position:sticky;top:96px;min-width:0}
+#lib .mc-harita[hidden]{display:none}
+#lib .mc-hr-m{position:relative;z-index:0;isolation:isolate;height:calc(100vh - 150px);min-height:420px;border-radius:18px;overflow:hidden;border:1px solid #E4E4E4;background:#EEECE7}
+#lib .mc-hr-m .mc-bos{padding:40px 24px}
+#lib .mc-hr-m .leaflet-tile-pane{filter:grayscale(1) brightness(1.05) contrast(.86)}
+html.gm #lib .mc-hr-m .leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.82) contrast(.9)}
+#lib .mc-hr-m .leaflet-tooltip.mc-hr-ad{font:600 13.5px var(--f-ui);background:#111;color:#fff}
+#lib .mc-hr-m .leaflet-tooltip.mc-hr-ad::before{border-top-color:#111}
+#lib .mc-hr-m .leaflet-tooltip.mc-hr-ad small{color:#BBB}
+#lib .mc-hr-bos{font:400 15px var(--f-ui);color:#6E6E6E;background:#F4F4F4;border-radius:22px;padding:28px 30px}
+#lib .mc-hr-a{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:400 12px var(--f-mono);color:#8A8A8A;padding:10px 4px 0}
+#lib .mc-hr-a i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px #CFCFCF}
+#lib .mc-hr-m .leaflet-tooltip{font:500 12.5px var(--f-ui);color:#111;border:0;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.14);padding:5px 9px}
+#lib .mc-hr-m .leaflet-tooltip small{font:400 11px var(--f-mono);color:#8A8A8A;margin-left:6px}
+#lib .mc-hr-m .leaflet-control-attribution{font:400 10px var(--f-ui)}
+#lib .mc-k1 .mc-hrgit{margin-top:14px}
+@media (max-width:900px){
+  #lib .mc.mc-hr .mc-govde{grid-template-columns:1fr}
+  #lib .mc-harita{position:static}
+  #lib .mc-hr-m{height:62vh;min-height:320px}
+  #lib .mc.kartta .mc-harita{display:none}
+}
 @media (max-width:900px){
   #lib .mc-govde{grid-template-columns:1fr}
   #lib .mc-liste{position:static;max-height:none}
@@ -1527,8 +1607,9 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
 
     <div class="pn" data-pn="1" data-ad="Hizâne"><div class="pn-perde" aria-hidden="true"></div>
     <div class="sechead wrap" id="raf"><div><h2>Hizâne</h2><span id="hzSub">Kitaplar çizgiden geçerken künyelerine döner · dokun, aç · sürükle, geri sar</span></div>
-      <div class="hzseg" role="group" aria-label="Hizâne görünümü"><button id="hzAkis" aria-pressed="true">Akış</button><button id="hzRaf" aria-pressed="false">Liste</button></div></div>
+      <div class="hzseg" role="group" aria-label="Hizâne görünümü"><button id="hzAkis" aria-pressed="true">Akış</button><button id="hzRaf" aria-pressed="false">Liste</button><button id="hzKat" aria-pressed="false">Katalog</button></div><button class="hzpk" id="hzPkBtn" type="button" title="Kitap ya da bölüm ara (Ctrl+K)">⌕ Ara <kbd>Ctrl K</kbd></button></div>
     <div class="hzfl wrap" id="hzFl" hidden></div>
+    <div class="hzkt wrap" id="hzKt" hidden><label class="hzli-ara hzkt-ara"><span aria-hidden="true">⌕</span><input id="hzKtAra" placeholder="Katalogda ara: kitap, yazar, bölüm" aria-label="Katalogda ara" autocomplete="off"><kbd>/</kbd></label><div class="hzkt-g" id="hzKtG"></div></div>
     <div class="hzli wrap" id="hzLi" hidden><div class="hzli-ust"><label class="hzli-ara"><span aria-hidden="true">⌕</span><input id="hzLiAra" placeholder="Kitap, yazar ya da bölüm ara" aria-label="Listede ara" autocomplete="off"><kbd>/</kbd></label><label class="hzli-srt">Sırala <select id="hzLiSrt"><option value="konu">Konuya göre</option><option value="ad">Ada göre</option><option value="ilerleme">İlerlemeye göre</option><option value="kalan">En az işlenen</option></select></label></div><div class="hzli-say" id="hzLiSay"></div><ol class="hzli-ls" id="hzLiLs"></ol></div>
     <section class="hz" id="hz" aria-label="Hizâne">
       <div class="hz-belt" id="hzBelt"><div class="hz-codes" id="hzCodes" aria-hidden="true"></div><div class="hz-cards" id="hzCards"></div><canvas class="hz-fx" id="hzFx" aria-hidden="true"></canvas></div>
@@ -1565,6 +1646,7 @@ html.hsy-acik,html.hsy-acik body{overflow:hidden}
     <div class="mc-fl wrap" id="mcFl"></div>
     <div class="mc-not wrap" id="mcNot" hidden></div>
     <div class="mc-govde wrap">
+      <div class="mc-harita" id="mcHarita" hidden><div class="mc-hr-m" id="mcHrM" aria-label="Yerler haritası"></div><div class="mc-hr-a" id="mcHrA"></div></div>
       <div class="mc-liste" id="mcListe" role="list"></div>
       <article class="mc-kart" id="mcKart" aria-live="polite"></article>
     </div>
@@ -2512,10 +2594,103 @@ function drawGraph(){
 }
 
 // ---------- Harita ----------
+// İnternet varsa OpenStreetMap altlıklı Leaflet haritası (Mu'cem'le aynı); yoksa gömülü sade dünya haritası (D3).
+window.__leaflet = window.__leaflet || (() => window.__LFY || (window.__LFY = new Promise((res, rej) => {
+  if (window.L && window.L.map) return res(window.L);
+  if (!document.querySelector('link[data-lf]')){ const c = document.createElement('link'); c.rel = 'stylesheet'; c.dataset.lf = 1; c.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'; document.head.appendChild(c); }
+  const j = document.createElement('script'); j.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';
+  const bitir = ok => { clearTimeout(zt); if (ok && window.L && window.L.map) res(window.L); else { window.__LFY = null; j.remove(); rej(new Error('Leaflet yüklenemedi')); } };
+  const zt = setTimeout(() => bitir(false), 9000);
+  j.onload = () => bitir(true); j.onerror = () => bitir(false); document.head.appendChild(j);
+})));
+let mapMod = null, mapYuk = null, mapOdak = null, LM = null;
+function drawMap(refit){
+  if (mapMod === 'd3') return drawMapD3(refit);
+  if (mapMod === 'lf') return drawMapLF(refit);
+  if (navigator.onLine === false){ mapMod = 'd3'; return drawMapD3(refit); }
+  if (!mapYuk){
+    const i = $('#mapInfo'); i.hidden = false; i.textContent = 'Harita yükleniyor…';
+    mapYuk = window.__leaflet().then(() => { mapMod = 'lf'; }, () => { mapMod = 'd3'; }).then(() => {
+      $('#mapInfo').hidden = true; const od = mapOdak; mapOdak = null;
+      if (tab === 'harita'){ if (od) focusPlace(od); else drawMap(true); } });
+  }
+}
+function focusPlace(id){
+  if (mapMod === 'd3') return focusPlaceD3(id);
+  if (mapMod !== 'lf'){ mapOdak = id; drawMap(true); return; }
+  const e = E[id]; const place = e.k ? e : E[(e.bag.find(r => E[r.o].k) || {}).o];
+  if (!place) return;
+  selected = place.id; mMode = 'tum'; syncSeg('#mMode','m',mMode);
+  drawMapLF(false, true);
+  LM.map.flyTo([place.k[0], place.k[1]], Math.max(LM.map.getZoom(), 6), {duration: .7});
+  const i = $('#mapInfo'); i.hidden = false;
+  const others = e.k ? [] : e.bag.filter(r => E[r.o].k).map(r => `${r.yon === 1 ? r.l : '← ' + r.l}: ${E[r.o].ad}`);
+  i.innerHTML = `<b>${esc(e.ad)}</b>${others.length ? '<br>' + others.slice(0, 4).map(esc).join('<br>') : ''}`;
+  selected = id;
+}
+const GORUS = {avrupa: [[35.5, -9.5], [59, 37.5]], dunya: [[-50, -130], [68, 150]]};
+function drawMapLF(refit, odakta){
+  const Lf = window.L, host = $('#map');
+  if (!LM){
+    const kap = document.createElement('div'); kap.id = 'mapL'; host.insertBefore(kap, host.firstChild);
+    const map = Lf.map(kap, {preferCanvas: true, worldCopyJump: true, minZoom: 1, maxZoom: 16, zoomSnap: .5});
+    Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları'}).addTo(map);
+    map.attributionControl.setPrefix(false);
+    LM = {map, kat: Lf.layerGroup().addTo(map), et: []};
+    map.on('zoomend moveend resize', etiketDuzen);
+    map.fitBounds(GORUS[mView]);
+  }
+  const {map, kat} = LM;
+  map.invalidateSize();
+  host.classList.toggle('koyu', (() => { const m = /^#?([0-9a-f]{6})$/i.exec(css('--surface').trim()); if (!m) return false; const n = parseInt(m[1], 16); return ((n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114) < 128; })());
+  const on = onPages(), direct = new Set(), linked = new Map();
+  D.varliklar.forEach(e => { if (e.k && on.has(e.id)) direct.add(e.id); });
+  on.forEach(id => E[id].bag.forEach(r => { const o = E[r.o]; if (o.k && !direct.has(o.id)) { if (!linked.has(o.id)) linked.set(o.id, []); linked.get(o.id).push(`${E[id].ad}: ${r.l}`); } }));
+  const pts = [];
+  D.varliklar.filter(e => e.k).forEach(e => {
+    if (direct.has(e.id)) pts.push({e, kind: 'on'});
+    else if (linked.has(e.id)) pts.push({e, kind: 'link', why: linked.get(e.id)});
+    else if (mMode === 'tum' || selected === e.id) pts.push({e, kind: selected === e.id ? 'on' : 'off'});
+  });
+  const rank = {off: 0, link: 1, on: 2}; pts.sort((a, b) => rank[a.kind] - rank[b.kind]);
+  const cY = css('--t-yer'), surf = css('--surface'), faint = css('--faint');
+  kat.clearLayers(); LM.et = [];
+  const etiket = true;
+  pts.forEach(d => {
+    const sec = selected === d.e.id;
+    const m = Lf.circleMarker([d.e.k[0], d.e.k[1]], d.kind === 'on' ? {radius: sec ? 8 : 6.5, fillColor: cY, fillOpacity: 1, color: sec ? css('--ink') : surf, weight: sec ? 3 : 1.6}
+      : d.kind === 'link' ? {radius: 6, fillColor: surf, fillOpacity: 1, color: cY, weight: 2.2}
+      : {radius: 3.6, fillColor: faint, fillOpacity: .7, stroke: false}).addTo(kat);
+    if (d.kind !== 'off' && etiket){ m.bindTooltip(esc(d.e.ad), {permanent: true, direction: 'right', offset: [6, 0], className: 'lf-et' + (d.kind === 'on' ? ' on' : '')}); LM.et.push({m, d, s: sec ? 3 : rank[d.kind]}); }
+    else m.bindTooltip(esc(d.e.ad), {direction: 'top', offset: [0, -5], className: 'lf-ip'});
+    m.on('click', () => openDetail(d.e.id));
+    m.on('mouseover', () => { const i = $('#mapInfo'); i.hidden = false; i.innerHTML = `<b>${esc(d.e.ad)}</b>${d.why ? '<br>' + d.why.slice(0, 3).map(esc).join('<br>') : ''}`; });
+    m.on('mouseout', () => $('#mapInfo').hidden = true);
+  });
+  const fx = pts.filter(d => d.kind !== 'off');
+  if (!odakta){
+    if (mMode === 'sayfa' && fx.length) map.fitBounds(Lf.latLngBounds(fx.map(d => [d.e.k[0], d.e.k[1]])), {paddingTopLeft: [40, 40], paddingBottomRight: [110, 40], maxZoom: 7});
+    else if (refit) map.fitBounds(GORUS[mView]);
+  }
+  const i = $('#mapInfo'); if (!fx.length && mMode === 'sayfa'){ i.hidden = false; i.textContent = 'Bu sayfalarda yer geçmiyor. “Tüm yerler”e geçebilirsin.'; } else if (!odakta) i.hidden = true;
+  etiketDuzen();
+}
+// adlar üst üste binmesin: önce seçili, sonra bu sayfalardakiler, sonra bağlı yerler; çakışan ad gizlenir (üstüne gelince görünür)
+function etiketDuzen(){
+  if (!LM) return;
+  const kutu = [], map = LM.map, W = map.getSize();
+  LM.et.slice().sort((a, b) => b.s - a.s).forEach(o => {
+    const t = o.m.getTooltip(), el = t && t.getElement(); if (!el) return;
+    const p = map.latLngToContainerPoint(o.m.getLatLng()), w = o.d.e.ad.length * 6.4 + 6, r = {x0: p.x + 6, x1: p.x + 10 + w, y0: p.y - 8, y1: p.y + 8};
+    const gor = p.x >= 0 && p.y >= 0 && p.x <= W.x && p.y <= W.y && !kutu.some(q => r.x0 < q.x1 && r.x1 > q.x0 && r.y0 < q.y1 && r.y1 > q.y0);
+    el.style.visibility = gor ? '' : 'hidden'; if (gor) kutu.push(r);
+  });
+}
 let mapState = null;
 document.querySelectorAll('#mMode button').forEach(b => b.onclick = () => { mMode = b.dataset.m; syncSeg('#mMode','m',mMode); drawMap(true); });
 document.querySelectorAll('#mView button').forEach(b => b.onclick = () => { mView = b.dataset.v; syncSeg('#mView','v',mView); drawMap(true); });
-function drawMap(refit){
+function drawMapD3(refit){
   const host = $('#map');
   const W = host.clientWidth || 400, H = host.clientHeight || 400;
   if (!mapState){
@@ -2570,7 +2745,7 @@ function drawMap(refit){
   } else if (refit) svg.call(zoom.transform, d3.zoomIdentity);
   const i = $('#mapInfo'); if (!fx.length && mMode === 'sayfa'){ i.hidden = false; i.textContent = 'Bu sayfalarda yer geçmiyor. “Tüm yerler”e geçebilirsin.'; } else i.hidden = true;
 }
-function focusPlace(id){
+function focusPlaceD3(id){
   const e = E[id]; const place = e.k ? e : E[(e.bag.find(r => E[r.o].k) || {}).o];
   if (!place) return;
   selected = place.id;
@@ -5150,8 +5325,11 @@ syncDirty = SYNC.kirli || (() => {});
   }
   function modSec(m){
     if (m === 'raf') m = 'liste';
-    const li_ = document.getElementById('hzLi'), lst_ = m === 'liste';
-    if (li_) li_.hidden = !lst_; stage.hidden = lst_; document.body.classList.toggle('hz-liste', lst_);
+    const li_ = document.getElementById('hzLi'), kt_ = document.getElementById('hzKt'), lst_ = m === 'liste', kat_ = m === 'katalog';
+    if (li_) li_.hidden = !lst_; if (kt_) kt_.hidden = !kat_; stage.hidden = lst_ || kat_; document.body.classList.toggle('hz-liste', lst_); document.body.classList.toggle('hz-katalog', kat_);
+    document.getElementById('hzKat').setAttribute('aria-pressed', kat_);
+    if (kat_){ if (flEl) flEl.hidden = true; const sw2 = document.getElementById('hzSrtW'); if (sw2) sw2.hidden = true; document.getElementById('hzAkis').setAttribute('aria-pressed', false); document.getElementById('hzRaf').setAttribute('aria-pressed', false);
+      mod = 'katalog'; try { localStorage.setItem('hz.mod', 'katalog'); } catch {} document.getElementById('hzSub').textContent = 'Konulara göre sütunlar · yazdıkça bütün sütunlar süzülür, eşleşen bölümler kitabın altında görünür'; if (window.__hzKatalog) window.__hzKatalog(); return; }
     if (flEl && KIT.length > 1) flEl.hidden = false; if (flEl) flEl.querySelectorAll('.ara').forEach(x => x.hidden = lst_); const sw_ = document.getElementById('hzSrtW'); if (sw_ && TK.size) sw_.hidden = lst_;
     document.getElementById('hzAkis').setAttribute('aria-pressed', !lst_);
     document.getElementById('hzRaf').setAttribute('aria-pressed', lst_);
@@ -5165,6 +5343,7 @@ syncDirty = SYNC.kirli || (() => {});
   }
   document.getElementById('hzAkis').onclick = () => modSec('akis');
   document.getElementById('hzRaf').onclick = () => modSec('raf');
+  document.getElementById('hzKat').onclick = () => modSec('katalog');
   const hf = document.getElementById('heroFih'); if (hf) hf.onclick = () => document.getElementById('adlar').scrollIntoView({behavior: 'smooth'});
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(olc, 120); });
 
@@ -5219,14 +5398,75 @@ syncDirty = SYNC.kirli || (() => {});
     liLs.addEventListener('click', e => { const bb = e.target.closest('.hzli-bl button'); if (bb){ bolumAc(bb.dataset.k, +bb.dataset.p); return; }
       const r = e.target.closest('.hzli-r'); if (r) ac(r.dataset.k); });
   }
+  // katalog: konu sütunları
+  const ktEl = document.getElementById('hzKt'), ktAra = document.getElementById('hzKtAra'), ktG = document.getElementById('hzKtG');
+  function katalog(){
+    if (!ktEl) return;
+    const q = KATLA(ktAra.value.trim()); let h = '', top = 0;
+    for (const t of SIRA){
+      const kl = KIT.filter(k => k.konu === t).sort((a, b) => a.b.title.localeCompare(b.b.title, 'tr'));
+      if (!kl.length) continue;
+      const sat = [];
+      for (const k of kl){
+        const kb = KATLA(k.b.title + ' ' + (k.b.author || '') + ' ' + (k.b.tr || ''));
+        const bl = q ? (k.b.bolumler || []).filter(x => KATLA(x[1]).includes(q)) : [];
+        if (q && !kb.includes(q) && !bl.length) continue;
+        sat.push(`<li><button class="hzkt-k${k.b.key === cur ? ' acik' : ''}" data-k="${es(k.b.key)}"><span class="t1"><b>${isle(k.b.title, q)}</b><em>%${Math.round(k.oran * 100)}</em></span><span class="t2">${isle(k.b.author || '', q)}</span><span class="t3" style="--p:${(k.oran * 100).toFixed(1)}%"></span></button>${bl.length ? `<div class="hzkt-bl">${bl.slice(0, 5).map(x => `<button data-k="${es(k.b.key)}" data-p="${x[0]}"><span>${isle(x[1], q)}</span><i>s. ${x[0]}</i></button>`).join('')}${bl.length > 5 ? `<button data-k="${es(k.b.key)}" data-p="${bl[5][0]}"><span>+${bl.length - 5} bölüm daha</span></button>` : ''}</div>` : ''}</li>`);
+      }
+      if (!sat.length) continue; top += sat.length;
+      h += `<section class="hzkt-s" style="--kc:${KRENK[t] || '#111'}"><h3>${KONU[t][0]} <i>${sat.length}${q ? ' / ' + kl.length : ''}</i></h3><ol>${sat.join('')}</ol></section>`;
+    }
+    ktG.innerHTML = h || `<div class="hzkt-bos">“${es(ktAra.value.trim())}” ile eşleşen kitap ya da bölüm yok.</div>`;
+  }
+  window.__hzKatalog = katalog;
+  if (ktEl){
+    ktAra.addEventListener('input', katalog);
+    ktAra.addEventListener('keydown', e => { if (e.key === 'Enter'){ const r = ktG.querySelector('.hzkt-k'); if (r){ e.preventDefault(); ac(r.dataset.k); } } else if (e.key === 'Escape'){ ktAra.value = ''; katalog(); } });
+    ktG.addEventListener('click', e => { const bb = e.target.closest('.hzkt-bl button'); if (bb){ bolumAc(bb.dataset.k, +bb.dataset.p); return; } const r = e.target.closest('.hzkt-k'); if (r) ac(r.dataset.k); });
+  }
+  // komut paleti
+  const pk = document.createElement('div'); pk.className = 'pk'; pk.hidden = true; pk.setAttribute('role', 'dialog'); pk.setAttribute('aria-modal', 'true'); pk.setAttribute('aria-label', 'Kitap ve bölüm ara');
+  pk.innerHTML = '<div class="pk-k"><label class="pk-ara"><span aria-hidden="true">⌕</span><input id="pkAra" placeholder="Kitap, yazar ya da bölüm ara" autocomplete="off"><kbd>Esc</kbd></label><div class="pk-ls" id="pkLs" role="listbox"></div><div class="pk-alt"><span>↑↓ seç</span><span>Enter aç</span><span>Esc kapat</span></div></div>';
+  document.body.appendChild(pk);
+  const pkAra = pk.querySelector('#pkAra'), pkLs = pk.querySelector('#pkLs'); let pkS = [], pkI = 0, pkOnce = null;
+  function pkCiz(){
+    const q = KATLA(pkAra.value.trim()); const kit = [], bol = [];
+    for (const k of KIT){
+      const kb = KATLA(k.b.title + ' ' + (k.b.author || ''));
+      if (!q || kb.includes(q)) kit.push({t: 'k', k});
+      if (q) for (const x of (k.b.bolumler || [])) if (KATLA(x[1]).includes(q)) bol.push({t: 'b', k, x});
+    }
+    if (!q) kit.sort((a, b) => (b.k.b.key === cur) - (a.k.b.key === cur) || DUR[a.k.durum] - DUR[b.k.durum] || a.k.no - b.k.no);
+    pkS = [...kit.slice(0, q ? 8 : 12), ...bol.slice(0, 30)]; pkI = Math.min(pkI, Math.max(0, pkS.length - 1));
+    let h = '', n = 0;
+    const kk = pkS.filter(o => o.t === 'k'), bb = pkS.filter(o => o.t === 'b');
+    if (kk.length) h += '<div class="pk-gr">' + (q ? 'Kitaplar' : 'Kitaplar · açık olan üstte') + '</div>' + kk.map(o => `<button class="pk-o${n === pkI ? ' sec' : ''}" data-i="${n++}" role="option"><b>${isle(o.k.b.title, q)}</b><span>${isle(o.k.b.author || '', q)}</span><i>%${Math.round(o.k.oran * 100)}</i></button>`).join('');
+    if (bb.length) h += '<div class="pk-gr">Bölümler</div>' + bb.map(o => `<button class="pk-o${n === pkI ? ' sec' : ''}" data-i="${n++}" role="option"><b>${isle(o.x[1], q)}</b><span>${es(o.k.b.title)}</span><i>s. ${o.x[0]}</i></button>`).join('');
+    pkLs.innerHTML = h || `<div class="pk-bos">“${es(pkAra.value.trim())}” ile eşleşen kitap ya da bölüm yok.</div>`;
+    const se = pkLs.querySelector('.sec'); if (se) se.scrollIntoView({block: 'nearest'});
+  }
+  const pkSec = i => { const o = pkS[i]; if (!o) return; pkKapat(); if (o.t === 'k') ac(o.k.b.key); else bolumAc(o.k.b.key, o.x[0]); };
+  function pkAc(){ pkOnce = document.activeElement; pk.hidden = false; pkAra.value = ''; pkI = 0; pkCiz(); setTimeout(() => pkAra.focus(), 0); }
+  function pkKapat(){ pk.hidden = true; if (pkOnce && pkOnce.focus) try { pkOnce.focus(); } catch {} }
+  pkAra.addEventListener('input', () => { pkI = 0; pkCiz(); });
+  pkAra.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown'){ e.preventDefault(); pkI = Math.min(pkS.length - 1, pkI + 1); pkCiz(); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); pkI = Math.max(0, pkI - 1); pkCiz(); }
+    else if (e.key === 'Enter'){ e.preventDefault(); pkSec(pkI); }
+    else if (e.key === 'Escape'){ e.preventDefault(); pkKapat(); } });
+  pkLs.addEventListener('click', e => { const o = e.target.closest('.pk-o'); if (o) pkSec(+o.dataset.i); });
+  pk.addEventListener('click', e => { if (e.target === pk) pkKapat(); });
+  const pkb = document.getElementById('hzPkBtn'); if (pkb) pkb.onclick = pkAc;
   addEventListener('keydown', e => {
     const yaz = e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
-    if (e.key === '/' && !yaz && mod === 'liste' && liAra && lib && !lib.hidden){ e.preventDefault(); liAra.focus(); liEl.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')){ e.preventDefault(); pk.hidden ? pkAc() : pkKapat(); return; }
+    if (e.key === '/' && !yaz && pk.hidden && lib && !lib.hidden){ e.preventDefault();
+      if (mod === 'liste' && liAra){ liAra.focus(); liEl.scrollIntoView({behavior: 'smooth', block: 'start'}); } else if (mod === 'katalog' && ktAra){ ktAra.focus(); ktEl.scrollIntoView({behavior: 'smooth', block: 'start'}); } else pkAc(); }
   });
   // başka kitaptan bölüme gelindiyse
   try { const hg = JSON.parse(localStorage.getItem('hz.git') || 'null');
     if (hg && window.AD && hg.k === AD.BK.key){ localStorage.removeItem('hz.git'); setTimeout(() => AD.openReader(() => { if (hg.p && typeof go === 'function') setTimeout(() => go(+hg.p), 400); }), 80); } } catch {}
-  modSec((() => { try { return localStorage.getItem('hz.mod') === 'liste' ? 'liste' : 'akis'; } catch { return 'akis'; } })()); requestAnimationFrame(kare);
+  modSec((() => { try { const m_ = localStorage.getItem('hz.mod'); return m_ === 'liste' || m_ === 'katalog' ? m_ : 'akis'; } catch { return 'akis'; } })()); requestAnimationFrame(kare);
 })();
 
 
@@ -5247,7 +5487,7 @@ syncDirty = SYNC.kirli || (() => {});
   const kodOf = ad => { const w = String(ad).split(/\s+/).filter(x => !/^(ve|ile|bir|the|of|and)$/i.test(x)); return ((w[0] || '?')[0] + ((w[1] || w[0] || '?')[w[1] ? 0 : 1] || '')).toLocaleUpperCase('tr'); };
 
   let K = [], KB = {}, N = new Map(), G = [], GN = new Map(), ESLE = null, hazir = null, eksik = [];
-  let suz = {t: '', q: '', ortak: false, sira: 'ortak'}, secili = null, goster = 80;
+  let suz = {t: '', q: '', ortak: false, sira: 'ortak'}, secili = null, goster = 80, gor = LSG('mucem.gor', 'liste') === 'harita' ? 'harita' : 'liste';
 
   /* ---- veri: dizinleri al, adları kitaplar arası birleştir ---- */
   function kur(){
@@ -5320,7 +5560,8 @@ syncDirty = SYNC.kirli || (() => {});
     $m('#mcFl').innerHTML = `<button data-t="" aria-pressed="${!suz.t}">Tümü <i>${fmt(say(''))}</i></button>` +
       Object.keys(TUR).map(t => `<button data-t="${t}" aria-pressed="${suz.t === t}" style="--c:${renk(t)}"><span class="d"></span>${TUR[t][1]} <i>${fmt(say(t))}</i></button>`).join('') +
       `<span class="sep"></span><button data-o="1" aria-pressed="${suz.ortak}">Birden çok kitapta <i>${fmt(G.filter(g => g.kit.length > 1 && (!suz.t || g.t === suz.t)).length)}</i></button>` +
-      `<select id="mcSira" aria-label="Sıralama"><option value="ortak">Önce ortak adlar</option><option value="cok">En çok geçen</option><option value="az">A–Z</option></select>`;
+      `<select id="mcSira" aria-label="Sıralama"><option value="ortak">Önce ortak adlar</option><option value="cok">En çok geçen</option><option value="az">A–Z</option></select>` +
+      `<span class="mc-gor" role="group" aria-label="Görünüm"><button data-gor="liste" aria-pressed="${gor === 'liste'}">Liste</button><button data-gor="harita" aria-pressed="${gor === 'harita'}">Harita</button></span>`;
     $m('#mcSira').value = suz.sira;
   }
   function suzulmus(){
@@ -5338,11 +5579,75 @@ syncDirty = SYNC.kirli || (() => {});
     suzgecCiz();
     const L = suzulmus(), el = $m('#mcListe');
     $m('#mcSub').textContent = `Kitaplar arası sözlük · ${fmt(G.length)} ad · ${K.length} kitap · ${fmt(G.filter(g => g.kit.length > 1).length)} ad birden çok kitapta`;
+    kok.classList.toggle('mc-hr', gor === 'harita'); $m('#mcHarita').hidden = gor !== 'harita';
+    if (gor === 'harita') haritaCiz();
     if (!L.length){ el.innerHTML = `<div class="mc-bos">Bu aramada ad bulunamadı.</div>`; return; }
     el.innerHTML = L.slice(0, goster).map(g => `<button class="mc-sat" role="listitem" data-g="${es(g.id)}" style="--c:${renk(g.t)}" aria-current="${secili && secili.id === g.id}"><span class="d"></span><b>${es(g.ad)}</b>
       <span class="kb">${K.map(mi => g.kit.includes(mi.key) ? `<span class="kod on" title="${es(mi.kitap.ad)}">${mi.kod}</span>` : '').join('')}</span>
       <small>${TUR[g.t][0]}${g.y ? ' · ' + es(g.y) : ''} · ${g.sayfa} sayfa</small></button>`).join('') +
       (L.length > goster ? `<button class="mc-daha" id="mcDaha">${fmt(L.length - goster)} ad daha göster</button>` : '');
+  }
+
+  /* ---- harita: yerler, paketteki koordinatlarla (Leaflet + CARTO altlığı, yalnız açılınca yüklenir) ---- */
+  const koord = g => { for (const o of g.os){ const k = o.x.k; if (Array.isArray(k) && k.length === 2 && isFinite(k[0]) && isFinite(k[1]) && Math.abs(k[0]) <= 90) return [+k[0], +k[1]]; } return null; };
+  let LFY = null, HM = null, HK = null, HMK = new Map(), hImza = null, hSecili = null;
+  const leaflet = () => window.__leaflet ? window.__leaflet() : LFY || (LFY = new Promise((res, rej) => {
+    if (window.L && window.L.map) return res(window.L);
+    const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css'; document.head.appendChild(c);
+    const j = document.createElement('script'); j.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';
+    j.onload = () => res(window.L); j.onerror = () => { LFY = null; j.remove(); rej(new Error('Leaflet yüklenemedi')); }; document.head.appendChild(j);
+  }));
+  const nokta = g => { const r = Math.min(13, 3.5 + Math.sqrt(g.sayfa) * 1.05), ort = g.kit.length > 1, yc = getComputedStyle(kok).getPropertyValue('--t-yer').trim() || '#3D7154';
+    return {radius: r, fillColor: ort ? '#1A1A1A' : yc, color: '#fff', weight: ort ? 1.6 : 1, fillOpacity: ort ? .92 : .82}; };
+  function hrSec(g, uc){
+    if (!HM) return;
+    const yeni = g && HMK.has(g.id) ? g.id : null;
+    if (hSecili && HMK.has(hSecili)){ const o = HMK.get(hSecili); o.m.closeTooltip(); o.m.unbindTooltip(); o.m.bindTooltip(ipucu(o.g), {direction: 'top', offset: [0, -6]}); }
+    hSecili = yeni;
+    HMK.forEach(o => o.m.setStyle(hSecili && o.g.id !== hSecili ? Object.assign(nokta(o.g), {fillOpacity: .22, opacity: .35}) : nokta(o.g)));
+    if (!hSecili) return;
+    const o = HMK.get(hSecili), k = koord(o.g);
+    o.m.setStyle({color: '#111', weight: 3.5, fillOpacity: 1, opacity: 1, radius: Math.max(9, nokta(o.g).radius + 3)}); o.m.bringToFront();
+    o.m.unbindTooltip(); o.m.bindTooltip(ipucu(o.g), {direction: 'top', offset: [0, -10], permanent: true, className: 'mc-hr-ad'}).openTooltip();
+    if (uc && k) HM.flyTo(k, Math.max(HM.getZoom(), 6), {duration: .8});
+  }
+  const ipucu = g => `${es(g.ad)}<small>${g.kit.map(x => KB[x].kod).join(' ')}</small>`;
+  async function haritaCiz(odak){
+    const kap = $m('#mcHrM'), alt = $m('#mcHrA');
+    let Lf; try { Lf = await leaflet(); } catch { if (!HM) kap.innerHTML = '<div class="mc-bos">Harita yüklenemedi; internet bağlantını kontrol edip Harita\'ya yeniden bas.</div>'; return; }
+    if (gor !== 'harita' || kok.hidden) return;
+    if (!HM){
+      kap.innerHTML = '';
+      HM = Lf.map(kap, {preferCanvas: true, worldCopyJump: true, minZoom: innerWidth < 600 ? 1 : 2, maxZoom: 14, zoomSnap: .5});
+      Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları'}).addTo(HM);
+      HM.attributionControl.setPrefix(false);
+      HK = Lf.layerGroup().addTo(HM); HM.setView([32, 35], 3);
+    } else HM.invalidateSize();
+    const q = norm(suz.q);
+    const Y = G.filter(g => g.t === 'yer' && (!suz.ortak || g.kit.length > 1) && (!q || g.ara.includes(q)));
+    const V = Y.map(g => [g, koord(g)]).filter(x => x[1]).sort((a, b) => b[0].sayfa - a[0].sayfa);
+    const imza = V.map(x => x[0].id).join('|');
+    if (imza !== hImza){
+      hImza = imza; HK.clearLayers(); HMK = new Map(); hSecili = null;
+      V.forEach(([g, k]) => {
+        const m = Lf.circleMarker(k, nokta(g)).addTo(HK);
+        m.bindTooltip(ipucu(g), {direction: 'top', offset: [0, -6]});
+        m.on('click', () => { kart(g); if (innerWidth <= 900) scrollTo(0, 0); });
+        HMK.set(g.id, {m, g});
+      });
+      const sy = !odak && secili && secili.t === 'yer' && HMK.has(secili.id);
+      if (V.length && !odak && !sy) HM.fitBounds(Lf.latLngBounds(V.map(x => x[1])), {padding: [28, 28], maxZoom: 7});
+      if (sy){ hrSec(secili, true); odak = secili; }
+    }
+    alt.innerHTML = `<span><i style="background:${nokta({sayfa: 1, kit: [1]}).fillColor}"></i>tek kitapta</span><span><i style="background:#1A1A1A"></i>birden çok kitapta</span><span>${fmt(V.length)} yer${Y.length > V.length ? ` · ${fmt(Y.length - V.length)} yerin konumu kayıtlı değil` : ''}</span><span>nokta büyüklüğü: geçtiği sayfa sayısı</span>`;
+    if (odak) hrSec(odak, true); else hrSec(secili && secili.t === 'yer' ? secili : null);
+  }
+  function gorSec(v){
+    gor = v === 'harita' ? 'harita' : 'liste'; LSS('mucem.gor', gor);
+    if (gor === 'harita') suz.t = 'yer';
+    if (gor === 'harita' && secili && secili.t !== 'yer'){ secili = null; kok.classList.remove('kartta'); $m('#mcKart').innerHTML = '<div class="mc-hr-bos">Haritada bir yere dokun; kartı burada açılır.</div>'; }
+    liste(); if (secili) { const gb = $m('#mcGeri'); if (gb) gb.textContent = '← ' + (gor === 'harita' ? 'Harita' : 'Liste'); }
   }
 
   /* ---- kaynak gösterme (İSNAD) ---- */
@@ -5359,13 +5664,16 @@ syncDirty = SYNC.kirli || (() => {});
   function ekler(g){ return (LSG('_mucem.fihrist', []) || []).filter(e => e.ref && e.ref.some(n => g.ns.includes(n))).sort((a, b) => (a.t || 0) - (b.t || 0)); }
   function kart(g){
     if (!g) return; secili = g;
+    if (gor === 'harita' && g.t !== 'yer'){ gor = 'liste'; LSS('mucem.gor', gor); suz.t = ''; liste(); }
     kok.classList.add('kartta');
     kok.querySelectorAll('.mc-sat').forEach(b => b.setAttribute('aria-current', b.dataset.g === g.id));
+    if (gor === 'harita' && g.t === 'yer'){ if (innerWidth > 900) haritaCiz(g); else if (HM) hrSec(g); }
     const tm = temel(g), cok = g.kit.length > 1;
-    let h = `<button class="mc-geri" id="mcGeri">← Liste</button>
+    let h = `<button class="mc-geri" id="mcGeri">← ${gor === 'harita' ? 'Harita' : 'Liste'}</button>
       <div class="mc-k1"><span class="mc-chip" style="--c:${renk(g.t)}"><i></i>${TUR[g.t][0]}${cok ? ` · ${g.kit.length} kitapta` : ''}</span>
       <h3>${es(g.ad)}</h3>${g.y ? `<div class="mc-yil">${es(g.y)}</div>` : ''}${g.alt.length ? `<div class="mc-diger">Diğer adları: ${g.alt.map(es).join(', ')}</div>` : ''}
       <div class="mc-temel"><div class="mc-et">Temel tanım <span>· kaynak: ${es(tm.kaynak)}</span></div><p>${es(tm.d)}</p></div>
+      ${koord(g) ? `<button class="pill mc-hrgit" id="mcHrGit">Haritada göster</button>` : ''}
       <div class="mc-sayi"><div><b>${g.kit.length}</b><span>kitap</span></div><div><b>${g.sayfa}</b><span>sayfada geçiyor</span></div><div><b>${new Set(g.os.flatMap(o => o.rel.map(r => (GN.get(o.k + ':' + r[0]) || {}).id))).size}</b><span>bağlantılı ad</span></div></div></div>`;
     // kitaplarda
     const bagG = o => { const m = new Map(); o.rel.forEach(r => { const og = GN.get(o.k + ':' + r[0]); if (og && og !== g && !m.has(og.id)) m.set(og.id, {g: og, l: r[1]}); }); return m; };
@@ -5414,13 +5722,17 @@ syncDirty = SYNC.kirli || (() => {});
   let bilgiT; function bilgi(t){ let b = libEl.querySelector('.mc-bilgi'); if (!b){ b = document.createElement('div'); b.className = 'mc-bilgi'; libEl.appendChild(b); } b.textContent = t; b.classList.add('on'); clearTimeout(bilgiT); bilgiT = setTimeout(() => b.classList.remove('on'), 1800); }
 
   /* ---- olaylar ---- */
-  $m('#mcFl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.o){ suz.ortak = !suz.ortak; } else suz.t = b.dataset.t; goster = 80; liste(); });
+  $m('#mcFl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.gor){ gorSec(b.dataset.gor); return; }
+    if (b.dataset.o){ suz.ortak = !suz.ortak; } else { suz.t = b.dataset.t; if (gor === 'harita' && suz.t && suz.t !== 'yer'){ gor = 'liste'; LSS('mucem.gor', gor); } }
+    goster = 80; liste(); });
   $m('#mcFl').addEventListener('change', e => { if (e.target.id === 'mcSira'){ suz.sira = e.target.value; liste(); } });
   let qt; $m('#mcQ').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { suz.q = e.target.value; goster = 80; liste(); }, 120); });
   $m('#mcListe').addEventListener('click', e => { if (e.target.id === 'mcDaha'){ goster += 120; liste(); return; } const b = e.target.closest('.mc-sat'); if (b) kart(G.find(g => g.id === b.dataset.g)); });
   $m('#mcKart').addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'mcGeri'){ kok.classList.remove('kartta'); return; }
+    if (b.id === 'mcGeri'){ kok.classList.remove('kartta'); if (HM) setTimeout(() => { HM.invalidateSize(); if (gor === 'harita' && secili && secili.t === 'yer') hrSec(secili, true); }, 30); return; }
+    if (b.id === 'mcHrGit'){ const g = secili; gor = 'harita'; LSS('mucem.gor', gor); suz.t = 'yer'; if (innerWidth <= 900) kok.classList.remove('kartta'); liste(); haritaCiz(g); if (innerWidth <= 900) scrollTo(0, 0); return; }
     if (b.dataset.g){ kart(G.find(g => g.id === b.dataset.g)); return; }
     if (b.dataset.tum != null){ const o = secili.os[+b.dataset.tum], box = b.parentElement; box.innerHTML = o.m.filter(x => x[1]).map(x => `<button data-ac="${es(o.n)}" data-p="${x[0]}"><i>s. ${x[0]}</i><span>${es(x[1])}</span></button>`).join(''); return; }
     if (b.dataset.ac){ kitaptaAc(b.dataset.ac, b.dataset.p); return; }
@@ -5464,7 +5776,7 @@ syncDirty = SYNC.kirli || (() => {});
     o = o || {};
     libEl.classList.add('mc-acik'); kok.hidden = false;
     libEl.querySelectorAll('.links button').forEach(b => b.classList.toggle('on', b.dataset.go === 'mucem'));
-    if (o.t != null){ suz.t = o.t; suz.ortak = false; }
+    if (o.t != null){ suz.t = o.t; suz.ortak = false; if (o.t && o.t !== 'yer' && gor === 'harita'){ gor = 'liste'; LSS('mucem.gor', gor); } }
     if (!kok.dataset.kuruldu){ $m('#mcListe').innerHTML = '<div class="mc-bos">Mu\'cem hazırlanıyor…</div>'; $m('#mcKart').innerHTML = ''; }
     scrollTo(0, 0);
     await yukle(); kok.dataset.kuruldu = 1;
@@ -5473,8 +5785,9 @@ syncDirty = SYNC.kirli || (() => {});
     liste();
     let g = null;
     if (o.n) g = GN.get(o.n) || null;
-    if (!g && !o.t && innerWidth > 900) g = suzulmus()[0];
-    if (g) kart(g); else { kok.classList.remove('kartta'); if (innerWidth > 900 && !secili) { const f = suzulmus()[0]; if (f) kart(f); } }
+    const hr = gor === 'harita' && (!g || g.t === 'yer');
+    if (!g && !o.t && innerWidth > 900 && !hr) g = suzulmus()[0];
+    if (g) kart(g); else { kok.classList.remove('kartta'); if (hr){ secili = null; hrSec(null); $m('#mcKart').innerHTML = '<div class="mc-hr-bos">Haritada bir yere dokun; kartı burada açılır.</div>'; } else if (innerWidth > 900 && !secili) { const f = suzulmus()[0]; if (f) kart(f); } }
     if (o.ara) setTimeout(() => $m('#mcQ').focus(), 50);
     if (!g) try { history.replaceState(null, '', '#mucem'); } catch {}
   }

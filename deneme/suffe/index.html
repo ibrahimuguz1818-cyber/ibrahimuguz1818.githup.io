@@ -587,6 +587,53 @@ body{letter-spacing:-.005em}
 .addcard{border-color:#C9D2E3}
 .addcard b{font-weight:700;letter-spacing:-.02em}
 .addcard .plus{border-color:var(--rust-2);color:var(--rust-2)}
+/* ---- seri destesi ve kutusu ---- */
+.cover.bym{background:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 7%),radial-gradient(110% 60% at 85% 12%,rgba(201,162,92,.28),rgba(201,162,92,0) 60%),linear-gradient(168deg,#3A3F6E,#23274B 62%,#14172F)}
+.hz-card.hz-deste .hz-kick,.hz-card.hz-deste .hz-ttl{padding-right:74px}
+.hz-yig{position:absolute;top:24px;right:24px;width:70px;height:62px;pointer-events:none}
+.hz-yig i.cover{position:absolute;right:0;top:0;width:42px;height:60px;padding:0;border-radius:2px 6px 6px 2px;box-shadow:-3px 3px 8px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.1)}
+.hz-yig i.cover:nth-last-child(2){transform:translateX(-10px) rotate(-7deg)}
+.hz-yig i.cover:nth-last-child(3){transform:translateX(-19px) rotate(-14deg)}
+.hz-yig i.cover:nth-last-child(4){transform:translateX(-27px) rotate(-21deg)}
+.hz-yig b{position:absolute;right:-6px;bottom:-8px;font:700 11px/1 var(--f-mono);background:var(--vz,#C0644E);color:#111;padding:4px 7px;border-radius:999px}
+.hz-cl{display:flex;gap:6px;margin-top:10px}
+.hz-cl span{flex:1;min-width:0;height:28px;border-radius:7px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);position:relative;overflow:hidden;font:600 11.5px/28px var(--f-mono);text-align:center;color:rgba(242,239,232,.85)}
+.hz-cl span i{position:absolute;left:0;bottom:0;height:3px;background:var(--vz,#C0644E)}
+.hz-cl span.cur{box-shadow:inset 0 0 0 1.5px var(--vz,#C0644E)}
+.hzli-cilt button{font-variant-numeric:tabular-nums}
+.kutu{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.kutu[hidden]{display:none}
+.kutu-perde{position:absolute;inset:0;background:rgba(15,18,28,.55);backdrop-filter:blur(3px)}
+.kutu-ic{position:relative;background:var(--surface);color:var(--ink);border-radius:22px;width:min(880px,100%);max-height:100%;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35);padding:22px 24px 24px;animation:kutuAc .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes kutuAc{from{transform:translateY(18px) scale(.98);opacity:0}}
+.kutu-bas{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.kutu-bas small{font:600 10.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--rust-2)}
+.kutu-bas h2{font-family:var(--f-display);font-size:30px;line-height:1.05;margin:6px 0 4px;letter-spacing:-.02em;text-wrap:balance}
+.kutu-bas .au{color:var(--muted);font-size:13.5px}
+.kutu-x{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:22px;line-height:1;color:var(--ink);cursor:pointer}
+.kasa{--k1:#3A3F6E;--k2:#14172F;position:relative;border-radius:14px 14px 10px 10px;padding:34px 22px 0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%),linear-gradient(160deg,var(--k1),var(--k2));box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -14px 24px rgba(0,0,0,.35);overflow-x:auto;overflow-y:hidden}
+.kasa::before{content:attr(data-ad);position:absolute;left:22px;top:11px;font:600 10px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(235,221,191,.55);white-space:nowrap}
+.kasa-sira{display:flex;gap:6px;align-items:flex-end;min-height:296px;padding-bottom:12px;width:max-content;margin:0 auto}
+.kutu .sirt{height:272px;width:66px;padding:12px 6px 10px;border-radius:3px 6px 6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;box-shadow:2px 0 0 rgba(0,0,0,.25),inset -2px 0 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.kutu .sirt:hover{transform:translateY(-8px)}
+.kutu .sirt[aria-pressed="true"]{transform:translateY(-26px);box-shadow:0 12px 20px rgba(0,0,0,.35),inset 0 0 0 1px rgba(235,221,191,.35)}
+.kutu .sirt .no{font:700 22px/1 var(--f-display)}
+.kutu .sirt .sa{writing-mode:vertical-rl;transform:rotate(180deg);font:600 12.5px/1.1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-height:180px}
+.kutu .sirt .il{width:34px;height:4px;border-radius:999px;background:rgba(235,221,191,.22);overflow:hidden}
+.kutu .sirt .il i{display:block;height:100%;background:#E7C98A}
+.kutu .sirt .cur{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#E7C98A}
+.kutu .sirt{position:relative}
+.kutu-bilgi{display:grid;grid-template-columns:1fr auto;gap:14px 18px;align-items:end;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.kutu-bilgi h3{font-family:var(--f-display);font-size:22px;margin:2px 0 4px;line-height:1.1}
+.kutu-bilgi small{color:var(--muted);font-size:12.5px;display:block}
+.kutu-bilgi .bar{margin:8px 0 4px;max-width:360px}
+.kutu-bilgi .pill{white-space:nowrap}
+.kutu-toplam{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font:12px/1.3 var(--f-mono);color:var(--muted)}
+.kutu-toplam b{color:var(--ink);font-weight:700}
+html.kutu-acik{overflow:hidden}
+@media (max-width:640px){.kutu-ic{padding:18px 16px 18px}.kutu-bas h2{font-size:24px}.kutu .sirt{width:54px;height:236px}.kasa-sira{min-height:258px}.kutu-bilgi{grid-template-columns:1fr}.kutu-bilgi .pill{justify-self:start}}
+@media (prefers-reduced-motion:reduce){.kutu .sirt,.kutu-ic{transition:none;animation:none}}
+
 .tag{background:var(--rust-soft);color:var(--rust)}
 .bar{background:#EEF1F5}.bar i{background:var(--rust-2)}
 .cat{box-shadow:none;border:1px solid var(--line)}
@@ -4468,6 +4515,26 @@ function bookStat(b){
   let ch = b.bolumler[0][1]; for (const x of b.bolumler) if (x[0] <= page) ch = x[1];
   return {page, notes, ch, pct: Math.max(1, Math.round(100 * page / b.pages))};
 }
+
+// ---------- seriler: aynı serinin ciltleri rafta tek deste, tıklayınca kutu ----------
+// Seri bilgisi sırasıyla: paketin meta.seri {ad, no} alanı, SERI_EL eşlemesi, başlıktaki "…, N. Cilt" / "… N" kalıbı.
+const SERI_EL = {dc: ["Hobsbawm · Çağlar", 1, 'Eric Hobsbawm'], sc: ["Hobsbawm · Çağlar", 2, 'Eric Hobsbawm'], ic: ["Hobsbawm · Çağlar", 3, 'Eric Hobsbawm']};
+function seriOf(b){
+  if (b.seri && b.seri.ad) return {ad: String(b.seri.ad), no: +b.seri.no || 0};
+  if (SERI_EL[b.key]) return {ad: SERI_EL[b.key][0], no: SERI_EL[b.key][1]};
+  const s = String(b.title || ''), m = s.match(/^(.*?),\s*(\d+)\.\s*[Cc]ilt$/) || s.match(/^(.*\S)\s+(\d{1,2})$/);
+  return m ? {ad: m[1].trim(), no: +m[2]} : null;
+}
+function seriGruplari(list){
+  const G = new Map(), tekli = [];
+  list.forEach(b => { const s = seriOf(b); if (s){ if (!G.has(s.ad)) G.set(s.ad, []); G.get(s.ad).push(Object.assign({}, s, {b})); } });
+  // başlığı serinin adıyla aynı olan kitap 1. cilt sayılır (ör. "Hüccetullâhi'l-Bâliğa" + "… 2")
+  list.forEach(b => { if (!seriOf(b) && G.has(String(b.title || '').trim())) G.get(String(b.title).trim()).push({ad: b.title.trim(), no: 1, b}); });
+  const ciltMi = new Set();
+  G.forEach((L, ad) => { if (L.length < 2) G.delete(ad); else { L.sort((x, y) => x.no - y.no || (x.b.sira || 0) - (y.b.sira || 0)); L.forEach(x => ciltMi.add(x.b)); } });
+  return {G, ciltMi};
+}
+function seriYazar(L){ const a = [...new Set(L.map(x => x.b.author).filter(Boolean))]; return a.length === 1 ? a[0] : (SERI_EL[L[0].b.key] || [])[2] || a.join(', '); }
 // ---------- Suffe başlığı: DARÜLFÜNUN'da R–Ü ve N–U çiftlerinden tek 45° çizgi geçer; alt satırda "bağla" fırça el yazısı ----------
 (() => {
   const NS = 'http://www.w3.org/2000/svg', h1 = document.getElementById('h9Ad'), sv = document.getElementById('h9AdS'), alt = document.getElementById('h9Alt'), bs = document.getElementById('h9Bagla');
@@ -4676,6 +4743,59 @@ function bookStat(b){
   };
 })();
 
+
+function seriStat(b){
+  if (b.key === BK.key){ const last = store.get('page', BK.start), ch = chapterOf(last)[1];
+    return {page: last, ch, pct: Math.max(1, Math.round(100 * last / D.kitap.sayfa)), notes: HL.filter(mine).length + Object.keys(store.get('notlar', {})).length + EK.total()}; }
+  try { return bookStat(b); } catch { return {page: b.start || 1, ch: '—', pct: 1, notes: 0}; }
+}
+window.SERI = {kutuAc: (...a) => kutuAc(...a), stat: b => seriStat(b), gruplar: L => seriGruplari(L), yazar: L => seriYazar(L)};
+function ciltAc(ad, k){ try { localStorage.setItem('seri.son.' + ad, k); } catch {} if (k === BK.key) openReader(); else switchBook(k, true); }
+let kutuEl = null, kutuOnce = null;
+function kutuKapat(){ if (!kutuEl || kutuEl.hidden) return; kutuEl.hidden = true; document.documentElement.classList.remove('kutu-acik'); if (kutuOnce && kutuOnce.focus) kutuOnce.focus(); }
+function kutuAc(ad, L, statOf){
+  if (!L) return;
+  kutuOnce = document.activeElement;
+  if (!kutuEl){
+    kutuEl = document.createElement('div'); kutuEl.className = 'kutu'; kutuEl.hidden = true;
+    kutuEl.setAttribute('role', 'dialog'); kutuEl.setAttribute('aria-modal', 'true');
+    document.body.appendChild(kutuEl);
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') kutuKapat(); });
+  }
+  const st = L.map(x => Object.assign({no: x.no, b: x.b}, statOf(x.b)));
+  const sonKey = (() => { try { return localStorage.getItem('seri.son.' + ad); } catch { return null; } })();
+  let sec = (st.find(x => x.b === BK) || st.find(x => x.b.key === sonKey) || st[0]).b.key;
+  // kasanın rengi: ilk cildin kapak degradesinden
+  let k1 = '', k2 = '';
+  try { const tmp = document.createElement('div'); tmp.className = 'cover ' + (L[0].b.cover.cls || ''); tmp.style.cssText = 'position:absolute;visibility:hidden;width:10px;height:10px'; document.body.appendChild(tmp);
+    const renk = (getComputedStyle(tmp).backgroundImage.match(/rgba?\([^)]*\)/g) || []).filter(c => !/rgba\([^)]*,\s*(0|0?\.\d+)\)/.test(c)); tmp.remove();
+    if (renk.length >= 2){ k1 = renk[0]; k2 = renk[renk.length - 1]; } } catch {}
+  const sayfa = L.reduce((a, x) => a + (x.b.pages || 0), 0), adT = L.reduce((a, x) => a + (x.b.ad || 0), 0), bagT = L.reduce((a, x) => a + (x.b.bag || 0), 0), notT = st.reduce((a, x) => a + x.notes, 0);
+  const kisa = b => String(b.cover.cs || b.title).replace(/<[^>]*>/g, '');
+  kutuEl.setAttribute('aria-label', ad + ' serisi');
+  kutuEl.innerHTML = `<div class="kutu-perde"></div><div class="kutu-ic">
+    <div class="kutu-bas"><div><small>Seri · ${L.length} cilt</small><h2>${esc(ad)}</h2><div class="au">${esc(seriYazar(L))}</div></div><button class="kutu-x" aria-label="Kapat">×</button></div>
+    <div class="kasa" data-ad="${esc(ad)}"${k1 ? ` style="--k1:${k1};--k2:${k2}"` : ''}><div class="kasa-sira">${st.map(x => `<button class="cover ${x.b.cover.cls} sirt" data-k="${x.b.key}" aria-pressed="${x.b.key === sec}" title="${esc(x.b.title)}">${x.b === BK ? '<span class="cur" aria-hidden="true"></span>' : ''}<span class="no">${x.no || '·'}</span><span class="sa">${esc(kisa(x.b))}</span><span class="il"><i style="width:${x.pct}%"></i></span></button>`).join('')}</div></div>
+    <div class="kutu-bilgi" aria-live="polite"></div>
+    <div class="kutu-toplam"><span><b>${sayfa.toLocaleString('tr-TR')}</b> sayfa</span><span><b>${adT.toLocaleString('tr-TR')}</b> ad</span><span><b>${bagT.toLocaleString('tr-TR')}</b> bağlantı</span><span><b>${notT}</b> not ve hâşiye</span></div>
+  </div>`;
+  const bilgi = () => {
+    const x = st.find(y => y.b.key === sec), b = x.b;
+    kutuEl.querySelector('.kutu-bilgi').innerHTML = `<div><small>${esc(b.pub || '')} · ${b.pages} sayfa${b.tr ? ' · ' + esc(b.tr) : ''}</small><h3>${esc(b.title)}</h3>
+      <div class="bar"><i style="width:${x.pct}%"></i></div><small>Kaldığın yer: ${esc(x.ch)} · s. ${x.page} · %${x.pct}</small>
+      <div class="tags" style="margin:8px 0 0"><span class="tag">${b.ad || 0} ad</span><span class="tag">${x.notes} not ve hâşiye</span>${b.tag ? `<span class="tag">${esc(b.tag)}</span>` : ''}</div></div>
+      <button class="pill fill kutu-ac" style="padding:10px 18px">${b === BK ? 'Okumaya devam et →' : 'Bu cildi aç →'}</button>`;
+    kutuEl.querySelector('.kutu-ac').onclick = () => ciltAc(ad, sec);
+  };
+  kutuEl.querySelectorAll('.sirt').forEach(s => {
+    s.onclick = () => { if (sec === s.dataset.k && s.getAttribute('aria-pressed') === 'true' && s.dataset.ikinci) return ciltAc(ad, sec);
+      sec = s.dataset.k; kutuEl.querySelectorAll('.sirt').forEach(o => { o.setAttribute('aria-pressed', o === s); delete o.dataset.ikinci; }); s.dataset.ikinci = 1; bilgi(); };
+    s.ondblclick = () => ciltAc(ad, s.dataset.k);
+  });
+  kutuEl.querySelector('.kutu-perde').onclick = kutuEl.querySelector('.kutu-x').onclick = kutuKapat;
+  bilgi(); kutuEl.hidden = false; document.documentElement.classList.add('kutu-acik');
+  const secili = kutuEl.querySelector('.sirt[aria-pressed="true"]'); if (secili){ secili.focus({preventScroll: true}); secili.scrollIntoView({block: 'nearest', inline: 'center'}); }
+}
 function libRefresh(){
   if (window.__h9Doldur) setTimeout(window.__h9Doldur, 0);
   const last = store.get('page', BK.start);
@@ -5522,15 +5642,28 @@ syncDirty = SYNC.kirli || (() => {});
   const SIRA = Object.keys(KONU), VARS = {ad: 'felsefe', hs: 'tarih', mb: 'islam'};
   KIT.forEach((k, n) => { k.no = n + 1; k.konu = KONU[k.b.konu] ? k.b.konu : (VARS[k.b.cover && k.b.cover.cls] || VARS[k.b.key] || 'bilim');
     k.durum = k.b.durum || ((k.b.last || 0) > 0 ? 'okunuyor' : 'raf'); });
+  // SERİLER: aynı serinin ciltleri tek kart (deste); tıklayınca kutu açılır. KITH tüm ciltleri tutar (bölüm aramaları için).
+  const KITH = KIT.slice();
+  (window.SERI ? SERI.gruplar(KIT.map(k => k.b)).G : new Map()).forEach((L, ad) => {
+    const uy = L.map(x => ({no: x.no, k: KIT.find(k => k.b === x.b)})).filter(x => x.k); if (uy.length < 2) return;
+    const ks = uy.map(x => x.k), top = f => ks.reduce((a, k) => a + (+f(k) || 0), 0), pages = top(k => k.b.pages), son = top(k => k.b.last);
+    const b = {key: 'seri-' + KIT.indexOf(ks[0]) + '-' + ks.length, title: ad, author: SERI.yazar(L), tr: '', pub: ks.length + ' cilt', pages, first: 1, last: son, ad: top(k => k.b.ad), bag: top(k => k.b.bag), bolumler: [], cover: ks[0].b.cover, konu: ks[0].b.konu};
+    const g = {b, seri: {ad, L: uy}, ok: top(k => k.ok), oran: Math.min(1, son / (pages || 1)), done: ks.flatMap(k => k.done), cls: ks[0].cls, no: Math.min(...ks.map(k => k.no)), konu: ks[0].konu,
+      durum: ks.some(k => k.durum === 'okunuyor') ? 'okunuyor' : ks.some(k => k.durum === 'sirada') ? 'sirada' : 'raf'};
+    const at = KIT.indexOf(ks[0]); ks.forEach(k => KIT.splice(KIT.indexOf(k), 1)); KIT.splice(Math.min(at, KIT.length), 0, g);
+  });
+  const anahtar = k => k.seri ? k.seri.L.map(x => x.k.b.key) : [k.b.key];
+  const seriKutu = g => SERI.kutuAc(g.seri.ad, g.seri.L.map(x => ({no: x.no, b: x.k.b})), SERI.stat);
+  const ciltAdi = x => String((x.k.b.cover && x.k.b.cover.cs) || x.no + '. Cilt').replace(/<[^>]*>/g, '');
   const DUR = {okunuyor: 0, sirada: 1, raf: 2};
   const SIRALI = SIRA.flatMap(t => KIT.filter(k => k.konu === t).sort((a, b) => DUR[a.durum] - DUR[b.durum] || a.no - b.no));
   // HALKA (deneme, C senaryosu): Hizâne tek raf — kişisel raf + üyesi olunan halkaların rafları; halka bir süzgeç/mercek
   const HK = window.HALKA && window.HALKA.aktif() ? window.HALKA : null;
-  const benimMi = k => !HK || !HK.benim() || HK.benim().has(k.b.key);
+  const benimMi = k => !HK || !HK.benim() || anahtar(k).some(x => HK.benim().has(x));
   const say = f => KIT.filter(k => benimMi(k) && f(k)).length;
   // iki ayrı süzgeç: halka (suzH: 'tumu' | 'kisisel' | halka kimliği) ve tür (suz: 'tumu' | konu | durum)
   let suz = HK ? 'tumu' : (say(k => k.durum === 'okunuyor') ? 'okunuyor' : 'tumu'), suzH = 'tumu', ara = '', LS = SIRALI;
-  const hUy = (k, h = suzH) => h === 'tumu' || !HK || HK.rafta(h, k.b.key);
+  const hUy = (k, h = suzH) => h === 'tumu' || !HK || anahtar(k).some(x => HK.rafta(h, x));
   const tUy = (k, t = suz) => t === 'tumu' || k.durum === t || k.konu === t;
   const suzUy = k => benimMi(k) && hUy(k) && tUy(k);
   const uyar = k => suzUy(k) && (!ara || (k.b.title + ' ' + k.b.author).toLocaleLowerCase('tr').includes(ara));
@@ -5599,18 +5732,24 @@ syncDirty = SYNC.kirli || (() => {});
     if (ck !== curK){ if (curK && TK.get(curK)) TK.get(curK).classList.remove('cur'); curK = ck;
       const tt = ck && TK.get(ck); if (tt){ tt.classList.add('cur'); const L = tt.offsetLeft - srt.offsetLeft; if (L < srt.scrollLeft + 20 || L > srt.scrollLeft + srt.clientWidth - 20) srt.scrollTo({left: L - srt.clientWidth / 2, behavior: 'smooth'}); } }
   }
-  document.getElementById('shelfN').textContent = KIT.length + ' kitap';
+  document.getElementById('shelfN').textContent = KITH.length + ' kitap' + (KIT.some(k => k.seri) ? ' · ' + KIT.filter(k => k.seri).length + ' seri' : '');
 
   const kart = (k, i) => {
     const b = k.b, c = b.cover || {}, long = (String(c.ct || '').match(/<br>/g) || []).length >= 2;
     return `<div class="in">
-      <div class="hz-info"><div class="hz-kick"><i class="nk"></i>Hizâne · ${String(k.no).padStart(2, '0')}${b.key === cur ? ' · okunuyor' : ''}${hkNokta(b.key)}</div><div class="hz-ttl">${es(b.title)}</div>
+      <div class="hz-info"><div class="hz-kick"><i class="nk"></i>Hizâne · ${String(k.no).padStart(2, '0')}${k.seri ? ' · seri' : ''}${anahtar(k).includes(cur) ? ' · okunuyor' : ''}${hkNokta(anahtar(k)[0])}</div><div class="hz-ttl">${es(b.title)}</div>
       <div class="hz-by">${es(b.author)}${b.tr ? ' · ' + es(b.tr) : ''}</div><div class="hz-pub">${es(b.pub || '')} · ${b.pages} s.</div>
       <div class="hz-bar"><i style="width:${(k.oran * 100).toFixed(1)}%"></i></div>
-      <div class="hz-pl"><span>s. ${b.first}–${b.last}</span><span>%${Math.round(k.oran * 100)}</span></div>
-      <div class="hz-st"><div><b>${fmt(b.ad)}</b><span>ad</span></div><div><b>${fmt(b.bag)}</b><span>bağlantı</span></div><div><b>${k.done.length}</b><span>bölüm işlendi</span></div></div></div></div>`;
+      ${k.seri ? `<div class="hz-cl">${k.seri.L.map(x => `<span class="${x.k.b.key === cur ? 'cur' : ''}" title="${es(x.k.b.title)} · %${Math.round(x.k.oran * 100)}">${x.no || '·'}<i style="width:${(x.k.oran * 100).toFixed(0)}%"></i></span>`).join('')}</div>` : `<div class="hz-pl"><span>s. ${b.first}–${b.last}</span><span>%${Math.round(k.oran * 100)}</span></div>`}
+      <div class="hz-st"><div><b>${fmt(b.ad)}</b><span>ad</span></div><div><b>${fmt(b.bag)}</b><span>bağlantı</span></div>${k.seri ? `<div><b>${k.seri.L.filter(x => x.k.oran >= .995).length}/${k.seri.L.length}</b><span>cilt işlendi</span></div>` : `<div><b>${k.done.length}</b><span>bölüm işlendi</span></div>`}</div></div>${k.seri ? `<div class="hz-yig" aria-hidden="true">${k.seri.L.slice(-4).map(x => `<i class="cover ${es(x.k.b.cover && x.k.b.cover.cls || '')}"></i>`).join('')}<b>${k.seri.L.length}</b></div>` : ''}</div>`;
   };
   const kod = k => {
+    if (k.seri){ const b = k.seri, L = b.L;
+      return `<div class="hz-def"><div class="k">Seri · ${L.length} cilt</div><div class="t">${es(k.b.title)}</div>
+        <div class="a">${es(k.b.author)}</div><div class="a">${fmt(k.b.pages)} sayfa · ${fmt(k.b.ad)} ad · ${fmt(k.b.bag)} bağlantı</div>
+        <div class="s"><b>%${Math.round(k.oran * 100)}</b> işlendi · tıklayınca kutu açılır</div>
+        <div class="k">Ciltler <em>${L.filter(x => x.k.oran >= .995).length} / ${L.length} işlendi</em></div>
+        <ol>${L.map(x => `<li class="${x.k.oran >= .995 ? 'ok' : x === L.find(y => y.k.oran < .995) ? 'nx' : 'no'}"><span>${es(ciltAdi(x))} · %${Math.round(x.k.oran * 100)}</span><i>${fmt(x.k.b.pages)}</i></li>`).join('')}</ol></div>`; }
     const b = k.b, bl = (b.bolumler || []), last = b.last || 0;
     const ni = bl.findIndex(x => x[0] > last), son = ni < 0 ? bl.length : ni;
     const bas = Math.max(0, son - 5), bit = Math.min(bl.length, son + 3);
@@ -5633,8 +5772,8 @@ syncDirty = SYNC.kirli || (() => {});
     const n = mod === 'akis' ? Math.max(6, Math.ceil(6 / LS.length) * LS.length) : LS.length;
     for (let i = 0; i < n; i++){
       const k = LS[i % LS.length];
-      const c = document.createElement('div'); c.className = 'hz-card hz-k-' + k.cls; c.dataset.k = k.b.key; c.dataset.konu = k.konu || ''; c.innerHTML = kart(k, i);
-      c.setAttribute('role', 'button'); c.setAttribute('tabindex', i < LS.length ? '0' : '-1'); c.setAttribute('aria-label', k.b.title + ' kitabını aç');
+      const c = document.createElement('div'); c.className = 'hz-card hz-k-' + k.cls + (k.seri ? ' hz-deste' : ''); c.dataset.k = k.b.key; c.dataset.konu = k.konu || ''; c.innerHTML = kart(k, i);
+      c.setAttribute('role', 'button'); c.setAttribute('tabindex', i < LS.length ? '0' : '-1'); c.setAttribute('aria-label', k.seri ? k.b.title + ' serisi, ' + k.seri.L.length + ' cilt: kutuyu aç' : k.b.title + ' kitabını aç');
       cardsEl.appendChild(c);
       const d = document.createElement('div'); d.className = 'hz-code'; d.innerHTML = kod(k); codesEl.appendChild(d);
       const it = {k, c, d, i, x: 0, y: 0};
@@ -5663,7 +5802,7 @@ syncDirty = SYNC.kirli || (() => {});
   belt.addEventListener('pointerdown', e => { if (e.button) return; hedef = null; drag = {x: e.clientX, x0: e.clientX, t: performance.now(), v: 0, moved: false}; if (mod === 'akis') belt.setPointerCapture(e.pointerId); });
   belt.addEventListener('pointermove', e => { if (!drag) return; const now = performance.now(), dx = e.clientX - drag.x; if (Math.abs(e.clientX - drag.x0) > 6){ drag.moved = true; belt.classList.add('drag'); }
     if (mod === 'akis' && drag.moved){ off += dx; drag.v = dx / Math.max(8, now - drag.t) * 1000 * .8 + drag.v * .2; } drag.x = e.clientX; drag.t = now; });
-  const ac = key => { if (!window.AD) return; if (key === AD.BK.key) AD.openReader(); else AD.switchBook(key, true); };
+  const ac = key => { if (!window.AD) return; const sg = KIT.find(k => k.seri && k.b.key === key); if (sg){ seriKutu(sg); return; } if (key === AD.BK.key) AD.openReader(); else AD.switchBook(key, true); };
   const birak = e => { if (!drag) return; const d = drag; drag = null; belt.classList.remove('drag');
     if (d.moved){ if (mod === 'akis') vel = d.v; return; }
     if (mod === 'raf'){ const el = document.elementFromPoint(e.clientX, e.clientY), c = el && el.closest('.hz-card'); if (c) ac(c.dataset.k); else rafT0 = performance.now(); return; }
@@ -5783,14 +5922,17 @@ syncDirty = SYNC.kirli || (() => {});
   const liEl = document.getElementById('hzLi'), liAra = document.getElementById('hzLiAra'), liSrt = document.getElementById('hzLiSrt'), liLs = document.getElementById('hzLiLs'), liSay = document.getElementById('hzLiSay');
   let liQ = '', liSec = 0;
   try { liSrt.value = localStorage.getItem('hz.srt') || 'konu'; } catch {}
+  // bölüm eşleşmeleri: [sayfa, bölüm adı, cildin anahtarı]; seride her cildin kendi bölümleri aranır
+  const blBul = (k, q) => (k.seri ? k.seri.L.map(x => x.k) : [k]).flatMap(kk => (kk.b.bolumler || []).filter(x => KATLA(x[1]).includes(q)).map(x => [x[0], (k.seri ? (kk.b.cover && kk.b.cover.cs ? String(kk.b.cover.cs).replace(/<[^>]*>/g, '') + ' · ' : '') : '') + x[1], kk.b.key]));
+  const ciltDug = (k, sinif) => k.seri ? `<div class="${sinif} hzli-cilt">${k.seri.L.map(x => `<button data-k="${es(x.k.b.key)}" data-p="0">${es(ciltAdi(x))}<i>%${Math.round(x.k.oran * 100)}</i></button>`).join('')}</div>` : '';
   function liste(){
     if (!liEl) return;
     const q = KATLA(liQ.trim());
     let L = SIRALI.filter(suzUy);
     const sonuc = [];
     for (const k of L){
-      const kb = KATLA(k.b.title + ' ' + (k.b.author || '') + ' ' + (k.b.tr || ''));
-      const bl = q ? (k.b.bolumler || []).filter(x => KATLA(x[1]).includes(q)) : [];
+      const kb = KATLA(k.b.title + ' ' + (k.b.author || '') + ' ' + (k.b.tr || '') + (k.seri ? ' ' + k.seri.L.map(x => x.k.b.title).join(' ') : ''));
+      const bl = q ? blBul(k, q) : [];
       if (q && !kb.includes(q) && !bl.length) continue;
       sonuc.push({k, bl, kitapEs: !q || kb.includes(q)});
     }
@@ -5800,13 +5942,13 @@ syncDirty = SYNC.kirli || (() => {});
     else if (sr === 'kalan') sonuc.sort((a, b) => a.k.oran - b.k.oran || a.k.no - b.k.no);
     if (q) sonuc.sort((a, b) => (b.kitapEs - a.kitapEs));
     liSec = Math.min(liSec, Math.max(0, sonuc.length - 1));
-    liSay.textContent = sonuc.length + ' kitap' + (q ? ' · “' + liQ.trim() + '”' : '') + (suzAd() ? ' · süzgeç: ' + suzAd() : '');
+    liSay.textContent = (sonuc.some(x => x.k.seri) ? (sonuc.filter(x => !x.k.seri).length + ' kitap · ' + sonuc.filter(x => x.k.seri).length + ' seri') : sonuc.length + ' kitap') + (q ? ' · “' + liQ.trim() + '”' : '') + (suzAd() ? ' · süzgeç: ' + suzAd() : '');
     liLs.innerHTML = sonuc.length ? sonuc.map(({k, bl}, n) => `<li><button class="hzli-r${n === liSec && q ? ' sec' : ''}" data-k="${es(k.b.key)}" style="--kc:${KRENK[k.konu] || '#BBB'}">
         <span class="hl-cz" aria-hidden="true"></span>
-        <span class="hl-ad"><b>${isle(k.b.title, q)}${hkNokta(k.b.key)}</b><span>${isle(k.b.author || '', q)}${k.b.tr ? ' · ' + es(k.b.tr) : ''}</span></span>
-        <span class="hl-kn">${KONU[k.konu] ? KONU[k.konu][0] : ''}${k.b.key === cur ? ' · açık' : ''}</span>
+        <span class="hl-ad"><b>${isle(k.b.title, q)}${hkNokta(anahtar(k)[0])}</b><span>${isle(k.b.author || '', q)}${k.b.tr ? ' · ' + es(k.b.tr) : ''}</span></span>
+        <span class="hl-kn">${KONU[k.konu] ? KONU[k.konu][0] : ''}${k.seri ? ' · ' + k.seri.L.length + ' cilt' : ''}${anahtar(k).includes(cur) ? ' · açık' : ''}</span>
         <span class="hl-il"><i style="--p:${(k.oran * 100).toFixed(1)}%"></i><span>s. ${k.b.first || 1}–${k.b.last || 0} / ${k.b.pages || '?'}</span><em>%${Math.round(k.oran * 100)}</em></span>
-      </button>${bl.length ? `<div class="hzli-bl">${bl.slice(0, 6).map(x => `<button data-k="${es(k.b.key)}" data-p="${x[0]}">${isle(x[1], q)}<i>s. ${x[0]}</i></button>`).join('')}${bl.length > 6 ? `<button data-k="${es(k.b.key)}" data-p="${bl[6][0]}">+${bl.length - 6} bölüm daha</button>` : ''}</div>` : ''}</li>`).join('')
+      </button>${bl.length ? `<div class="hzli-bl">${bl.slice(0, 6).map(x => `<button data-k="${es(x[2])}" data-p="${x[0]}">${isle(x[1], q)}<i>s. ${x[0]}</i></button>`).join('')}${bl.length > 6 ? `<button data-k="${es(bl[6][2])}" data-p="${bl[6][0]}">+${bl.length - 6} bölüm daha</button>` : ''}</div>` : ciltDug(k, 'hzli-bl')}</li>`).join('')
       : `<li class="hzli-bos">“${es(liQ.trim())}” ile eşleşen kitap ya da bölüm yok.</li>`;
   }
   window.__hzListe = liste;
@@ -5833,10 +5975,10 @@ syncDirty = SYNC.kirli || (() => {});
       if (!kl.length) continue;
       const sat = [];
       for (const k of kl){
-        const kb = KATLA(k.b.title + ' ' + (k.b.author || '') + ' ' + (k.b.tr || ''));
-        const bl = q ? (k.b.bolumler || []).filter(x => KATLA(x[1]).includes(q)) : [];
+        const kb = KATLA(k.b.title + ' ' + (k.b.author || '') + ' ' + (k.b.tr || '') + (k.seri ? ' ' + k.seri.L.map(x => x.k.b.title).join(' ') : ''));
+        const bl = q ? blBul(k, q) : [];
         if (q && !kb.includes(q) && !bl.length) continue;
-        sat.push(`<li><button class="hzkt-k${k.b.key === cur ? ' acik' : ''}" data-k="${es(k.b.key)}"><span class="t1"><b>${isle(k.b.title, q)}${hkNokta(k.b.key)}</b><em>%${Math.round(k.oran * 100)}</em></span><span class="t2">${isle(k.b.author || '', q)}</span><span class="t3" style="--p:${(k.oran * 100).toFixed(1)}%"></span></button>${bl.length ? `<div class="hzkt-bl">${bl.slice(0, 5).map(x => `<button data-k="${es(k.b.key)}" data-p="${x[0]}"><span>${isle(x[1], q)}</span><i>s. ${x[0]}</i></button>`).join('')}${bl.length > 5 ? `<button data-k="${es(k.b.key)}" data-p="${bl[5][0]}"><span>+${bl.length - 5} bölüm daha</span></button>` : ''}</div>` : ''}</li>`);
+        sat.push(`<li><button class="hzkt-k${anahtar(k).includes(cur) ? ' acik' : ''}" data-k="${es(k.b.key)}"><span class="t1"><b>${isle(k.b.title, q)}${k.seri ? ' <small>· ' + k.seri.L.length + ' cilt</small>' : ''}${hkNokta(anahtar(k)[0])}</b><em>%${Math.round(k.oran * 100)}</em></span><span class="t2">${isle(k.b.author || '', q)}</span><span class="t3" style="--p:${(k.oran * 100).toFixed(1)}%"></span></button>${bl.length ? `<div class="hzkt-bl">${bl.slice(0, 5).map(x => `<button data-k="${es(x[2])}" data-p="${x[0]}"><span>${isle(x[1], q)}</span><i>s. ${x[0]}</i></button>`).join('')}${bl.length > 5 ? `<button data-k="${es(bl[5][2])}" data-p="${bl[5][0]}"><span>+${bl.length - 5} bölüm daha</span></button>` : ''}</div>` : (k.seri ? ciltDug(k, 'hzkt-bl').replace(/<button data-k="([^"]*)" data-p="0">([^<]*)<i>/g, '<button data-k="$1" data-p="0"><span>$2</span><i>') : '')}</li>`);
       }
       if (!sat.length) continue; top += sat.length;
       h += `<section class="hzkt-s" style="--kc:${KRENK[t] || '#111'}"><h3>${KONU[t][0]} <i>${sat.length}${q ? ' / ' + kl.length : ''}</i></h3><ol>${sat.join('')}</ol></section>`;
@@ -5857,15 +5999,16 @@ syncDirty = SYNC.kirli || (() => {});
   function pkCiz(){
     const q = KATLA(pkAra.value.trim()); const kit = [], bol = [];
     for (const k of KIT){
-      const kb = KATLA(k.b.title + ' ' + (k.b.author || ''));
+      const kb = KATLA(k.b.title + ' ' + (k.b.author || '') + (k.seri ? ' ' + k.seri.L.map(x => x.k.b.title).join(' ') : ''));
       if (!q || kb.includes(q)) kit.push({t: 'k', k});
-      if (q) for (const x of (k.b.bolumler || [])) if (KATLA(x[1]).includes(q)) bol.push({t: 'b', k, x});
+      if (q && k.seri) for (const x of k.seri.L) if (KATLA(x.k.b.title).includes(q)) kit.push({t: 'k', k: x.k});
     }
-    if (!q) kit.sort((a, b) => (b.k.b.key === cur) - (a.k.b.key === cur) || DUR[a.k.durum] - DUR[b.k.durum] || a.k.no - b.k.no);
+    if (q) for (const k of KITH) for (const x of (k.b.bolumler || [])) if (KATLA(x[1]).includes(q)) bol.push({t: 'b', k, x});
+    if (!q) kit.sort((a, b) => anahtar(b.k).includes(cur) - anahtar(a.k).includes(cur) || DUR[a.k.durum] - DUR[b.k.durum] || a.k.no - b.k.no);
     pkS = [...kit.slice(0, q ? 8 : 12), ...bol.slice(0, 30)]; pkI = Math.min(pkI, Math.max(0, pkS.length - 1));
     let h = '', n = 0;
     const kk = pkS.filter(o => o.t === 'k'), bb = pkS.filter(o => o.t === 'b');
-    if (kk.length) h += '<div class="pk-gr">' + (q ? 'Kitaplar' : 'Kitaplar · açık olan üstte') + '</div>' + kk.map(o => `<button class="pk-o${n === pkI ? ' sec' : ''}" data-i="${n++}" role="option"><b>${isle(o.k.b.title, q)}</b><span>${isle(o.k.b.author || '', q)}</span><i>%${Math.round(o.k.oran * 100)}</i></button>`).join('');
+    if (kk.length) h += '<div class="pk-gr">' + (q ? 'Kitaplar' : 'Kitaplar · açık olan üstte') + '</div>' + kk.map(o => `<button class="pk-o${n === pkI ? ' sec' : ''}" data-i="${n++}" role="option"><b>${isle(o.k.b.title, q)}${o.k.seri ? ' · ' + o.k.seri.L.length + ' cilt' : ''}</b><span>${isle(o.k.b.author || '', q)}</span><i>%${Math.round(o.k.oran * 100)}</i></button>`).join('');
     if (bb.length) h += '<div class="pk-gr">Bölümler</div>' + bb.map(o => `<button class="pk-o${n === pkI ? ' sec' : ''}" data-i="${n++}" role="option"><b>${isle(o.x[1], q)}</b><span>${es(o.k.b.title)}</span><i>s. ${o.x[0]}</i></button>`).join('');
     pkLs.innerHTML = h || `<div class="pk-bos">“${es(pkAra.value.trim())}” ile eşleşen kitap ya da bölüm yok.</div>`;
     const se = pkLs.querySelector('.sec'); if (se) se.scrollIntoView({block: 'nearest'});

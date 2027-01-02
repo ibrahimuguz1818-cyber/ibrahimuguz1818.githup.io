@@ -4767,7 +4767,9 @@ const SYNC = (() => {
     return H.varsayilan(f.kitap === '_mucem' ? null : f.kitap);
   };
   const halkaAta = (hedef, r) => { if (!('halka' in r)) return hedef; if (r.halka){ hedef.hk = r.halka; delete hedef.oz; } else { hedef.oz = true; delete hedef.hk; } return hedef; };
-  const hashOf = o => fnv(JSON.stringify(strip(o)));
+  // anahtar sırasından bağımsız özet: sunucu (jsonb) anahtarları kendi sırasına dizer; düz JSON.stringify her dönüşte
+  // "değişmiş" sanıp kaydı yeniden gönderiyordu (gönder → canlı yankı → birleştir → gönder döngüsü)
+  const hashOf = o => fnv(stab(strip(o)));
 
   let bilinen = LSG('sync.bilinen', {});      // id -> {h, m(benim mi), k(kitap), t(tür)}
   let son = LSG('sync.son', '1970-01-01T00:00:00+00:00');
@@ -4929,6 +4931,8 @@ const SYNC = (() => {
         if (r.silindi){ if (i >= 0) arr.splice(i, 1); }
         else {
           yeni = halkaAta(Object.assign({}, r.veri, {id: r.id, u: r.sahip}), r);
+          // elimdekiyle aynıysa hiçbir şeye dokunma (kendi gönderdiğimin yankısı): ekran ve gönderim tetiklenmez
+          if (i >= 0 && hashOf(arr[i]) === hashOf(yeni) && (arr[i].u || r.sahip) === r.sahip){ bilinen[r.id] = {h: hashOf(yeni), m: benim ? 1 : 0, k: r.kitap, t: r.tur}; continue; }
           if (i >= 0){ Object.keys(arr[i]).forEach(k => { if (!(k in yeni)) delete arr[i][k]; }); Object.assign(arr[i], yeni); } else arr.push(yeni);
           if (ad === 'vurgular') arr.sort((a, b) => kOf2(a) - kOf2(b));
         }
@@ -5209,7 +5213,13 @@ const SYNC = (() => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden){ cek(); gonder(); } });
   setInterval(() => { if (rt !== 'SUBSCRIBED') cek(); }, 20000);
   setInterval(katalogCek, 10 * 60000);
-  EK.ready.then(async () => { cizDurum(); await cek(); await gonder(); canli(); katalogCek(); uyeleriCek(); });
+  // özet biçimi değişti (v2): eski özetleri bu cihazdaki kayıtlardan yeniden hesapla ki her şey bir kez daha gönderilmesin
+  async function ozetGoc(){
+    if (LSG('sync.ozetv', 1) >= 2) return;
+    try { (await yerel()).forEach(y => { if (bilinen[y.id]) bilinen[y.id].h = hashOf(y.o); }); } catch (e){ console.warn('özet göçü', e); }
+    LSS('sync.ozetv', 2); kaydetDurum();
+  }
+  EK.ready.then(async () => { cizDurum(); await ozetGoc(); await cek(); await gonder(); canli(); katalogCek(); uyeleriCek(); });
   window.addEventListener('beforeunload', ev => { if (bekleyen && navigator.onLine !== false && gonderiyor){ ev.preventDefault(); ev.returnValue = ''; } });
   return {kirli, gonder, cek, durum: () => durum};
 })();

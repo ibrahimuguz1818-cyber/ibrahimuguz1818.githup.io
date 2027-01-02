@@ -228,7 +228,7 @@ create policy halka_kayit_guncelle on public.kayitlar as restrictive for update 
 alter table public.kitaplar enable row level security;
 drop policy if exists halka_kitap_oku on public.kitaplar;
 create policy halka_kitap_oku on public.kitaplar as restrictive for select to authenticated
-  using (key in (select public.erisilen_kitaplar()));
+  using ((select public.kurucu_mu()) or sahip = (select auth.uid()) or key in (select public.erisilen_kitaplar()));  -- kurucu ve sahip: yeni yüklenen satırı da görmeli (upsert)
 drop policy if exists halka_kitap_yaz on public.kitaplar;
 create policy halka_kitap_yaz on public.kitaplar as restrictive for insert to authenticated
   with check ((select public.kurucu_mu()) or sahip = (select auth.uid()));
@@ -247,7 +247,7 @@ create policy halka_uye_oku on public.uyeler as restrictive for select to authen
 -- kitap dosyaları (depo: kitaplar): yalnız erişilebilen kitapların dosyaları; yazmak yalnız kurucuya
 drop policy if exists halka_depo_oku on storage.objects;
 create policy halka_depo_oku on storage.objects as restrictive for select to authenticated
-  using (bucket_id <> 'kitaplar' or split_part(name, '/', 1) = '_mucem'
+  using (bucket_id <> 'kitaplar' or (select public.kurucu_mu()) or split_part(name, '/', 1) = '_mucem'
          or split_part(name, '/', 1) in (select public.erisilen_kitaplar()));
 drop policy if exists halka_depo_ekle on storage.objects;
 create policy halka_depo_ekle on storage.objects as restrictive for insert to authenticated

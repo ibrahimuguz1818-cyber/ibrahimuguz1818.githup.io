@@ -4771,7 +4771,7 @@ function kutuAc(ad, L, statOf){
     const renk = (getComputedStyle(tmp).backgroundImage.match(/rgba?\([^)]*\)/g) || []).filter(c => !/rgba\([^)]*,\s*(0|0?\.\d+)\)/.test(c)); tmp.remove();
     if (renk.length >= 2){ k1 = renk[0]; k2 = renk[renk.length - 1]; } } catch {}
   const sayfa = L.reduce((a, x) => a + (x.b.pages || 0), 0), adT = L.reduce((a, x) => a + (x.b.ad || 0), 0), bagT = L.reduce((a, x) => a + (x.b.bag || 0), 0), notT = st.reduce((a, x) => a + x.notes, 0);
-  const kisa = b => String(b.cover.cs || b.title).replace(/<[^>]*>/g, '');
+  const kisa = b => String((b.seri && b.seri.sirt) || b.cover.cs || b.title).replace(/<[^>]*>/g, '');
   kutuEl.setAttribute('aria-label', ad + ' serisi');
   kutuEl.innerHTML = `<div class="kutu-perde"></div><div class="kutu-ic">
     <div class="kutu-bas"><div><small>Seri · ${L.length} cilt</small><h2>${esc(ad)}</h2><div class="au">${esc(seriYazar(L))}</div></div><button class="kutu-x" aria-label="Kapat">×</button></div>

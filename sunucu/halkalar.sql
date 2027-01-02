@@ -147,6 +147,23 @@ end $$;
 drop trigger if exists kitaplar_yeni_tetik on public.kitaplar;
 create trigger kitaplar_yeni_tetik after insert on public.kitaplar for each row execute function public.kitaplar_yeni_tetik();
 
+-- e-postayla davet edilmiş (davetler tablosundaki) biri eski yoldan katılırsa kurucunun ilk halkasına girer
+create or replace function public.uyeler_yeni_tetik() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare h uuid;
+begin
+  if exists (select 1 from public.davetler where lower(eposta) = lower(coalesce(new.eposta, ''))) then
+    select id into h from public.halkalar where sahip = public.suffe_kurucu() order by olusturuldu limit 1;
+    if h is not null then
+      insert into public.halka_uyeler (halka, uid, rol) values (h, new.uid, case when new.rol = 'yonetici' then 'yonetici' else 'uye' end)
+        on conflict do nothing;
+    end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists uyeler_yeni_tetik on public.uyeler;
+create trigger uyeler_yeni_tetik after insert on public.uyeler for each row execute function public.uyeler_yeni_tetik();
+
 -- ---------- 5) İLK ÇALIŞTIRMA: bugünkü her şeyi "Darülfünun Halkası"na taşı ----------
 do $$
 declare h uuid; k uuid;
@@ -361,7 +378,7 @@ begin
   select email into em from auth.users where id = me;
   if not exists (select 1 from public.uyeler where uid = me) then
     insert into public.uyeler (uid, ad, rol, katildi, eposta)
-      values (me, left(coalesce(nullif(trim(p_ad), ''), split_part(coalesce(em, ''), '@', 1), 'Okur'), 60), 'uye', now(), em);
+      values (me, left(coalesce(nullif(trim(p_ad), ''), nullif(split_part(coalesce(em, ''), '@', 1), ''), 'Okur'), 60), 'uye', now(), coalesce(em, ''));
   end if;
   insert into public.halka_uyeler (halka, uid, rol) values (d.halka, me, 'uye') on conflict do nothing;
   select uid, ad, rol, eposta into u from public.uyeler where uid = me;

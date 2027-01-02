@@ -2077,6 +2077,18 @@ window.BULUT = (() => {
   const LSS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const B = {sb: null, me: LSG('suffe.ben', null), uyeler: LSG('suffe.uyeler', {}), katalog: LSG('suffe.katalog', []), cevrimdisi: false, ayar: null};
+  // DENEME: bu sayfadan yüklenen paketler sunucudaki kitaplığa (kitaplar tablosu) girmez; depoda deneme/ altında,
+  // kendi listesiyle (deneme/katalog.json) durur. Yalnız bu deneme sayfası görür; ana site değişmez.
+  // Aynı anahtarlı kitap sunucuda da varsa denemede denemedeki sürüm açılır.
+  const DK_YOL = 'deneme/katalog.json';
+  const katKayit = a => (a || []).filter(r => !r.deneme);
+  async function denemeKatAl(){
+    try {
+      const {data, error} = await B.sb.storage.from('kitaplar').createSignedUrl(DK_YOL, 120); if (error) return [];
+      const r = await fetch(data.signedUrl, {cache: 'no-store'}); if (!r.ok) return [];
+      const a = await r.json(); return Array.isArray(a) ? a : [];
+    } catch { return []; }
+  }
   B.ad = uid => (B.uyeler[uid] && B.uyeler[uid].ad) || 'Bir üye';
   B.yonetici = () => !!(B.me && B.me.rol === 'yonetici');
   // kurucu: halkaya ilk katılan hesap (grubu kuran). Kitap paketleri, kitap sırası ve Defter yazısı yalnız onda.
@@ -2349,24 +2361,27 @@ window.BULUT = (() => {
 
   // ---------- 4) yönetici: paket yükle ----------
   async function paketYukle(file, durum){
+    // DENEME: kitaplar tablosuna yazmaz; paket deneme/ altına, satırı deneme/katalog.json'a
     durum = durum || (() => {});
     durum('Paket okunuyor…');
     const txt = await file.text(); let p;
     try { p = JSON.parse(txt); } catch { throw new Error('Bu dosya bir kitap paketi değil.'); }
     if (p.tur !== 'suffe-paket' || !p.key || !p.meta) throw new Error('Bu dosya bir kitap paketi değil.');
-    const {data: eski} = await B.sb.from('kitaplar').select('*').eq('key', p.key).maybeSingle();
-    const surum = ((eski && eski.surum) || 0) + 1, yol = `${p.key}/${surum}-${Date.now().toString(36)}.json`;
-    durum(`“${p.meta.title}” yükleniyor (${(file.size / 1e6).toFixed(1)} MB)…`);
+    const kat = B._dk || await denemeKatAl(), eski = kat.find(r => r.key === p.key);
+    const surum = ((eski && eski.surum) || 0) + 1, yol = `deneme/${p.key}-${surum}-${Date.now().toString(36)}.json`;
+    durum(`“${p.meta.title}” denemeye yükleniyor (${(file.size / 1e6).toFixed(1)} MB)…`);
     const up = await B.sb.storage.from('kitaplar').upload(yol, new Blob([txt], {type: 'application/json'}), {contentType: 'application/json', upsert: false});
     if (up.error) throw up.error;
-    const sira = p.meta.sira ?? (eski ? eski.sira : B.katalog.length);
-    const {error} = await B.sb.from('kitaplar').upsert({key: p.key, meta: p.meta, surum, dosya: yol, boyut: file.size, sira});
-    if (error) throw error;
+    const row = {key: p.key, meta: p.meta, surum, dosya: yol, boyut: file.size, sira: p.meta.sira ?? (eski ? eski.sira : 50)};
+    const yeni = kat.filter(r => r.key !== p.key).concat(row).sort((x, y) => (x.sira ?? 0) - (y.sira ?? 0));
+    const up2 = await B.sb.storage.from('kitaplar').upload(DK_YOL, new Blob([JSON.stringify(yeni)], {type: 'application/json'}), {contentType: 'application/json', upsert: true, cacheControl: '0'});
+    if (up2.error){ B.sb.storage.from('kitaplar').remove([yol]).catch(() => {}); throw up2.error; }
+    B._dk = yeni; LSS('suffe.denemeKat', yeni);
     if (eski && eski.dosya) B.sb.storage.from('kitaplar').remove([eski.dosya]).catch(() => {});
     if (!(await paketBol(p.key, surum, p))) await paketYaz(p.key, {surum, paket: p});
-    try { const mi = mucemCikar(p, surum); await mucemYolla(mi); await paketYaz('mucem:' + p.key, {surum, mi}); } catch (e){ console.warn('mucem dizini', e); }
-    durum(`“${p.meta.title}” yüklendi (sürüm ${surum}). Grup üyeleri uygulamayı açınca yeni hali gelir.`);
-    return {key: p.key, surum};
+    try { await paketYaz('mucem:' + p.key, {surum, mi: mucemCikar(p, surum)}); } catch {}
+    durum(`“${p.meta.title}” denemeye yüklendi (sürüm ${surum}). Yalnız deneme sayfasında görünür; ana site değişmez.`);
+    return {key: p.key, surum, row: Object.assign({deneme: 1}, row)};
   }
   B.paketYukle = paketYukle;
 
@@ -2419,11 +2434,16 @@ window.BULUT = (() => {
         B.me = {uid: me_.uid, ad: me_.ad, rol: me_.rol, eposta: me_.eposta}; LSS('suffe.ben', B.me);
         const [uy, kt] = await Promise.all([zaman(B.sb.from('uyeler').select('uid,ad,rol,katildi'), 8000), zaman(B.sb.from('kitaplar').select('*').order('sira'), 8000)]);
         if (!uy.error) B.uyeleriAl(uy.data);
-        if (!kt.error){ B.katalog = kt.data; LSS('suffe.katalog', B.katalog); }
+        if (!kt.error){ B.katalog = kt.data; LSS('suffe.katalog', katKayit(B.katalog)); }
       } catch (e){ B.cevrimdisi = true; B.sonHata = String(e && e.message || e); console.warn('bulut', e); }
     } else B.cevrimdisi = true;
     if (session && B.me && session.user.id !== B.me.uid){ B.me = null; localStorage.removeItem('suffe.ben'); return basla(); }
     if (!B.me) return girisEkrani('giris', 'Sunucuya bağlanılamadı' + (B.sonHata ? ': ' + B.sonHata : '') + '. İnternete bağlanıp yeniden dene.');
+    { let dk = LSG('suffe.denemeKat', []);
+      if (!B.cevrimdisi){ dk = await zaman(denemeKatAl(), 8000).catch(() => dk); LSS('suffe.denemeKat', dk); }
+      B._dk = dk = (Array.isArray(dk) ? dk : []);
+      const sv = B.katalog.filter(r => !r.deneme && !dk.some(d => d.key === r.key));
+      B.katalog = sv.concat(dk.map(r => Object.assign({}, r, {deneme: 1}))).sort((a, b) => (a.sira ?? 0) - (b.sira ?? 0)); }
     if (!B.katalog.length) return bosEkrani();
 
     const h = (location.hash.match(/^#(?:oku|kitap)-(\w+)/) || [])[1];
@@ -2480,10 +2500,10 @@ window.BULUT = (() => {
       let mi = null;
       const acik = window.__PACK && window.__PACK.key === row.key && window.__PACK_SURUM === row.surum ? window.__PACK : null;
       if (acik) mi = mucemCikar(acik, row.surum);
-      if (!mi && !B.cevrimdisi){ try { const j = await mucemIndir(row.key + '/mucem.json'); if (j && j.tur === 'suffe-mucem' && j.surum === row.surum) mi = j; } catch {} }
+      if (!mi && !B.cevrimdisi && !row.deneme){ try { const j = await mucemIndir(row.key + '/mucem.json'); if (j && j.tur === 'suffe-mucem' && j.surum === row.surum) mi = j; } catch {} }
       if (!mi && (await paketSurum(row.key)) === row.surum){
         const kp = await paketOku(row.key);
-        if (kp && kp.paket && kp.surum === row.surum){ mi = mucemCikar(kp.paket, row.surum); if (B.yonetici() && !B.cevrimdisi) mucemYolla(mi).catch(e => console.warn('mucem yolla', e)); }
+        if (kp && kp.paket && kp.surum === row.surum){ mi = mucemCikar(kp.paket, row.surum); if (B.yonetici() && !B.cevrimdisi && !row.deneme) mucemYolla(mi).catch(e => console.warn('mucem yolla', e)); }
       }
       if (mi){ out.push(mi); if (mi.surum === row.surum) await paketYaz(ck, {surum: row.surum, mi}); }
       else if (c && c.mi) out.push(c.mi);
@@ -5100,9 +5120,10 @@ const SYNC = (() => {
   function kitapGeldi(row){
     if (!row || !row.key) return;
     const eski = BU.katalog.find(r => r.key === row.key);
-    if (eski && eski.surum >= row.surum) return;
+    if (eski && eski.deneme && !row.deneme) return;   // denemede denemedeki sürüm kalır
+    if (eski && !!eski.deneme === !!row.deneme && eski.surum >= row.surum) return;
     BU.katalog = BU.katalog.filter(r => r.key !== row.key).concat(row).sort((a, b) => a.sira - b.sira);
-    LSS('suffe.katalog', BU.katalog);
+    LSS('suffe.katalog', BU.katalog.filter(r => !r.deneme));
     bildir(`${row.meta.title}: ${eski ? 'yeni bölüm geldi' : 'kitaplığa eklendi'}.`, eski && row.key !== BK.key ? 'Tamam' : 'Şimdi aç', () => { if (!eski){ try { localStorage.setItem('lib.current', row.key); } catch {} location.hash = '#kitap-' + row.key; } if (row.key === BK.key || !eski) location.reload(); });
   }
 
@@ -5280,23 +5301,24 @@ const SYNC = (() => {
   const kapakRenk = key => { const c = (window.__suffeKapak && window.__suffeKapak(key)) || ''; const m = c.match(/--c1:([^;]+);[^"]*--acc:([^;"]+)/); return m ? [m[1], m[2]] : ['#1F3A78', '#AFC0E2']; };
   const kapakMini = (key, ad, alt) => { const [a, b] = kapakRenk(key); return `<div class="hsy-kapak" style="background:linear-gradient(160deg,${a},${a} 60%,${b})"><span>${hsEsc(ad)}</span>${alt ? `<small>${hsEsc(alt)}</small>` : ''}</div>`; };
   function hsKitaplar(g){
-    const kat = BU.katalog.slice().sort((a, b) => (a.sira ?? 0) - (b.sira ?? 0));
+    const kat = BU.katalog.filter(r => !r.deneme).sort((a, b) => (a.sira ?? 0) - (b.sira ?? 0));
     g.innerHTML = `<section class="hsy-panel">
       <label class="hsy-birak" id="hsyB"><span class="hsy-ik"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
-        <b>Kitap paketi ekle</b><span class="hsy-ip">…-paket.json dosyasını buraya sürükle ya da seç</span><span class="hsy-btn" style="display:inline-flex;align-items:center;margin-top:4px">Dosya seç</span>
-        <input type="file" id="hsyF" accept=".json,application/json" hidden></label>
+        <b>Denemeye paket ekle</b><span class="hsy-ip">Bir ya da birkaç .json paketini buraya sürükle ya da seç. Yalnız denemede görünür; ana site değişmez.</span><span class="hsy-btn" style="display:inline-flex;align-items:center;margin-top:4px">Dosya seç</span>
+        <input type="file" id="hsyF" accept=".json,application/json" multiple hidden></label>
       <p class="hsy-msg hata" id="hsyFm"></p>
       <div class="hsy-oniz" id="hsyO" hidden></div>
       <div class="hsy-kutu"><h3>Kitaplıktaki kitaplar</h3>${kat.map((r, i) => `<div class="hsy-kitap">${kapakMini(r.key, r.meta.title)}
         <span class="hsy-kb"><b>${hsEsc(r.meta.title)}</b><small>${hsEsc((r.meta.tag || '').replace(/ işlendi$/, ''))} · sürüm ${r.surum} · ${((r.boyut || 0) / 1e6).toLocaleString('tr-TR', {maximumFractionDigits: 1})} MB</small></span>
         <span class="hsy-ok"><button class="hsy-mini" data-up="${i}" aria-label="${hsEsc(r.meta.title)}: yukarı" ${i ? '' : 'disabled'}>▲</button><button class="hsy-mini" data-dn="${i}" aria-label="${hsEsc(r.meta.title)}: aşağı" ${i < kat.length - 1 ? '' : 'disabled'}>▼</button></span></div>`).join('')}<div style="height:6px"></div></div>
+      ${(() => { const dk = BU.katalog.filter(r => r.deneme).sort((a, b) => (a.sira ?? 0) - (b.sira ?? 0)); return dk.length ? `<div class="hsy-kutu"><h3>Yalnız denemedeki kitaplar</h3>${dk.map(r => `<div class="hsy-kitap">${kapakMini(r.key, r.meta.title)}<span class="hsy-kb"><b>${hsEsc(r.meta.title)}</b><small>deneme · sürüm ${r.surum} · ${((r.boyut || 0) / 1e6).toLocaleString('tr-TR', {maximumFractionDigits: 1})} MB</small></span></div>`).join('')}<div style="height:6px"></div></div>` : ''; })()}
       <p class="hsy-ip">Oklarla Hizâne'deki sırayı değiştir. Bir kitabın yeni bölümleri için yeni paketini yukarıya bırakman yeter.</p></section>`;
     const sirala = async (i, j) => {
       [kat[i], kat[j]] = [kat[j], kat[i]];
       g.querySelectorAll('.hsy-ok button').forEach(b => b.disabled = true);
       const isler = kat.map((r, n) => r.sira === n ? null : sb.from('kitaplar').update({sira: n}).eq('key', r.key).then(({error}) => { if (!error) r.sira = n; return error; })).filter(Boolean);
       const hata = (await Promise.all(isler)).find(Boolean);
-      BU.katalog.sort((a, b) => (a.sira ?? 0) - (b.sira ?? 0)); LSS('suffe.katalog', BU.katalog);
+      BU.katalog.sort((a, b) => (a.sira ?? 0) - (b.sira ?? 0)); LSS('suffe.katalog', BU.katalog.filter(r => !r.deneme));
       hsKitaplar(g); if (hata){ const m = g.querySelector('#hsyFm'); m.textContent = 'Sıra kaydedilemedi: ' + hata.message; }
     };
     g.querySelectorAll('[data-up]').forEach(b => b.onclick = () => sirala(+b.dataset.up, +b.dataset.up - 1));
@@ -5304,8 +5326,21 @@ const SYNC = (() => {
     const bk = g.querySelector('#hsyB'), f = g.querySelector('#hsyF');
     ['dragenter', 'dragover'].forEach(t => bk.addEventListener(t, e => { e.preventDefault(); bk.classList.add('ust'); }));
     ['dragleave', 'drop'].forEach(t => bk.addEventListener(t, e => { e.preventDefault(); bk.classList.remove('ust'); }));
-    bk.addEventListener('drop', e => { const x = e.dataTransfer.files[0]; if (x) hsOku(g, x); });
-    f.onchange = () => { if (f.files[0]) hsOku(g, f.files[0]); f.value = ''; };
+    const sec_ = fl => { const a = [...(fl || [])]; if (a.length > 1) hsToplu(g, a); else if (a[0]) hsOku(g, a[0]); };
+    bk.addEventListener('drop', e => sec_(e.dataTransfer.files));
+    f.onchange = () => { sec_(f.files); f.value = ''; };
+  }
+  async function hsToplu(g, files){
+    const em = g.querySelector('#hsyFm'), o = g.querySelector('#hsyO'); em.textContent = '';
+    files.sort((a, b) => a.name.localeCompare(b.name, 'tr', {numeric: true}));
+    o.innerHTML = `<p class="hsy-msg" id="hsyYm" style="padding:14px 16px"></p>`; o.hidden = false; o.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    const ym = o.querySelector('#hsyYm'); let n = 0;
+    for (const fl of files){
+      try { const r = await BU.paketYukle(fl, t => { ym.className = 'hsy-msg'; ym.textContent = `${n + 1} / ${files.length} · ${t}`; }); if (r && r.row) kitapGeldi(r.row); n++; }
+      catch (e){ ym.className = 'hsy-msg hata'; ym.textContent = `${n} paket yüklendi; ${fl.name} olmadı: ${e.message || e}`; return; }
+    }
+    ym.className = 'hsy-msg ok'; ym.textContent = `${n} paket denemeye yüklendi. Sayfayı yenileyince Hizâne'de görünür.`;
+    setTimeout(() => { if (hsSekme === 'kitaplar' && hs && !hs.hidden) hsKitaplar(g); }, 2500);
   }
   async function hsOku(g, file){
     const em = g.querySelector('#hsyFm'), o = g.querySelector('#hsyO'); em.textContent = ''; o.hidden = true;
@@ -5317,15 +5352,15 @@ const SYNC = (() => {
       ['Bağlantı', (m.bag ?? (d.iliskiler || []).length).toLocaleString('tr-TR')], ['Bölüm', String((m.bolumler || d.bolumler || []).length)], ['Boyut', (file.size / 1e6).toLocaleString('tr-TR', {maximumFractionDigits: 1}) + ' MB']];
     p = null;
     o.innerHTML = `<div class="hsy-oust">${kapakMini(m.key || '', m.title, m.author)}<div style="min-width:0"><h4>${hsEsc(m.title)}</h4><div class="hsy-ip">${hsEsc([m.author, m.tr].filter(Boolean).join(' · '))}</div>
-        <span class="hsy-deg ${eski ? '' : 'yeni'}">${eski ? `Güncelleme · sürüm ${eski.surum} → ${eski.surum + 1}` : 'Yeni kitap · kitaplığa eklenecek'}</span></div></div>
+        <span class="hsy-deg ${eski && eski.deneme ? '' : 'yeni'}">${eski && eski.deneme ? `Deneme güncellemesi · sürüm ${eski.surum} → ${eski.surum + 1}` : 'Denemeye eklenecek · ana site değişmez'}</span></div></div>
       <div class="hsy-oz">${oz.map(([a, b]) => `<div><span>${a}</span><b>${hsEsc(b)}</b></div>`).join('')}</div>
-      <div class="hsy-dug" style="padding:0 16px 16px"><button class="hsy-btn pri" id="hsyY">Yükle ve herkese gönder</button><button class="hsy-btn" id="hsyV">Vazgeç</button></div>
+      <div class="hsy-dug" style="padding:0 16px 16px"><button class="hsy-btn pri" id="hsyY">Denemeye yükle</button><button class="hsy-btn" id="hsyV">Vazgeç</button></div>
       <p class="hsy-msg" id="hsyYm" style="padding:0 16px 14px"></p>`;
     o.hidden = false; o.scrollIntoView({behavior: 'smooth', block: 'nearest'});
     o.querySelector('#hsyV').onclick = () => { o.hidden = true; hsPaket = null; };
     o.querySelector('#hsyY').onclick = async ev => {
       const b = ev.currentTarget, ym = o.querySelector('#hsyYm'); b.disabled = true; o.querySelector('#hsyV').disabled = true;
-      try { await BU.paketYukle(hsPaket, t => { ym.className = 'hsy-msg'; ym.textContent = t; }); ym.className = 'hsy-msg ok'; b.textContent = 'Yüklendi'; await katalogCek(); hsPaket = null; setTimeout(() => { if (hsSekme === 'kitaplar' && hs && !hs.hidden) hsKitaplar(g); }, 2500); }
+      try { const r_ = await BU.paketYukle(hsPaket, t => { ym.className = 'hsy-msg'; ym.textContent = t; }); ym.className = 'hsy-msg ok'; b.textContent = 'Yüklendi'; if (r_ && r_.row) kitapGeldi(r_.row); hsPaket = null; setTimeout(() => { if (hsSekme === 'kitaplar' && hs && !hs.hidden) hsKitaplar(g); }, 2500); }
       catch (e){ ym.className = 'hsy-msg hata'; ym.textContent = 'Olmadı: ' + (e.message || e); b.disabled = false; o.querySelector('#hsyV').disabled = false; }
     };
   }
